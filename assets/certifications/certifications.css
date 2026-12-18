@@ -14,34 +14,20 @@
 }
 .cert-hero p { margin: 0; max-width: 54ch; }
 .cert-group-picker {
-  position: relative;
-  isolation: isolate;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: start;
-  gap: .8rem;
-  padding: 1.55rem 0 1.55rem;
+  gap: .65rem;
+  margin: 1.25rem 0 1.15rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
 }
 .cert-group-picker[hidden], .cert-group[hidden] { display: none; }
-.cert-group-picker::before {
-  position: absolute;
-  z-index: -1;
-  top: 6.45rem;
-  left: 12.5%;
-  right: 12.5%;
-  height: 2.05rem;
-  border-top: 2px solid #a0cbc1;
-  border-radius: 50% 50% 0 0;
-  content: "";
-}
 .cert-group-button {
-  position: relative;
   min-width: 0;
-  min-height: 4.5rem;
-  margin-top: .95rem;
+  min-height: 4rem;
   padding: .55rem .6rem;
   border: 1px solid #a6c8c3;
-  border-radius: .7rem;
+  border-radius: .45rem;
   background: #fff;
   color: var(--navy);
   font: inherit;
@@ -49,11 +35,6 @@
   line-height: 1.25;
   cursor: pointer;
   overflow-wrap: anywhere;
-}
-.cert-group-button:nth-child(2), .cert-group-button:nth-child(3) { margin-top: 0; }
-.cert-group-button::after {
-  position:absolute; bottom:-.62rem; left:calc(50% - .19rem); width:.38rem; height:.38rem;
-  background:#699f93; border-radius:50%; content:"";
 }
 .cert-group-button small { display: block; margin-top: .3rem; font-weight: 500; color: var(--muted); }
 .cert-group-button:hover { background: var(--panel); }
@@ -144,9 +125,7 @@
 #cert-preview.showing-badge #cert-preview-image { background:#000; mix-blend-mode:screen; }
 .cert-preview-footer { margin-top:.8rem; }
 @media (max-width:42rem) {
-  .cert-group-picker { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; padding:1rem 0; }
-  .cert-group-picker::before, .cert-group-button::after { display:none; }
-  .cert-group-button { margin-top:0; }
+  .cert-group-picker { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; margin-top:1rem; }
 }
 @media (prefers-reduced-motion:reduce) {
   .cert-group.revealing .cert-card, #cert-preview[open] { animation:none; }
