@@ -57,6 +57,39 @@
       h2,h3,h4 { break-after:avoid; }
       .metrics,.publication { break-inside:avoid; }
     }
+    .site-nav { position:sticky; top:0; z-index:1; background:#fff; border-bottom:1px solid var(--line); }
+    .nav-links { display:flex; flex-wrap:wrap; gap:.25rem .75rem; }
+    .nav-links a {
+      display:block; padding:.72rem .9rem .55rem; border-bottom:3px solid transparent;
+      color:var(--navy); font-weight:650; text-decoration:none;
+    }
+    .nav-links a:hover { background:var(--panel); }
+    .nav-links a:focus-visible { outline-offset:-4px; }
+    .nav-links a[aria-current="page"] { color:var(--teal); border-bottom-color:var(--teal); }
+    .view { scroll-margin-top:4rem; }
+    #projects:not(:target), #contact:not(:target),
+    #projects:target ~ #home, #contact:target ~ #home { display:none; }
+    .subpage { padding-top:clamp(1.3rem, 4vw, 2.65rem); }
+    .subpage h2 {
+      margin-bottom:1rem; border:0; padding:0; color:var(--navy);
+      font-size:clamp(1.65rem, 4vw, 2.35rem); line-height:1.2;
+      letter-spacing:normal; text-transform:none;
+    }
+    .card-grid {
+      display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+      gap:1rem; margin:1.15rem 0 0; padding:0; list-style:none;
+    }
+    .card {
+      padding:1.05rem; border:1px solid var(--line); border-radius:.65rem;
+      background:var(--panel); overflow-wrap:anywhere;
+    }
+    .card p { margin:.5rem 0; }
+    .card a { display:inline-block; margin-top:.3rem; font-weight:650; }
+    .card :last-child { margin-bottom:0; }
+    @media print {
+      .site-nav, #projects:target, #contact:target { display:none; }
+      #projects:target ~ #home, #contact:target ~ #home { display:block; }
+    }
   </style>
 </head>
 <body>
@@ -75,126 +108,197 @@
       <img class="portrait" alt="Anirban Bhaduri" width="330" height="330" src="data:image/jpeg;base64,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">
     </div>
   </header>
+  <nav class="site-nav" aria-label="Main navigation">
+    <div class="wrap nav-links">
+      <a href="#home" aria-current="page">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
   <main class="wrap">
-    <ul class="metrics" aria-label="Career highlights">
-      <li><strong>12×</strong><span>Concurrent rollout capacity</span><small>1 → 12 per engineer · Oracle</small></li>
-      <li><strong>60+</strong><span>Live client environment capacity</span><small>Soarian Financials program</small></li>
-      <li><strong>750+</strong><span>Client &amp; development issues handled</span><small>34% of team support volume · 12 months</small></li>
-    </ul>
-
-    <section>
-      <h2>Executive summary</h2>
-      <p>Lead <strong>Soarian Financials</strong> releases through general availability (GA) and coordinate deployment readiness across Oracle Cloud Infrastructure (OCI) and on-premises environments. Published <strong>Deployment Intelligence v1.0</strong>, a reference architecture for pre-cutover risk assessment.</p>
-    </section>
-
-    <section>
-      <h2>Core competencies</h2>
-      <p><strong>Release and reliability</strong> · Production cutovers, release validation, stabilization, SLAs and incident response.</p>
-      <p><strong>OCI and delivery automation</strong> · OCI deployment scope includes Compute, Block Volume, File Storage, Virtual Cloud Network (VCN), Load Balancer and Monitoring. Jenkins and Groovy CI/CD, PowerShell and cloud migrations.</p>
-      <p><strong>Applied AI &amp; ML</strong> · Retrieval-augmented generation (RAG), dense vector search, keyword search, hybrid retrieval, and ML model development and evaluation.</p>
-    </section>
-
-    <section>
-      <h2>Professional experience</h2>
-      <article>
-        <div class="row">
-          <h3>Oracle <span class="role">· Senior System Engineer (Technical Lead)</span></h3>
-          <span class="date">Oct 2023 – Present</span>
-        </div>
-        <p>Continue the Soarian Financials release program begun at Cerner and oversee deployments on OCI. Across both roles, coordinated critical incident response with clients and engineering teams.</p>
-        <ul class="details">
-          <li><strong>Parallel Rollouts.</strong> Increased capacity from 1 to 12 concurrent rollouts per engineer using parallel release jobs and batch rollouts, backed by standardized checks, playbooks and automated smoke tests.</li>
-          <li><strong>GA Release Execution.</strong> Led Soarian Financials releases through GA. Verified rollouts and planned features, staged and tagged major-release components, and released the GA branch.</li>
-          <li><strong>Rollout Monitoring.</strong> Built a live rollout dashboard and reporting portal that became the standard across release teams, replacing manual status checks and speeding up failure reporting and triage.</li>
-          <li><strong>Release Coordination.</strong> Manage rollout schedules across component distributions. Coordinate pre-cutover validation and post-rollout stabilization with development, QA, database and release teams.</li>
-          <li><strong>Rollout Validation and Handover.</strong> Design and test automation in a controlled environment. Coach engineers to lead deployments, hand off validated procedures to client teams and brief first-line support on known issues. Provide second-line support for major issues.</li>
-        </ul>
-      </article>
-      <article>
-        <div class="row">
-          <h3>Cerner Corporation <span class="role">· Lead System Engineer (Team Lead)</span></h3>
-          <span class="date">Feb 2015 – Sep 2023</span>
-        </div>
-        <ul class="details">
-          <li><strong>Production Cutovers.</strong> Set Soarian Financials release priorities and led server migrations through cutover under service-level agreements. Automated recurring deployment tasks and standardized runbooks.</li>
-        </ul>
-      </article>
-      <article>
-        <div class="row">
-          <h3>Siemens <span class="role">· Associate Consultant</span></h3>
-          <span class="date">Aug 2011 – Jan 2015</span>
-        </div>
-        <ul class="details">
-          <li><strong>Healthcare Infrastructure.</strong> Supported Soarian setup, release validation and post-deployment operations. Coordinated infrastructure changes and helped remediate vulnerabilities.</li>
-        </ul>
-      </article>
-      <article>
-        <h3>Earlier Career <span class="role">· 2003–2011</span></h3>
-        <p>Desktop engineering at Technotrack Solutions and production quality control at Xenits Infotech, followed by Siemens desktop and customer support assignments through Kaizen IT Services, S2 Infotech and Magna Infotech.</p>
-      </article>
-    </section>
-
-    <section>
-      <h2>Architecture research &amp; applied AI</h2>
-      <article class="publication">
-        <div class="row">
+    <div class="view subpage" id="projects" tabindex="-1" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      <ul class="card-grid">
+        <li class="card">
           <h3>Deployment Intelligence v1.0</h3>
-          <span class="date">White paper · Zenodo</span>
-        </div>
-        <p><strong>Release Readiness Architecture.</strong> Designed a framework that brings deployment validation evidence and operating-environment signals into pre-cutover readiness assessment. Implementation of the readiness checks is in progress.</p>
-        <a href="https://doi.org/10.5281/zenodo.21976359">DOI 10.5281/zenodo.21976359</a>
-      </article>
-      <article>
-        <h3>Applied AI and ML <span class="role">· IIT Bombay coursework</span></h3>
-        <ul class="details">
-          <li><strong>Hybrid Retrieval Evaluation.</strong> Coordinated team planning and built an offline Wikipedia Q&amp;A prototype with resumable indexing and passage citations. In development tests, hybrid Chroma and BM25 found source articles more often than vector search alone, with longer lookups.</li>
-          <li><strong>Model Selection.</strong> Compared nine regression models on diabetes progression data from 442 patients. Selected a nine-predictor Lasso model for its balance of error and interpretability and assessed selection with nested cross-validation.</li>
-          <li><strong>Inference Packaging.</strong> Packaged the IPL recognition team’s final XGBoost inference pipeline.</li>
-          <li><strong>Feature Validation.</strong> In rice classification, showed that removing a correlated feature changed logistic regression coefficients while average validation accuracy held steady.</li>
-        </ul>
-      </article>
-    </section>
+          <p>Designed a release-readiness architecture that brings deployment validation evidence and operating-environment signals into pre-cutover assessments. Implementation of the readiness checks is in progress.</p>
+          <a href="https://doi.org/10.5281/zenodo.21976359">Read the white paper on Zenodo</a>
+        </li>
+        <li class="card">
+          <h3>Offline Wikipedia RAG</h3>
+          <p>Coordinated team planning and built an offline Q&amp;A prototype with resumable indexing and passage citations. In development tests, hybrid Chroma and BM25 retrieved source articles more often than vector search alone, with longer lookups.</p>
+        </li>
+        <li class="card">
+          <h3>Diabetes Progression Modelling</h3>
+          <p>Compared nine regression models on data from 442 patients. Selected a nine-predictor Lasso model for its balance of prediction error and interpretability, and assessed the selection with nested cross-validation.</p>
+        </li>
+        <li class="card">
+          <h3>IPL Jersey Recognition</h3>
+          <p>Packaged the team’s final XGBoost inference pipeline.</p>
+        </li>
+        <li class="card">
+          <h3>Rice Variety Classification</h3>
+          <p>Showed that removing a correlated feature changed logistic regression coefficients while average validation accuracy held steady.</p>
+        </li>
+      </ul>
+    </div>
 
-    <section>
-      <h2>Education &amp; credentials</h2>
-      <article>
-        <div class="row">
-          <h3>Indian Institute of Technology Bombay</h3>
-          <span class="date">In progress · Expected Jun 2027</span>
-        </div>
-        <p>Executive Post-Graduate Diploma in Artificial Intelligence and Data Science</p>
-        <div class="row">
-          <h3>MCKV Institute of Engineering</h3>
-          <span class="date">1999–2003</span>
-        </div>
-        <p>B.Tech in Electronics and Communications Engineering · First Class</p>
-      </article>
-      <article>
-        <h3>Oracle certifications</h3>
-        <h4>Professional</h4>
-        <ul class="credentials">
-          <li class="row"><span>Oracle Cloud Infrastructure 2025 Certified Generative AI Professional</span><time datetime="2025-07">Jul 2025</time></li>
-          <li class="row"><span>Oracle Cloud Infrastructure 2025 Certified Data Science Professional</span><time datetime="2025-07">Jul 2025</time></li>
-          <li class="row"><span>Oracle AI Vector Search Certified Professional</span><time datetime="2025-08">Aug 2025</time></li>
-        </ul>
-        <h4>Foundations and Associate</h4>
-        <ul class="credentials">
-          <li class="row"><span>Oracle Fusion AI Agent Studio Foundations Associate</span><time datetime="2025-07">Jul 2025</time></li>
-          <li class="row"><span>Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate</span><time datetime="2025-07">Jul 2025</time></li>
-          <li class="row"><span>Oracle Cloud Infrastructure 2025 Certified Foundations Associate</span><time datetime="2025-08">Aug 2025</time></li>
-          <li class="row"><span>Oracle Data Platform 2025 Certified Foundations Associate</span><time datetime="2025-09">Sep 2025</time></li>
-        </ul>
-      </article>
-      <article>
-        <h3>Professional development</h3>
-        <ul class="credentials">
-          <li class="row"><span>Foundational Maths for ML: Statistics · NPTEL+</span><time datetime="2026-06">Jun 2026</time></li>
-          <li class="row"><span>Foundational Maths for ML: Optimization · NPTEL+</span><time datetime="2026-04">Apr 2026</time></li>
-          <li class="row"><span>AI/ML using Python · IITM Pravartak, SWAYAM Plus</span><time datetime="2026-03">Mar 2026</time></li>
-          <li class="row"><span>Generative AI for Everyone · DeepLearning.AI</span><time datetime="2026-01">Jan 2026</time></li>
-        </ul>
-      </article>
-    </section>
+    <div class="view subpage" id="contact" tabindex="-1" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p>Kolkata, India</p>
+      <ul class="card-grid">
+        <li class="card">
+          <h3>LinkedIn</h3>
+          <a href="https://www.linkedin.com/in/anirban-bhaduri-b80a5b376">Connect with Anirban Bhaduri</a>
+        </li>
+        <li class="card">
+          <h3>GitHub</h3>
+          <a href="https://github.com/Anirban-Bhaduri-IITB">View Anirban-Bhaduri-IITB</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="view" id="home" tabindex="-1">
+      <ul class="metrics" aria-label="Career highlights">
+        <li><strong>12×</strong><span>Concurrent rollout capacity</span><small>1 → 12 per engineer · Oracle</small></li>
+        <li><strong>60+</strong><span>Live client environment capacity</span><small>Soarian Financials program</small></li>
+        <li><strong>750+</strong><span>Client &amp; development issues handled</span><small>34% of team support volume · 12 months</small></li>
+      </ul>
+
+      <section>
+        <h2>Executive summary</h2>
+        <p>Lead <strong>Soarian Financials</strong> releases through general availability (GA) and coordinate deployment readiness across Oracle Cloud Infrastructure (OCI) and on-premises environments. Published <strong>Deployment Intelligence v1.0</strong>, a reference architecture for pre-cutover risk assessment.</p>
+      </section>
+
+      <section>
+        <h2>Core competencies</h2>
+        <p><strong>Release and reliability</strong> · Production cutovers, release validation, stabilization, SLAs and incident response.</p>
+        <p><strong>OCI and delivery automation</strong> · OCI deployment scope includes Compute, Block Volume, File Storage, Virtual Cloud Network (VCN), Load Balancer and Monitoring. Jenkins and Groovy CI/CD, PowerShell and cloud migrations.</p>
+        <p><strong>Applied AI &amp; ML</strong> · Retrieval-augmented generation (RAG), dense vector search, keyword search, hybrid retrieval, and ML model development and evaluation.</p>
+      </section>
+
+      <section>
+        <h2>Professional experience</h2>
+        <article>
+          <div class="row">
+            <h3>Oracle <span class="role">· Senior System Engineer (Technical Lead)</span></h3>
+            <span class="date">Oct 2023 – Present</span>
+          </div>
+          <p>Continue the Soarian Financials release program begun at Cerner and oversee deployments on OCI. Across both roles, coordinated critical incident response with clients and engineering teams.</p>
+          <ul class="details">
+            <li><strong>Parallel Rollouts.</strong> Increased capacity from 1 to 12 concurrent rollouts per engineer using parallel release jobs and batch rollouts, backed by standardized checks, playbooks and automated smoke tests.</li>
+            <li><strong>GA Release Execution.</strong> Led Soarian Financials releases through GA. Verified rollouts and planned features, staged and tagged major-release components, and released the GA branch.</li>
+            <li><strong>Rollout Monitoring.</strong> Built a live rollout dashboard and reporting portal that became the standard across release teams, replacing manual status checks and speeding up failure reporting and triage.</li>
+            <li><strong>Release Coordination.</strong> Manage rollout schedules across component distributions. Coordinate pre-cutover validation and post-rollout stabilization with development, QA, database and release teams.</li>
+            <li><strong>Rollout Validation and Handover.</strong> Design and test automation in a controlled environment. Coach engineers to lead deployments, hand off validated procedures to client teams and brief first-line support on known issues. Provide second-line support for major issues.</li>
+          </ul>
+        </article>
+        <article>
+          <div class="row">
+            <h3>Cerner Corporation <span class="role">· Lead System Engineer (Team Lead)</span></h3>
+            <span class="date">Feb 2015 – Sep 2023</span>
+          </div>
+          <ul class="details">
+            <li><strong>Production Cutovers.</strong> Set Soarian Financials release priorities and led server migrations through cutover under service-level agreements. Automated recurring deployment tasks and standardized runbooks.</li>
+          </ul>
+        </article>
+        <article>
+          <div class="row">
+            <h3>Siemens <span class="role">· Associate Consultant</span></h3>
+            <span class="date">Aug 2011 – Jan 2015</span>
+          </div>
+          <ul class="details">
+            <li><strong>Healthcare Infrastructure.</strong> Supported Soarian setup, release validation and post-deployment operations. Coordinated infrastructure changes and helped remediate vulnerabilities.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Earlier Career <span class="role">· 2003–2011</span></h3>
+          <p>Desktop engineering at Technotrack Solutions and production quality control at Xenits Infotech, followed by Siemens desktop and customer support assignments through Kaizen IT Services, S2 Infotech and Magna Infotech.</p>
+        </article>
+      </section>
+
+      <section>
+        <h2>Architecture research &amp; applied AI</h2>
+        <article class="publication">
+          <div class="row">
+            <h3>Deployment Intelligence v1.0</h3>
+            <span class="date">White paper · Zenodo</span>
+          </div>
+          <p><strong>Release Readiness Architecture.</strong> Designed a framework that brings deployment validation evidence and operating-environment signals into pre-cutover readiness assessment. Implementation of the readiness checks is in progress.</p>
+          <a href="https://doi.org/10.5281/zenodo.21976359">DOI 10.5281/zenodo.21976359</a>
+        </article>
+        <article>
+          <h3>Applied AI and ML <span class="role">· IIT Bombay coursework</span></h3>
+          <ul class="details">
+            <li><strong>Hybrid Retrieval Evaluation.</strong> Coordinated team planning and built an offline Wikipedia Q&amp;A prototype with resumable indexing and passage citations. In development tests, hybrid Chroma and BM25 found source articles more often than vector search alone, with longer lookups.</li>
+            <li><strong>Model Selection.</strong> Compared nine regression models on diabetes progression data from 442 patients. Selected a nine-predictor Lasso model for its balance of error and interpretability and assessed selection with nested cross-validation.</li>
+            <li><strong>Inference Packaging.</strong> Packaged the IPL recognition team’s final XGBoost inference pipeline.</li>
+            <li><strong>Feature Validation.</strong> In rice classification, showed that removing a correlated feature changed logistic regression coefficients while average validation accuracy held steady.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section>
+        <h2>Education &amp; credentials</h2>
+        <article>
+          <div class="row">
+            <h3>Indian Institute of Technology Bombay</h3>
+            <span class="date">In progress · Expected Jun 2027</span>
+          </div>
+          <p>Executive Post-Graduate Diploma in Artificial Intelligence and Data Science</p>
+          <div class="row">
+            <h3>MCKV Institute of Engineering</h3>
+            <span class="date">1999–2003</span>
+          </div>
+          <p>B.Tech in Electronics and Communications Engineering · First Class</p>
+        </article>
+        <article>
+          <h3>Oracle certifications</h3>
+          <h4>Professional</h4>
+          <ul class="credentials">
+            <li class="row"><span>Oracle Cloud Infrastructure 2025 Certified Generative AI Professional</span><time datetime="2025-07">Jul 2025</time></li>
+            <li class="row"><span>Oracle Cloud Infrastructure 2025 Certified Data Science Professional</span><time datetime="2025-07">Jul 2025</time></li>
+            <li class="row"><span>Oracle AI Vector Search Certified Professional</span><time datetime="2025-08">Aug 2025</time></li>
+          </ul>
+          <h4>Foundations and Associate</h4>
+          <ul class="credentials">
+            <li class="row"><span>Oracle Fusion AI Agent Studio Foundations Associate</span><time datetime="2025-07">Jul 2025</time></li>
+            <li class="row"><span>Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate</span><time datetime="2025-07">Jul 2025</time></li>
+            <li class="row"><span>Oracle Cloud Infrastructure 2025 Certified Foundations Associate</span><time datetime="2025-08">Aug 2025</time></li>
+            <li class="row"><span>Oracle Data Platform 2025 Certified Foundations Associate</span><time datetime="2025-09">Sep 2025</time></li>
+          </ul>
+        </article>
+        <article>
+          <h3>Professional development</h3>
+          <ul class="credentials">
+            <li class="row"><span>Foundational Maths for ML: Statistics · NPTEL+</span><time datetime="2026-06">Jun 2026</time></li>
+            <li class="row"><span>Foundational Maths for ML: Optimization · NPTEL+</span><time datetime="2026-04">Apr 2026</time></li>
+            <li class="row"><span>AI/ML using Python · IITM Pravartak, SWAYAM Plus</span><time datetime="2026-03">Mar 2026</time></li>
+            <li class="row"><span>Generative AI for Everyone · DeepLearning.AI</span><time datetime="2026-01">Jan 2026</time></li>
+          </ul>
+        </article>
+      </section>
+    </div>
   </main>
+  <script>
+    const links = Array.from(document.querySelectorAll(".site-nav a"));
+    const homeTitle = document.title;
+
+    function updateNavigation() {
+      const active = links.find(link => link.hash === location.hash) || links[0];
+      for (const link of links) {
+        if (link === active) {
+          link.setAttribute("aria-current", "page");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      }
+      document.title = active === links[0] ? homeTitle : active.textContent + " | Anirban Bhaduri";
+    }
+
+    window.addEventListener("hashchange", updateNavigation);
+    updateNavigation();
+  </script>
 </body>
 </html>
