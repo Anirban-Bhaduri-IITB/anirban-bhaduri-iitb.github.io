@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Diabetes Progression Modelling at IIT Bombay. Compare nine regression models, download the report, and run the notebook.">
+  <title>Diabetes Progression Modelling | Anirban Bhaduri</title>
+  <style>
+    :root { --navy:#132c3e; --ink:#203341; --teal:#096b66; --muted:#4b6473; --line:#cadadb; --panel:#edf5f4; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:#fff; font:1rem/1.65 Aptos,"Segoe UI",system-ui,sans-serif; overflow-wrap:anywhere; }
+    .wrap { width:min(100% - 2rem, 64rem); margin-inline:auto; }
+    a { color:var(--teal); text-underline-offset:.2em; }
+    a:focus-visible, summary:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+    .skip { position:absolute; transform:translateY(-200%); padding:.5rem; background:#fff; z-index:2; }
+    .skip:focus { transform:translateY(0); }
+    .hero { color:#fff; background:radial-gradient(ellipse at 94% 16%,#246253,transparent 54%),var(--navy); padding:1.25rem 0 2.5rem; }
+    .hero a { color:#d3f5eb; }
+    .hero h1 { margin:.45rem 0 .65rem; font-size:clamp(2.3rem,7vw,4.8rem); line-height:1.02; letter-spacing:-.05em; }
+    .hero p { max-width:64ch; margin:0; }
+    .hero .project-context { color:#c4e9df; margin-top:2rem; font-weight:650; }
+    .jump-links { background:var(--panel); border-bottom:1px solid var(--line); }
+    .actions { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem 1.1rem; }
+    .jump-links .actions { padding:.7rem 0; }
+    .jump-links a { color:var(--navy); font-weight:650; }
+    .button { display:inline-flex; align-items:center; min-height:2.75rem; padding:.45rem .8rem; border:1px solid var(--teal); border-radius:.5rem; background:var(--teal); color:#fff; text-decoration:none; font-weight:650; }
+    .button:hover { background:#08504d; }
+    main { padding-bottom:2.5rem; }
+    section { margin:2rem 0; scroll-margin-top:1rem; }
+    h2,h3 { color:var(--navy); line-height:1.26; }
+    h2 { margin:0 0 .8rem; font-size:clamp(1.55rem,4vw,2.1rem); letter-spacing:-.025em; }
+    h3 { margin:0 0 .5rem; font-size:1.15rem; }
+    p { margin:.45rem 0 .8rem; }
+    ul,ol { padding-left:1.3rem; }
+    li + li { margin-top:.35rem; }
+    .metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; list-style:none; padding:0; margin:1.35rem 0 .7rem; }
+    .metrics li { margin:0; padding:.95rem; background:var(--panel); border:1px solid var(--line); border-radius:.65rem; }
+    .metrics strong { display:block; color:var(--navy); font-size:1.6rem; }
+    .context { color:var(--muted); font-size:.94rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:.8rem; list-style:none; padding:0; margin:0; }
+    .grid li { margin:0; padding:1rem; border:1px solid var(--line); border-top:3px solid #8bbdb5; border-radius:.65rem; }
+    .download-grid li { display:flex; flex-direction:column; align-items:flex-start; }
+    .download-grid .button { margin-top:auto; }
+    details { margin:.75rem 0; border:1px solid var(--line); border-radius:.55rem; background:#f7faf9; }
+    summary { min-height:2.75rem; padding:.65rem .9rem; color:var(--navy); cursor:pointer; font-weight:700; }
+    .detail-content { padding:0 1rem 1rem; }
+    pre { overflow:auto; padding:1rem; border-radius:.55rem; color:#def5ef; background:var(--navy); }
+    code { font-family:Consolas,monospace; }
+    footer { padding:1rem 0; border-top:1px solid var(--line); }
+    @media(max-width:38rem) { .metrics { grid-template-columns:1fr; } .hero { padding-bottom:1.75rem; } }
+  
+    .finding-figure { margin:1.15rem 0 1.45rem; padding:1rem; border:1px solid var(--line); border-radius:.65rem; }
+    .finding-figure img { display:block; width:min(100%,861px); height:auto; margin-inline:auto; }
+    .finding-figure figcaption { margin-top:.6rem; color:var(--muted); font-size:.93rem; }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; text-align:left; margin:.15rem 0 .65rem; }
+    th,td { padding:.53rem .65rem; border-bottom:1px solid var(--line); }
+    thead th { background:var(--panel); color:var(--navy); }
+    .download-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    @media(max-width:38rem) { .download-grid { grid-template-columns:minmax(0,1fr); } th,td { padding:.45rem .35rem; } }
+      .statement-view { display:block; width:100%; height:min(75vh,46rem); border:1px solid var(--line); margin-top:.75rem; background:#fff; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main-content">Skip to project content</a>
+  <header class="hero">
+    <div class="wrap">
+      <nav class="actions" aria-label="Portfolio">
+        <a href="../../index.html#projects">← Back to Projects</a>
+      </nav>
+      <p class="project-context">IIT Bombay · Machine Learning project</p>
+      <h1>Diabetes Progression Modelling</h1>
+      <p>Predict a continuous, one-year diabetes progression score and examine how polynomial features and regularization affect prediction error and model interpretability.</p>
+    </div>
+  </header>
+  <nav class="jump-links" aria-label="On this page">
+    <div class="wrap actions">
+      <a href="#problem-statement">Problem statement</a>
+      <a href="#key-findings">Key findings</a>
+      <a href="#downloads">Downloads</a>
+      <a href="#run-notebook">Run the notebook</a>
+    </div>
+  </nav>
+  <main class="wrap" id="main-content">
+    <section id="problem-statement" aria-labelledby="problem-title">
+      <h2 id="problem-title">Problem statement</h2>
+      <p>Predict how diabetes progresses about one year after baseline from ten measurements for 442 individuals in the scikit-learn diabetes dataset. The target is a continuous score. The project investigates which measurements are useful predictors and how much extra complexity helps.</p>
+      <ul>
+        <li><strong>Explore baseline associations.</strong> Examine relationships between the target and measurements such as body mass index, blood pressure and serum markers. Use a linear model to quantify how much variation the baseline features explain.</li>
+        <li><strong>Compare nine model configurations.</strong> Fit ordinary least squares (OLS), Ridge and Lasso using original features and degree-2 and degree-3 polynomial features. Use a training-mean predictor as a benchmark.</li>
+        <li><strong>Evaluate prediction and interpretability.</strong> Use 353 training observations and a fixed 89-observation test split. Fit preprocessing and tune penalties within training folds. Use five outer folds and five inner folds to assess the model-selection procedure.</li>
+      </ul>
+      <details>
+        <summary>Read the original three-page assignment</summary>
+        <div class="detail-content">
+          <a href="downloads/Problem_Statement.pdf">Open the PDF in your browser</a>
+          <object class="statement-view" data="downloads/Problem_Statement.pdf" type="application/pdf" aria-label="Original Diabetes Progression Modelling assignment">
+            <p><a href="downloads/Problem_Statement.pdf">Open the assignment PDF</a> to read the full brief.</p>
+          </object>
+        </div>
+      </details>
+    </section>
+
+    <section id="key-findings" aria-labelledby="findings-title">
+      <h2 id="findings-title">Key findings</h2>
+      <ul class="metrics" aria-label="Key project results">
+        <li><strong>9 of 10</strong> original predictors retained by the training-selected linear Lasso</li>
+        <li><strong>53.41</strong> test RMSE for linear Lasso, with test R² of 0.4615</li>
+        <li><strong>55.64</strong> mean outer-fold RMSE for the full selection procedure</li>
+      </ul>
+      <p><strong>Model choice.</strong> The training-based rule favored simpler models within 2% of the minimum development RMSE. It selected linear Lasso with a penalty of approximately 0.56234. Quadratic Lasso had the lowest observed test RMSE (50.69), while its mean outer-fold RMSE was higher than linear Lasso’s (56.73 versus 55.64). The report treats the quadratic model’s advantage on the previously examined test split as exploratory.</p>
+      <p><strong>Overfitting.</strong> Moving from original features to cubic terms reduced OLS training RMSE from 53.56 to 27.31, while mean outer-fold RMSE rose from 55.39 to 2,216.92. With the same cubic features, Ridge and Lasso had mean outer-fold RMSE of 60.61 and 57.51.</p>
+
+      <figure class="finding-figure">
+        <img src="images/nested-validation.png" width="3054" height="1075" loading="lazy" alt="Nested validation plot. Cubic ordinary least squares has much higher outer-fold errors than the other candidates. The selection procedure beats the mean baseline in all five outer folds.">
+        <figcaption>Saved project figure. The left panel compares candidate errors on a logarithmic scale. The right panel compares the full selection procedure with the training-mean baseline.</figcaption>
+      </figure>
+
+      <h3>Test performance on 89 observations</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Model</th><th scope="col">Original features</th><th scope="col">Quadratic</th><th scope="col">Cubic</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">OLS</th><td>53.85</td><td>55.64</td><td>287.13</td></tr>
+            <tr><th scope="row">Ridge</th><td>53.78</td><td>51.46</td><td>57.05</td></tr>
+            <tr><th scope="row">Lasso</th><td>53.41</td><td>50.69</td><td>52.70</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="context">Values are RMSE in progression-score units. The training-mean baseline scored 73.22 on the same test split.</p>
+    </section>
+
+    <section id="downloads" aria-labelledby="downloads-title">
+      <h2 id="downloads-title">Project downloads</h2>
+      <ul class="grid download-grid">
+        <li>
+          <h3>Technical report</h3>
+          <p class="context">PDF · 32 pages</p>
+          <p>Methods, model comparisons, diagnostics and evaluation limitations.</p>
+          <a class="button" href="downloads/Report_AnirbanBhaduri_X3ANB452.pdf" download>Download report</a>
+        </li>
+        <li>
+          <h3>Jupyter notebook</h3>
+          <p class="context">IPYNB · Python 3.13</p>
+          <p>The full experiment, with saved outputs and figures.</p>
+          <a class="button" href="downloads/AnirbanBhaduri_X3ANB452.ipynb" download>Download notebook</a>
+        </li>
+        <li>
+          <h3>Problem statement</h3>
+          <p class="context">PDF · 3 pages</p>
+          <p>The original assignment, research questions, and deliverables.</p>
+          <a class="button" href="downloads/Problem_Statement.pdf" download>Download problem statement</a>
+        </li>
+        <li>
+          <h3>Dependencies</h3>
+          <p class="context">TXT · Pinned package versions</p>
+          <p>The analysis packages from the saved run, including scikit-learn 1.7.2.</p>
+          <a class="button" href="downloads/requirements.txt" download>Download requirements.txt</a>
+        </li>
+        <li>
+          <h3>Notebook and dependencies</h3>
+          <p class="context">ZIP · Local run files</p>
+          <p>The notebook and requirements file together in one folder.</p>
+          <a class="button" href="downloads/Diabetes_Progression_Notebook.zip" download>Download notebook ZIP</a>
+        </li>
+      </ul>
+    </section>
+
+    <section id="run-notebook" aria-labelledby="run-title">
+      <h2 id="run-title">Run the notebook</h2>
+      <ol>
+        <li>Extract the notebook ZIP, or save the notebook and <code>requirements.txt</code> in the same folder. Open a terminal in that folder.</li>
+        <li>Use Python 3.13, create a virtual environment, and install the pinned packages and JupyterLab. The saved run used Python 3.13.9. The notebook fetches the dataset from the scikit-learn 1.8.0 source release while running the analysis with scikit-learn 1.7.2.</li>
+        <li>Open <code>AnirbanBhaduri_X3ANB452.ipynb</code> in JupyterLab, select the Python kernel from your new environment, then choose <strong>Restart Kernel and Run All Cells</strong>.</li>
+        <li>Allow internet access for the first dataset download. The notebook verifies the source file hashes, then caches the prepared CSV and its metadata under <code>diabetes_project/data/</code>. Keep both cache files together for later runs.</li>
+        <li>Look in <code>diabetes_project/outputs/&lt;run-id&gt;/</code> for generated figures, CSV tables and manifests. The last cell also creates a ZIP of that run’s outputs.</li>
+      </ol>
+      <details open>
+        <summary>Windows PowerShell commands</summary>
+        <div class="detail-content">
+          <pre><code>py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt jupyterlab
+.\.venv\Scripts\python.exe -m jupyter lab</code></pre>
+        </div>
+      </details>
+      <details>
+        <summary>macOS or Linux commands</summary>
+        <div class="detail-content">
+          <pre><code>python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt jupyterlab
+.venv/bin/python -m jupyter lab</code></pre>
+        </div>
+      </details>
+    </section>
+  </main>
+  <footer><div class="wrap"><a href="../../index.html#projects">← Back to Projects</a></div></footer>
+</body>
+</html>
