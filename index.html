@@ -196,16 +196,6 @@
     .paper-details div + div { margin-top:.8rem; padding-top:.8rem; border-top:1px solid var(--line); }
     .paper-details dt { color:var(--teal); font-weight:700; }
     .paper-details dd { margin:0; overflow-wrap:anywhere; }
-    .cert-group { margin-top:1.55rem; }
-    .cert-group + .cert-group { margin-top:2rem; }
-    .cert-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr)); margin-top:.8rem; }
-    .cert-card {
-      display:flex; flex-direction:column; justify-content:space-between; gap:.85rem;
-      padding:1.15rem; border:1px solid var(--line); border-top:3px solid #8bbdb5;
-      border-radius:.7rem; background:#f7faf9;
-    }
-    .cert-card h4 { margin:0; line-height:1.4; overflow-wrap:anywhere; }
-    .cert-card p { margin:0; color:var(--muted); font-size:.9rem; }
     @media (max-width:40rem) {
       .nav-links { column-gap:.3rem; }
       .nav-links a { padding-inline:.6rem; }
@@ -218,6 +208,8 @@
     #projects .project-detail-link:focus-visible::after { outline:2px solid var(--teal); outline-offset:3px; }
     #projects .project-linked-card > a { position:relative; z-index:1; }
   </style>
+  <link rel="stylesheet" href="assets/certifications/certifications.css">
+  <script src="assets/certifications/certifications.js" defer></script>
 </head>
 <body>
   <header>
@@ -297,68 +289,274 @@
     </div>
 
     <div class="view subpage" id="certifications" tabindex="-1" aria-labelledby="certifications-title">
-      <h2 id="certifications-title">Certifications</h2>
-      <section class="cert-group" aria-labelledby="oracle-professional-title">
-        <h3 id="oracle-professional-title">Oracle Professional</h3>
+      <div class="cert-hero">
+        <h2 id="certifications-title">Certifications</h2>
+        <p>Credentials in cloud infrastructure, applied AI, and postgraduate machine learning.</p>
+      </div>
+      <div class="cert-group-picker" id="cert-group-picker" role="group" aria-label="Credential groups" hidden>
+        <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-oracle-professional">Oracle Professional<small>3 credentials</small></button>
+        <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-oracle-foundations">Oracle Foundations<small>4 credentials</small></button>
+        <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-iit-bombay-postgraduate">IIT Bombay Postgraduate<small>2 credentials</small></button>
+        <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-course-certificates">Course Certificates<small>5 credentials</small></button>
+      </div>
+      <section class="cert-group" id="cert-group-oracle-professional" aria-labelledby="cert-title-oracle-professional">
+        <h3 id="cert-title-oracle-professional">Oracle Professional</h3>
         <ul class="card-grid cert-grid">
           <li class="cert-card">
-            <h4>Oracle Cloud Infrastructure 2025 Certified Generative AI Professional</h4>
-            <p><time datetime="2025-07">Jul 2025</time></p>
+            <a class="cert-media cert-badge" href="assets/certifications/previews/oci-generative-ai-professional-badge.webp" data-cert-preview="assets/certifications/previews/oci-generative-ai-professional-badge.webp" data-preview-title="Oracle Cloud Infrastructure 2025 Certified Generative AI Professional badge" data-certificate="assets/certifications/documents/oci-generative-ai-professional.pdf" aria-label="Enlarge badge: Oracle Cloud Infrastructure 2025 Certified Generative AI Professional">
+              <img src="assets/certifications/previews/oci-generative-ai-professional-badge.webp" width="552" height="276" loading="lazy" decoding="async" alt="">
+            </a>
+            <div class="cert-body">
+              <h4>Oracle Cloud Infrastructure 2025 Certified Generative AI Professional</h4>
+              <p class="cert-meta">Oracle University · <time datetime="2025-07-10">10 July 2025</time></p>
+              <p>Covers large language models, embeddings, retrieval-augmented generation and OCI Generative AI services.</p>
+              <p><strong>Profile relevance:</strong> Connects my OCI platform work with my applied RAG experience.</p>
+              <a class="cert-source" href="https://blogs.oracle.com/oracleuniversity/announcing-oci-2025-generative-ai-professional-certification-and-course">Credential or course details</a>
+              <div class="cert-actions">
+                <a class="cert-action" href="assets/certifications/documents/oci-generative-ai-professional.pdf" data-cert-preview="assets/certifications/previews/oci-generative-ai-professional-certificate.webp" data-preview-title="Oracle Cloud Infrastructure 2025 Certified Generative AI Professional certificate" data-certificate="assets/certifications/documents/oci-generative-ai-professional.pdf">View certificate</a>
+                <a class="cert-action primary" href="assets/certifications/documents/oci-generative-ai-professional.pdf" download>Download PDF</a>
+              </div>
+            </div>
           </li>
           <li class="cert-card">
-            <h4>Oracle Cloud Infrastructure 2025 Certified Data Science Professional</h4>
-            <p><time datetime="2025-07">Jul 2025</time></p>
+            <a class="cert-media cert-badge" href="assets/certifications/previews/oci-data-science-professional-badge.webp" data-cert-preview="assets/certifications/previews/oci-data-science-professional-badge.webp" data-preview-title="Oracle Cloud Infrastructure 2025 Certified Data Science Professional badge" data-certificate="assets/certifications/documents/oci-data-science-professional.pdf" aria-label="Enlarge badge: Oracle Cloud Infrastructure 2025 Certified Data Science Professional">
+              <img src="assets/certifications/previews/oci-data-science-professional-badge.webp" width="552" height="276" loading="lazy" decoding="async" alt="">
+            </a>
+            <div class="cert-body">
+              <h4>Oracle Cloud Infrastructure 2025 Certified Data Science Professional</h4>
+              <p class="cert-meta">Oracle University · <time datetime="2025-07-21">21 July 2025</time></p>
+              <p>Covers cloud model development, managed training jobs, model catalogs and deployment on OCI.</p>
+              <p><strong>Profile relevance:</strong> Complements my release engineering work with knowledge of how ML models are trained, versioned and deployed.</p>
+              <a class="cert-source" href="https://blogs.oracle.com/oracleuniversity/announcing-oci-2024-data-science-professional-certification-and-course">Credential or course details</a>
+              <div class="cert-actions">
+                <a class="cert-action" href="assets/certifications/documents/oci-data-science-professional.pdf" data-cert-preview="assets/certifications/previews/oci-data-science-professional-certificate.webp" data-preview-title="Oracle Cloud Infrastructure 2025 Certified Data Science Professional certificate" data-certificate="assets/certifications/documents/oci-data-science-professional.pdf">View certificate</a>
+                <a class="cert-action primary" href="assets/certifications/documents/oci-data-science-professional.pdf" download>Download PDF</a>
+              </div>
+            </div>
           </li>
           <li class="cert-card">
-            <h4>Oracle AI Vector Search Certified Professional</h4>
-            <p><time datetime="2025-08">Aug 2025</time></p>
+            <a class="cert-media cert-badge" href="assets/certifications/previews/oracle-ai-vector-search-professional-badge.webp" data-cert-preview="assets/certifications/previews/oracle-ai-vector-search-professional-badge.webp" data-preview-title="Oracle AI Vector Search Certified Professional badge" data-certificate="assets/certifications/documents/oracle-ai-vector-search-professional.pdf" aria-label="Enlarge badge: Oracle AI Vector Search Certified Professional">
+              <img src="assets/certifications/previews/oracle-ai-vector-search-professional-badge.webp" width="552" height="276" loading="lazy" decoding="async" alt="">
+            </a>
+            <div class="cert-body">
+              <h4>Oracle AI Vector Search Certified Professional</h4>
+              <p class="cert-meta">Oracle University · <time datetime="2025-08-05">5 August 2025</time></p>
+              <p>Covers embeddings, similarity search, vector indexes and RAG in Oracle Database.</p>
+              <p><strong>Profile relevance:</strong> Adds Oracle-specific depth to the retrieval and indexing work in my offline Wikipedia RAG project.</p>
+              <a class="cert-source" href="https://blogs.oracle.com/oracleuniversity/announcing-oracle-ai-vector-search-professional-certification-and-course">Credential or course details</a>
+              <div class="cert-actions">
+                <a class="cert-action" href="assets/certifications/documents/oracle-ai-vector-search-professional.pdf" data-cert-preview="assets/certifications/previews/oracle-ai-vector-search-professional-certificate.webp" data-preview-title="Oracle AI Vector Search Certified Professional certificate" data-certificate="assets/certifications/documents/oracle-ai-vector-search-professional.pdf">View certificate</a>
+                <a class="cert-action primary" href="assets/certifications/documents/oracle-ai-vector-search-professional.pdf" download>Download PDF</a>
+              </div>
+            </div>
           </li>
         </ul>
       </section>
-      <section class="cert-group" aria-labelledby="oracle-associate-title">
-        <h3 id="oracle-associate-title">Oracle Foundations and Associate</h3>
+      <section class="cert-group" id="cert-group-oracle-foundations" aria-labelledby="cert-title-oracle-foundations">
+        <h3 id="cert-title-oracle-foundations">Oracle Foundations</h3>
         <ul class="card-grid cert-grid">
           <li class="cert-card">
-            <h4>Oracle Fusion AI Agent Studio Foundations Associate</h4>
-            <p><time datetime="2025-07">Jul 2025</time></p>
+            <a class="cert-media cert-badge" href="assets/certifications/previews/oracle-fusion-ai-agent-studio-badge.webp" data-cert-preview="assets/certifications/previews/oracle-fusion-ai-agent-studio-badge.webp" data-preview-title="Oracle Fusion AI Agent Studio Foundations Associate badge" data-certificate="assets/certifications/documents/oracle-fusion-ai-agent-studio.pdf" aria-label="Enlarge badge: Oracle Fusion AI Agent Studio Foundations Associate">
+              <img src="assets/certifications/previews/oracle-fusion-ai-agent-studio-badge.webp" width="552" height="276" loading="lazy" decoding="async" alt="">
+            </a>
+            <div class="cert-body">
+              <h4>Oracle Fusion AI Agent Studio Foundations Associate</h4>
+              <p class="cert-meta">Oracle University · <time datetime="2025-07-30">30 July 2025</time></p>
+              <p>Introduces agent design and workflow automation within Oracle Fusion Applications.</p>
+              <p><strong>Profile relevance:</strong> Extends my enterprise application experience into AI-enabled business workflows.</p>
+              <a class="cert-source" href="https://learn.oracle.com/ols/course/oracle-ai-agent-studio-for-fusion-applications/163512/160251">Credential or course details</a>
+              <div class="cert-actions">
+                <a class="cert-action" href="assets/certifications/documents/oracle-fusion-ai-agent-studio.pdf" data-cert-preview="assets/certifications/previews/oracle-fusion-ai-agent-studio-certificate.webp" data-preview-title="Oracle Fusion AI Agent Studio Foundations Associate certificate" data-certificate="assets/certifications/documents/oracle-fusion-ai-agent-studio.pdf">View certificate</a>
+                <a class="cert-action primary" href="assets/certifications/documents/oracle-fusion-ai-agent-studio.pdf" download>Download PDF</a>
+              </div>
+            </div>
           </li>
           <li class="cert-card">
-            <h4>Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate</h4>
-            <p><time datetime="2025-07">Jul 2025</time></p>
+            <a class="cert-media cert-badge" href="assets/certifications/previews/oci-ai-foundations-badge.webp" data-cert-preview="assets/certifications/previews/oci-ai-foundations-badge.webp" data-preview-title="Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate badge" data-certificate="assets/certifications/documents/oci-ai-foundations.pdf" aria-label="Enlarge badge: Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate">
+              <img src="assets/certifications/previews/oci-ai-foundations-badge.webp" width="552" height="276" loading="lazy" decoding="async" alt="">
+            </a>
+            <div class="cert-body">
+              <h4>Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate</h4>
+              <p class="cert-meta">Oracle University · <time datetime="2025-07-22">22 July 2025</time></p>
+              <p>Covers fundamental AI, machine learning, deep learning and generative AI concepts and their use on OCI.</p>
+              <p><strong>Profile relevance:</strong> Supports technical conversations across infrastructure, AI and product teams.</p>
+              <a class="cert-source" href="https://learn.oracle.com/ols/course/oracle-cloud-infrastructure-ai-foundations/118071/133832">Credential or course details</a>
+              <div class="cert-actions">
+                <a class="cert-action" href="assets/certifications/documents/oci-ai-foundations.pdf" data-cert-preview="assets/certifications/previews/oci-ai-foundations-certificate.webp" data-preview-title="Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate certificate" data-certificate="assets/certifications/documents/oci-ai-foundations.pdf">View certificate</a>
+                <a class="cert-action primary" href="assets/certifications/documents/oci-ai-foundations.pdf" download>Download PDF</a>
+              </div>
+            </div>
           </li>
           <li class="cert-card">
-            <h4>Oracle Cloud Infrastructure 2025 Certified Foundations Associate</h4>
-            <p><time datetime="2025-08">Aug 2025</time></p>
+            <a class="cert-media cert-badge" href="assets/certifications/previews/oci-foundations-badge.webp" data-cert-preview="assets/certifications/previews/oci-foundations-badge.webp" data-preview-title="Oracle Cloud Infrastructure 2025 Certified Foundations Associate badge" data-certificate="assets/certifications/documents/oci-foundations.pdf" aria-label="Enlarge badge: Oracle Cloud Infrastructure 2025 Certified Foundations Associate">
+              <img src="assets/certifications/previews/oci-foundations-badge.webp" width="552" height="276" loading="lazy" decoding="async" alt="">
+            </a>
+            <div class="cert-body">
+              <h4>Oracle Cloud Infrastructure 2025 Certified Foundations Associate</h4>
+              <p class="cert-meta">Oracle University · <time datetime="2025-08-27">27 August 2025</time></p>
+              <p>Covers OCI architecture, identity and access, networking, compute and storage.</p>
+              <p><strong>Profile relevance:</strong> Recognizes the cloud fundamentals I use in platform operations and release readiness.</p>
+              <a class="cert-source" href="https://learn.oracle.com/ols/learning-path/become-an-oci-foundations-associate/146553/163541">Credential or course details</a>
+              <div class="cert-actions">
+                <a class="cert-action" href="assets/certifications/documents/oci-foundations.pdf" data-cert-preview="assets/certifications/previews/oci-foundations-certificate.webp" data-preview-title="Oracle Cloud Infrastructure 2025 Certified Foundations Associate certificate" data-certificate="assets/certifications/documents/oci-foundations.pdf">View certificate</a>
+                <a class="cert-action primary" href="assets/certifications/documents/oci-foundations.pdf" download>Download PDF</a>
+              </div>
+            </div>
           </li>
           <li class="cert-card">
-            <h4>Oracle Data Platform 2025 Certified Foundations Associate</h4>
-            <p><time datetime="2025-09">Sep 2025</time></p>
+            <a class="cert-media cert-badge" href="assets/certifications/previews/oracle-data-platform-foundations-badge.webp" data-cert-preview="assets/certifications/previews/oracle-data-platform-foundations-badge.webp" data-preview-title="Oracle Data Platform 2025 Certified Foundations Associate badge" data-certificate="assets/certifications/documents/oracle-data-platform-foundations.pdf" aria-label="Enlarge badge: Oracle Data Platform 2025 Certified Foundations Associate">
+              <img src="assets/certifications/previews/oracle-data-platform-foundations-badge.webp" width="552" height="276" loading="lazy" decoding="async" alt="">
+            </a>
+            <div class="cert-body">
+              <h4>Oracle Data Platform 2025 Certified Foundations Associate</h4>
+              <p class="cert-meta">Oracle University · <time datetime="2025-09-11">11 September 2025</time></p>
+              <p>Covers Oracle data management, Autonomous Database, and cloud data architectures.</p>
+              <p><strong>Profile relevance:</strong> Adds database and data platform context to my enterprise release and infrastructure work.</p>
+              <a class="cert-source" href="https://www.coursera.org/learn/oracle-cloud-infrastructure-data-foundations-asssociate">Credential or course details</a>
+              <div class="cert-actions">
+                <a class="cert-action" href="assets/certifications/documents/oracle-data-platform-foundations.pdf" data-cert-preview="assets/certifications/previews/oracle-data-platform-foundations-certificate.webp" data-preview-title="Oracle Data Platform 2025 Certified Foundations Associate certificate" data-certificate="assets/certifications/documents/oracle-data-platform-foundations.pdf">View certificate</a>
+                <a class="cert-action primary" href="assets/certifications/documents/oracle-data-platform-foundations.pdf" download>Download PDF</a>
+              </div>
+            </div>
           </li>
         </ul>
       </section>
-      <section class="cert-group" aria-labelledby="course-certificates-title">
-        <h3 id="course-certificates-title">Course Certificates</h3>
+      <section class="cert-group" id="cert-group-iit-bombay-postgraduate" aria-labelledby="cert-title-iit-bombay-postgraduate">
+        <h3 id="cert-title-iit-bombay-postgraduate">IIT Bombay Postgraduate</h3>
         <ul class="card-grid cert-grid">
           <li class="cert-card">
-            <h4>Foundational Maths for ML: Statistics</h4>
-            <p>NPTEL+ · <time datetime="2026-06">Jun 2026</time></p>
+            <a class="cert-media cert-document" href="assets/certifications/previews/iitb-statistical-foundations-certificate.webp" data-cert-preview="assets/certifications/previews/iitb-statistical-foundations-certificate.webp" data-preview-title="Statistical Foundations of Machine Learning certificate" data-certificate="assets/certifications/documents/iitb-statistical-foundations.pdf" aria-label="Enlarge certificate: Statistical Foundations of Machine Learning">
+              <img src="assets/certifications/previews/iitb-statistical-foundations-certificate.webp" width="1450" height="1025" loading="lazy" decoding="async" alt="">
+            </a>
+            <div class="cert-body">
+              <h4>Statistical Foundations of Machine Learning</h4>
+              <p class="cert-meta">IIT Bombay · C-MInDS · <time datetime="2026-05-30">January–May 2026 · 6 credits</time></p>
+              <p>Covers probability, estimation, hypothesis testing and regression as part of postgraduate coursework.</p>
+              <p><strong>Profile relevance:</strong> Strengthens how I interpret model performance, uncertainty and experimental results.</p>
+              <a class="cert-source" href="https://www.eo.iitb.ac.in/degree/epgd/ai-ds/IITB_ePGD_AI-DS_6DEC.pdf#page=7">Credential or course details</a>
+              <div class="cert-actions">
+                <a class="cert-action" href="assets/certifications/documents/iitb-statistical-foundations.pdf" data-cert-preview="assets/certifications/previews/iitb-statistical-foundations-certificate.webp" data-preview-title="Statistical Foundations of Machine Learning certificate" data-certificate="assets/certifications/documents/iitb-statistical-foundations.pdf">View certificate</a>
+                <a class="cert-action primary" href="assets/certifications/documents/iitb-statistical-foundations.pdf" download>Download PDF</a>
+              </div>
+            </div>
           </li>
           <li class="cert-card">
-            <h4>Foundational Maths for ML: Optimization</h4>
-            <p>NPTEL+ · <time datetime="2026-04">Apr 2026</time></p>
-          </li>
-          <li class="cert-card">
-            <h4>AI/ML using Python</h4>
-            <p>IITM Pravartak, SWAYAM Plus · <time datetime="2026-03">Mar 2026</time></p>
-          </li>
-          <li class="cert-card">
-            <h4>Generative AI for Everyone</h4>
-            <p>DeepLearning.AI · <time datetime="2026-01">Jan 2026</time></p>
+            <a class="cert-media cert-document" href="assets/certifications/previews/iitb-programming-for-ml-certificate.webp" data-cert-preview="assets/certifications/previews/iitb-programming-for-ml-certificate.webp" data-preview-title="Programming for Machine Learning and Data Science certificate" data-certificate="assets/certifications/documents/iitb-programming-for-ml.pdf" aria-label="Enlarge certificate: Programming for Machine Learning and Data Science">
+              <img src="assets/certifications/previews/iitb-programming-for-ml-certificate.webp" width="1450" height="1025" loading="lazy" decoding="async" alt="">
+            </a>
+            <div class="cert-body">
+              <h4>Programming for Machine Learning and Data Science</h4>
+              <p class="cert-meta">IIT Bombay · C-MInDS · <time datetime="2026-05-30">January–May 2026 · 6 credits</time></p>
+              <p>Covers Python, data exploration, preprocessing, feature engineering and model evaluation.</p>
+              <p><strong>Profile relevance:</strong> Connects my programming background to reproducible ML experiments and notebooks.</p>
+              <a class="cert-source" href="https://www.eo.iitb.ac.in/degree/epgd/ai-ds/IITB_ePGD_AI-DS_6DEC.pdf#page=7">Credential or course details</a>
+              <div class="cert-actions">
+                <a class="cert-action" href="assets/certifications/documents/iitb-programming-for-ml.pdf" data-cert-preview="assets/certifications/previews/iitb-programming-for-ml-certificate.webp" data-preview-title="Programming for Machine Learning and Data Science certificate" data-certificate="assets/certifications/documents/iitb-programming-for-ml.pdf">View certificate</a>
+                <a class="cert-action primary" href="assets/certifications/documents/iitb-programming-for-ml.pdf" download>Download PDF</a>
+              </div>
+            </div>
           </li>
         </ul>
       </section>
+      <section class="cert-group" id="cert-group-course-certificates" aria-labelledby="cert-title-course-certificates">
+        <h3 id="cert-title-course-certificates">Course Certificates</h3>
+        <ul class="card-grid cert-grid">
+          <li class="cert-card">
+            <a class="cert-media cert-document" href="assets/certifications/documents/nptel-statistics.webp" data-cert-preview="assets/certifications/documents/nptel-statistics.webp" data-preview-title="Foundational Maths for ML: Statistics certificate" data-certificate="assets/certifications/documents/nptel-statistics.webp" aria-label="Enlarge certificate: Foundational Maths for ML: Statistics">
+              <img src="assets/certifications/documents/nptel-statistics.webp" width="1280" height="905" loading="lazy" decoding="async" alt="">
+            </a>
+            <div class="cert-body">
+              <h4>Foundational Maths for ML: Statistics</h4>
+              <p class="cert-meta">NPTEL+ · <time datetime="2026-06-07">6–7 June 2026</time></p>
+              <p>A workshop on probability, parameter estimation and statistical ideas used in machine learning.</p>
+              <p><strong>Profile relevance:</strong> Supports more careful interpretation of data, estimates and uncertainty in model results.</p>
+              <a class="cert-source" href="https://archive-elearn.nptel.ac.in/shop/c-minds-iit-bombay/foundational-maths-for-ml-statistics/">Credential or course details</a>
+              <div class="cert-actions">
+                <a class="cert-action" href="assets/certifications/documents/nptel-statistics.webp" data-cert-preview="assets/certifications/documents/nptel-statistics.webp" data-preview-title="Foundational Maths for ML: Statistics certificate" data-certificate="assets/certifications/documents/nptel-statistics.webp">View certificate</a>
+                <a class="cert-action primary" href="assets/certifications/documents/nptel-statistics.webp" download>Download image</a>
+              </div>
+            </div>
+          </li>
+          <li class="cert-card">
+            <a class="cert-media cert-document" href="assets/certifications/documents/nptel-optimization.webp" data-cert-preview="assets/certifications/documents/nptel-optimization.webp" data-preview-title="Foundational Maths for ML: Optimization certificate" data-certificate="assets/certifications/documents/nptel-optimization.webp" aria-label="Enlarge certificate: Foundational Maths for ML: Optimization">
+              <img src="assets/certifications/documents/nptel-optimization.webp" width="1280" height="905" loading="lazy" decoding="async" alt="">
+            </a>
+            <div class="cert-body">
+              <h4>Foundational Maths for ML: Optimization</h4>
+              <p class="cert-meta">NPTEL+ · <time datetime="2026-04-12">11–12 April 2026</time></p>
+              <p>A workshop on convex optimization and duality, with applications to regression and support vector machines.</p>
+              <p><strong>Profile relevance:</strong> Adds mathematical context to the model tuning and kernel comparisons in my classification work.</p>
+              <a class="cert-source" href="https://archive-elearn.nptel.ac.in/shop/completed-courses/short-term-programs-completed/foundational-maths-for-ml-optimization/">Credential or course details</a>
+              <div class="cert-actions">
+                <a class="cert-action" href="assets/certifications/documents/nptel-optimization.webp" data-cert-preview="assets/certifications/documents/nptel-optimization.webp" data-preview-title="Foundational Maths for ML: Optimization certificate" data-certificate="assets/certifications/documents/nptel-optimization.webp">View certificate</a>
+                <a class="cert-action primary" href="assets/certifications/documents/nptel-optimization.webp" download>Download image</a>
+              </div>
+            </div>
+          </li>
+          <li class="cert-card">
+            <a class="cert-media cert-document" href="assets/certifications/documents/iitm-ai-ml-python.webp" data-cert-preview="assets/certifications/documents/iitm-ai-ml-python.webp" data-preview-title="AI/ML using Python certificate" data-certificate="assets/certifications/documents/iitm-ai-ml-python.webp" aria-label="Enlarge certificate: AI/ML using Python">
+              <img src="assets/certifications/documents/iitm-ai-ml-python.webp" width="1280" height="903" loading="lazy" decoding="async" alt="">
+            </a>
+            <div class="cert-body">
+              <h4>AI/ML using Python</h4>
+              <p class="cert-meta">IITM Pravartak · SWAYAM Plus · <time datetime="2026-03-01">March 2026</time></p>
+              <p>Introduces Python for data science, data visualization and applied AI and ML workflows.</p>
+              <p><strong>Profile relevance:</strong> Supports hands-on Python experimentation alongside my platform and automation work.</p>
+              <a class="cert-source" href="https://swayamplus.education.gov.in/courses/ai-ml-using-python">Credential or course details</a>
+              <div class="cert-actions">
+                <a class="cert-action" href="assets/certifications/documents/iitm-ai-ml-python.webp" data-cert-preview="assets/certifications/documents/iitm-ai-ml-python.webp" data-preview-title="AI/ML using Python certificate" data-certificate="assets/certifications/documents/iitm-ai-ml-python.webp">View certificate</a>
+                <a class="cert-action primary" href="assets/certifications/documents/iitm-ai-ml-python.webp" download>Download image</a>
+              </div>
+            </div>
+          </li>
+          <li class="cert-card">
+            <a class="cert-media cert-document" href="assets/certifications/previews/deeplearning-ai-genai-everyone-certificate.webp" data-cert-preview="assets/certifications/previews/deeplearning-ai-genai-everyone-certificate.webp" data-preview-title="Generative AI for Everyone certificate" data-certificate="assets/certifications/documents/deeplearning-ai-genai-everyone.pdf" aria-label="Enlarge certificate: Generative AI for Everyone">
+              <img src="assets/certifications/previews/deeplearning-ai-genai-everyone-certificate.webp" width="902" height="698" loading="lazy" decoding="async" alt="">
+            </a>
+            <div class="cert-body">
+              <h4>Generative AI for Everyone</h4>
+              <p class="cert-meta">DeepLearning.AI · Coursera · <time datetime="2026-01-14">14 January 2026</time></p>
+              <p>Introduces generative AI use cases, limitations and its impact on work and society.</p>
+              <p><strong>Profile relevance:</strong> Helps me explain AI opportunities and practical limitations to stakeholders.</p>
+              <a class="cert-source" href="https://www.deeplearning.ai/courses/generative-ai-for-everyone">Credential or course details</a>
+              <div class="cert-actions">
+                <a class="cert-action" href="assets/certifications/documents/deeplearning-ai-genai-everyone.pdf" data-cert-preview="assets/certifications/previews/deeplearning-ai-genai-everyone-certificate.webp" data-preview-title="Generative AI for Everyone certificate" data-certificate="assets/certifications/documents/deeplearning-ai-genai-everyone.pdf">View certificate</a>
+                <a class="cert-action primary" href="assets/certifications/documents/deeplearning-ai-genai-everyone.pdf" download>Download PDF</a>
+              <a class="cert-action" href="https://coursera.org/verify/MZVPP3WHSU6B">Verify on Coursera</a>
+              </div>
+            </div>
+          </li>
+          <li class="cert-card">
+            <a class="cert-media cert-document" href="assets/certifications/previews/umd-ai-career-empowerment-certificate.webp" data-cert-preview="assets/certifications/previews/umd-ai-career-empowerment-certificate.webp" data-preview-title="AI and Career Empowerment certificate" data-certificate="assets/certifications/documents/umd-ai-career-empowerment.pdf" aria-label="Enlarge certificate: AI and Career Empowerment">
+              <img src="assets/certifications/previews/umd-ai-career-empowerment-certificate.webp" width="1063" height="817" loading="lazy" decoding="async" alt="">
+            </a>
+            <div class="cert-body">
+              <h4>AI and Career Empowerment</h4>
+              <p class="cert-meta">University of Maryland · Robert H. Smith School of Business · <time datetime="2025-09-17">17 September 2025</time></p>
+              <p>A non-credit course that explores how AI is changing business functions and career opportunities.</p>
+              <p><strong>Profile relevance:</strong> Adds a business and workforce perspective to my technical AI and engineering background.</p>
+              <a class="cert-source" href="https://www.rhsmith.umd.edu/programs/executive-education/learning-opportunities-individuals/free-online-certificate-artificial-intelligence-and-career-empowerment">Credential or course details</a>
+              <div class="cert-actions">
+                <a class="cert-action" href="assets/certifications/documents/umd-ai-career-empowerment.pdf" data-cert-preview="assets/certifications/previews/umd-ai-career-empowerment-certificate.webp" data-preview-title="AI and Career Empowerment certificate" data-certificate="assets/certifications/documents/umd-ai-career-empowerment.pdf">View certificate</a>
+                <a class="cert-action primary" href="assets/certifications/documents/umd-ai-career-empowerment.pdf" download>Download PDF</a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <dialog id="cert-preview" aria-labelledby="cert-preview-title">
+        <div class="cert-preview-inner">
+          <div class="cert-preview-top">
+            <h3 id="cert-preview-title">Credential preview</h3>
+            <form method="dialog"><button class="cert-close" type="submit" autofocus>Close</button></form>
+          </div>
+          <img id="cert-preview-image" alt="">
+          <div class="cert-preview-footer">
+            <a class="cert-action primary" id="cert-preview-download" download>Download certificate</a>
+          </div>
+        </div>
+      </dialog>
     </div>
-
 
     <div class="view subpage" id="contact" tabindex="-1" aria-labelledby="contact-title">
       <div class="contact-deck">
