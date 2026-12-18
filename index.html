@@ -39,7 +39,6 @@
     .row { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:.15rem 1rem; }
     .row :is(time,.date) { font-size:.9rem; color:var(--muted); }
     .role { font-weight:500; font-size:.95rem; color:var(--muted); }
-    .publication { background:var(--panel); border:1px solid var(--line); border-radius:.6rem; padding:1rem; margin-bottom:1rem; }
     .credentials { list-style:none; padding:0; margin:0; }
     .credentials li { padding:.15rem 0; }
     @media (max-width:35rem) {
@@ -55,7 +54,7 @@
       .intro { padding-block:.2rem 1rem; }
       .wrap { width:100%; }
       h2,h3,h4 { break-after:avoid; }
-      .metrics,.publication { break-inside:avoid; }
+      .metrics { break-inside:avoid; }
     }
     .site-nav { position:sticky; top:0; z-index:1; background:#fff; border-bottom:1px solid var(--line); }
     .nav-links { display:flex; flex-wrap:wrap; gap:.25rem .75rem; }
@@ -67,8 +66,7 @@
     .nav-links a:focus-visible { outline-offset:-4px; }
     .nav-links a[aria-current="page"] { color:var(--teal); border-bottom-color:var(--teal); }
     .view { scroll-margin-top:4rem; }
-    #projects:not(:target), #contact:not(:target),
-    #projects:target ~ #home, #contact:target ~ #home { display:none; }
+    .subpage:not(:target), .subpage:target ~ #home { display:none; }
     .subpage { padding-top:clamp(1.3rem, 4vw, 2.65rem); }
     .subpage h2 {
       margin-bottom:1rem; border:0; padding:0; color:var(--navy);
@@ -87,8 +85,8 @@
     .card a { display:inline-block; margin-top:.3rem; font-weight:650; }
     .card :last-child { margin-bottom:0; }
     @media print {
-      .site-nav, #projects:target, #contact:target { display:none; }
-      #projects:target ~ #home, #contact:target ~ #home { display:block; }
+      .site-nav, .subpage:target { display:none; }
+      .subpage:target ~ #home { display:block; }
     }
     @media screen {
       body:has(#contact:target) {
@@ -166,6 +164,54 @@
     @media (max-width:43rem) {
       #contact .contact-deck { grid-template-columns:minmax(0,1fr); }
     }
+    #projects .card-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    #projects .card {
+      display:flex; flex-direction:column; align-items:flex-start;
+      border-top:3px solid #8bbdb5; background:#f7faf9;
+      padding:clamp(1rem, 3vw, 1.45rem);
+    }
+    #projects .card a { margin-top:auto; padding-top:.6rem; }
+    .paper-feature {
+      display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);
+      overflow:hidden; border:1px solid var(--line); border-radius:1rem;
+      box-shadow:0 .65rem 1.6rem rgba(19,44,62,.08);
+    }
+    .paper-summary {
+      padding:clamp(1.25rem, 4vw, 2.8rem);
+      background:linear-gradient(145deg,#164556,var(--navy) 75%); color:#e1f2ee;
+    }
+    .paper-summary h3 { color:#fff; font-size:clamp(1.65rem, 4vw, 2.65rem); }
+    .paper-summary p { max-width:48ch; margin:1rem 0 1.3rem; }
+    .paper-link {
+      display:inline-flex; align-items:center; justify-content:center; gap:.45rem;
+      min-height:2.75rem; padding:.5rem .9rem; border-radius:.55rem;
+      background:#bdf0e2; color:var(--navy); text-decoration:none; font-weight:700;
+    }
+    .paper-link:hover { background:#def9f1; }
+    .paper-link:focus-visible { outline-color:#fff; }
+    .paper-details {
+      display:grid; align-content:center; min-width:0; margin:0;
+      padding:clamp(1.25rem, 4vw, 2.25rem); background:var(--panel);
+    }
+    .paper-details div + div { margin-top:.8rem; padding-top:.8rem; border-top:1px solid var(--line); }
+    .paper-details dt { color:var(--teal); font-weight:700; }
+    .paper-details dd { margin:0; overflow-wrap:anywhere; }
+    .cert-group { margin-top:1.55rem; }
+    .cert-group + .cert-group { margin-top:2rem; }
+    .cert-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr)); margin-top:.8rem; }
+    .cert-card {
+      display:flex; flex-direction:column; justify-content:space-between; gap:.85rem;
+      padding:1.15rem; border:1px solid var(--line); border-top:3px solid #8bbdb5;
+      border-radius:.7rem; background:#f7faf9;
+    }
+    .cert-card h4 { margin:0; line-height:1.4; overflow-wrap:anywhere; }
+    .cert-card p { margin:0; color:var(--muted); font-size:.9rem; }
+    @media (max-width:40rem) {
+      .nav-links { column-gap:.3rem; }
+      .nav-links a { padding-inline:.6rem; }
+      .view { scroll-margin-top:7rem; }
+      #projects .card-grid, .paper-feature { grid-template-columns:minmax(0,1fr); }
+    }
   </style>
 </head>
 <body>
@@ -188,6 +234,8 @@
     <div class="wrap nav-links">
       <a href="#home" aria-current="page">Home</a>
       <a href="#projects">Projects</a>
+      <a href="#white-papers">White Papers</a>
+      <a href="#certifications">Certifications</a>
       <a href="#contact">Contact</a>
     </div>
   </nav>
@@ -196,11 +244,6 @@
     <div class="view subpage" id="projects" tabindex="-1" aria-labelledby="projects-title">
       <h2 id="projects-title">Projects</h2>
       <ul class="card-grid">
-        <li class="card">
-          <h3>Deployment Intelligence v1.0</h3>
-          <p>Designed a release-readiness architecture that brings deployment validation evidence and operating-environment signals into pre-cutover assessments. Implementation of the readiness checks is in progress.</p>
-          <a href="https://doi.org/10.5281/zenodo.21976359">Read the white paper on Zenodo</a>
-        </li>
         <li class="card">
           <h3>Offline Wikipedia RAG</h3>
           <p>Coordinated team planning and built an offline Q&amp;A prototype with resumable indexing and passage citations. In development tests, hybrid Chroma and BM25 retrieved source articles more often than vector search alone, with longer lookups.</p>
@@ -222,6 +265,95 @@
         </li>
       </ul>
     </div>
+
+    <div class="view subpage" id="white-papers" tabindex="-1" aria-labelledby="white-papers-title">
+      <h2 id="white-papers-title">White Papers</h2>
+      <article class="paper-feature">
+        <div class="paper-summary">
+          <h3>Deployment Intelligence v1.0</h3>
+          <p>A release-readiness architecture that combines deployment validation evidence with signals from the operating environment to assess readiness before cutover.</p>
+          <a class="paper-link" href="https://doi.org/10.5281/zenodo.21976359">Read on Zenodo <span aria-hidden="true">↗</span></a>
+        </div>
+        <dl class="paper-details">
+          <div>
+            <dt>Repository</dt>
+            <dd>Zenodo</dd>
+          </div>
+          <div>
+            <dt>DOI</dt>
+            <dd>10.5281/zenodo.21976359</dd>
+          </div>
+          <div>
+            <dt>Implementation status</dt>
+            <dd>Readiness checks in progress</dd>
+          </div>
+        </dl>
+      </article>
+    </div>
+
+    <div class="view subpage" id="certifications" tabindex="-1" aria-labelledby="certifications-title">
+      <h2 id="certifications-title">Certifications</h2>
+      <section class="cert-group" aria-labelledby="oracle-professional-title">
+        <h3 id="oracle-professional-title">Oracle Professional</h3>
+        <ul class="card-grid cert-grid">
+          <li class="cert-card">
+            <h4>Oracle Cloud Infrastructure 2025 Certified Generative AI Professional</h4>
+            <p><time datetime="2025-07">Jul 2025</time></p>
+          </li>
+          <li class="cert-card">
+            <h4>Oracle Cloud Infrastructure 2025 Certified Data Science Professional</h4>
+            <p><time datetime="2025-07">Jul 2025</time></p>
+          </li>
+          <li class="cert-card">
+            <h4>Oracle AI Vector Search Certified Professional</h4>
+            <p><time datetime="2025-08">Aug 2025</time></p>
+          </li>
+        </ul>
+      </section>
+      <section class="cert-group" aria-labelledby="oracle-associate-title">
+        <h3 id="oracle-associate-title">Oracle Foundations and Associate</h3>
+        <ul class="card-grid cert-grid">
+          <li class="cert-card">
+            <h4>Oracle Fusion AI Agent Studio Foundations Associate</h4>
+            <p><time datetime="2025-07">Jul 2025</time></p>
+          </li>
+          <li class="cert-card">
+            <h4>Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate</h4>
+            <p><time datetime="2025-07">Jul 2025</time></p>
+          </li>
+          <li class="cert-card">
+            <h4>Oracle Cloud Infrastructure 2025 Certified Foundations Associate</h4>
+            <p><time datetime="2025-08">Aug 2025</time></p>
+          </li>
+          <li class="cert-card">
+            <h4>Oracle Data Platform 2025 Certified Foundations Associate</h4>
+            <p><time datetime="2025-09">Sep 2025</time></p>
+          </li>
+        </ul>
+      </section>
+      <section class="cert-group" aria-labelledby="course-certificates-title">
+        <h3 id="course-certificates-title">Course Certificates</h3>
+        <ul class="card-grid cert-grid">
+          <li class="cert-card">
+            <h4>Foundational Maths for ML: Statistics</h4>
+            <p>NPTEL+ · <time datetime="2026-06">Jun 2026</time></p>
+          </li>
+          <li class="cert-card">
+            <h4>Foundational Maths for ML: Optimization</h4>
+            <p>NPTEL+ · <time datetime="2026-04">Apr 2026</time></p>
+          </li>
+          <li class="cert-card">
+            <h4>AI/ML using Python</h4>
+            <p>IITM Pravartak, SWAYAM Plus · <time datetime="2026-03">Mar 2026</time></p>
+          </li>
+          <li class="cert-card">
+            <h4>Generative AI for Everyone</h4>
+            <p>DeepLearning.AI · <time datetime="2026-01">Jan 2026</time></p>
+          </li>
+        </ul>
+      </section>
+    </div>
+
 
     <div class="view subpage" id="contact" tabindex="-1" aria-labelledby="contact-title">
       <div class="contact-deck">
@@ -271,7 +403,7 @@
 
       <section>
         <h2>Executive summary</h2>
-        <p>Lead <strong>Soarian Financials</strong> releases through general availability (GA) and coordinate deployment readiness across Oracle Cloud Infrastructure (OCI) and on-premises environments. Published <strong>Deployment Intelligence v1.0</strong>, a reference architecture for pre-cutover risk assessment.</p>
+        <p>Lead <strong>Soarian Financials</strong> releases through general availability (GA) and coordinate deployment readiness across Oracle Cloud Infrastructure (OCI) and on-premises environments. Published <a href="#white-papers"><strong>Deployment Intelligence v1.0</strong></a>, a reference architecture for pre-cutover risk assessment.</p>
       </section>
 
       <section>
@@ -322,15 +454,7 @@
       </section>
 
       <section>
-        <h2>Architecture research &amp; applied AI</h2>
-        <article class="publication">
-          <div class="row">
-            <h3>Deployment Intelligence v1.0</h3>
-            <span class="date">White paper · Zenodo</span>
-          </div>
-          <p><strong>Release Readiness Architecture.</strong> Designed a framework that brings deployment validation evidence and operating-environment signals into pre-cutover readiness assessment. Implementation of the readiness checks is in progress.</p>
-          <a href="https://doi.org/10.5281/zenodo.21976359">DOI 10.5281/zenodo.21976359</a>
-        </article>
+        <h2>Applied AI</h2>
         <article>
           <h3>Applied AI and ML <span class="role">· IIT Bombay coursework</span></h3>
           <ul class="details">
@@ -343,7 +467,7 @@
       </section>
 
       <section>
-        <h2>Education &amp; credentials</h2>
+        <h2>Education &amp; professional development</h2>
         <article>
           <div class="row">
             <h3>Indian Institute of Technology Bombay</h3>
@@ -356,22 +480,7 @@
           </div>
           <p>B.Tech in Electronics and Communications Engineering · First Class</p>
         </article>
-        <article>
-          <h3>Oracle certifications</h3>
-          <h4>Professional</h4>
-          <ul class="credentials">
-            <li class="row"><span>Oracle Cloud Infrastructure 2025 Certified Generative AI Professional</span><time datetime="2025-07">Jul 2025</time></li>
-            <li class="row"><span>Oracle Cloud Infrastructure 2025 Certified Data Science Professional</span><time datetime="2025-07">Jul 2025</time></li>
-            <li class="row"><span>Oracle AI Vector Search Certified Professional</span><time datetime="2025-08">Aug 2025</time></li>
-          </ul>
-          <h4>Foundations and Associate</h4>
-          <ul class="credentials">
-            <li class="row"><span>Oracle Fusion AI Agent Studio Foundations Associate</span><time datetime="2025-07">Jul 2025</time></li>
-            <li class="row"><span>Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate</span><time datetime="2025-07">Jul 2025</time></li>
-            <li class="row"><span>Oracle Cloud Infrastructure 2025 Certified Foundations Associate</span><time datetime="2025-08">Aug 2025</time></li>
-            <li class="row"><span>Oracle Data Platform 2025 Certified Foundations Associate</span><time datetime="2025-09">Sep 2025</time></li>
-          </ul>
-        </article>
+        <p><a href="#certifications">View Oracle certifications</a></p>
         <article>
           <h3>Professional development</h3>
           <ul class="credentials">
