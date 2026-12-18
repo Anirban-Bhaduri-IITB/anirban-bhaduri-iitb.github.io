@@ -90,6 +90,82 @@
       .site-nav, #projects:target, #contact:target { display:none; }
       #projects:target ~ #home, #contact:target ~ #home { display:block; }
     }
+    @media screen {
+      body:has(#contact:target) {
+        min-height:100vh;
+        background:
+          radial-gradient(ellipse at 78% 48%, #def0eb 0%, transparent 55%),
+          linear-gradient(155deg, #f8fcfb, #edf6f4);
+      }
+    }
+    #contact .contact-deck {
+      display:grid; grid-template-columns:minmax(0, 1.25fr) minmax(0, 1fr);
+      overflow:hidden; border:1px solid #cddedc; border-radius:1.35rem;
+      box-shadow:0 1.15rem 2.75rem rgba(19,44,62,.10);
+    }
+    #contact .contact-feature {
+      display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between;
+      gap:clamp(2.75rem, 7vw, 5.75rem); min-width:0;
+      padding:clamp(1.35rem, 4.6vw, 3.2rem);
+      background:
+        repeating-radial-gradient(circle at 100% 0, transparent 0 28px, rgba(152,221,209,.12) 29px 30px, transparent 31px 42px),
+        linear-gradient(145deg, #143649, #102737 72%);
+      color:#fff;
+    }
+    #contact .contact-location {
+      display:flex; align-items:center; gap:.6rem; margin:0 0 .85rem;
+      color:#bfe4de; font-size:.9rem;
+    }
+    #contact .contact-location::before {
+      content:""; width:.53rem; height:.53rem; flex:none;
+      border-radius:50%; background:#9edfd4;
+    }
+    #contact #contact-title {
+      margin:0; color:#fff; font-size:clamp(2.65rem, 7vw, 5.1rem);
+      font-weight:750; letter-spacing:-.06em; line-height:1;
+    }
+    #contact .contact-intro {
+      margin:.95rem 0 0; max-width:31ch; color:#daeee9;
+      font-size:clamp(1rem, 1.75vw, 1.15rem);
+    }
+    #contact .contact-email { min-width:0; max-width:100%; }
+    #contact .contact-email-address {
+      display:block; margin:0 0 .95rem; color:#bdf0e2;
+      font-size:clamp(1.12rem, 2.65vw, 1.85rem); font-weight:650;
+      line-height:1.35; overflow-wrap:anywhere;
+    }
+    #contact .contact-actions { display:flex; flex-wrap:wrap; gap:.65rem; }
+    #contact .contact-action {
+      display:inline-flex; align-items:center; justify-content:center; min-height:2.75rem;
+      padding:.5rem .9rem; border:1px solid #a2c7c2; border-radius:.58rem;
+      color:#fff; background:transparent; text-decoration:none; font:inherit;
+      font-weight:650; cursor:pointer;
+    }
+    #contact .contact-action[hidden] { display:none; }
+    #contact .contact-action:hover { background:#224a58; }
+    #contact .contact-action-primary {
+      border-color:#bdf0e2; background:#bdf0e2; color:#102737;
+    }
+    #contact .contact-action-primary:hover { background:#def9f1; border-color:#def9f1; }
+    #contact .contact-feedback { color:#daeee9; font-size:.9rem; }
+    #contact .contact-feedback:not(:empty) { margin-top:.55rem; }
+    #contact .contact-channels {
+      display:grid; align-content:center; gap:.8rem; min-width:0;
+      list-style:none; margin:0; padding:clamp(1rem, 3vw, 2rem);
+      background:#f2f7f6;
+    }
+    #contact .contact-channel {
+      display:flex; justify-content:space-between; align-items:center; gap:.8rem;
+      padding:.92rem 1rem; border:1px solid #d3e2df; border-radius:.75rem;
+      background:#fff; text-decoration:none;
+    }
+    #contact .contact-channel:hover { background:#e5f3f0; border-color:#7eaca5; }
+    #contact .contact-channel strong { display:block; color:var(--navy); }
+    #contact .contact-channel small { display:block; color:var(--muted); overflow-wrap:anywhere; }
+    #contact .contact-arrow { flex:none; color:var(--teal); font-size:1.25rem; }
+    @media (max-width:43rem) {
+      #contact .contact-deck { grid-template-columns:minmax(0,1fr); }
+    }
   </style>
 </head>
 <body>
@@ -146,18 +222,42 @@
     </div>
 
     <div class="view subpage" id="contact" tabindex="-1" aria-labelledby="contact-title">
-      <h2 id="contact-title">Contact</h2>
-      <p>Kolkata, India</p>
-      <ul class="card-grid">
-        <li class="card">
-          <h3>LinkedIn</h3>
-          <a href="https://www.linkedin.com/in/anirban-bhaduri-b80a5b376">Connect with Anirban Bhaduri</a>
-        </li>
-        <li class="card">
-          <h3>GitHub</h3>
-          <a href="https://github.com/Anirban-Bhaduri-IITB">View Anirban-Bhaduri-IITB</a>
-        </li>
-      </ul>
+      <div class="contact-deck">
+        <div class="contact-feature">
+          <div>
+            <p class="contact-location">Kolkata, India</p>
+            <h2 id="contact-title">Contact</h2>
+            <p class="contact-intro">Get in touch about platform engineering, release reliability, or applied AI projects.</p>
+          </div>
+          <div class="contact-email">
+            <p class="contact-email-address" id="contact-email-address">ani.bhaduri@gmail.com</p>
+            <div class="contact-actions">
+              <a class="contact-action contact-action-primary" href="mailto:ani.bhaduri@gmail.com">Send email</a>
+              <button class="contact-action" id="copy-contact-email" type="button" hidden>Copy email</button>
+            </div>
+            <div class="contact-feedback" id="contact-copy-status" role="status"></div>
+          </div>
+        </div>
+        <ul class="contact-channels" aria-label="More ways to connect">
+          <li>
+            <a class="contact-channel" href="tel:+919836493330">
+              <span><strong>Phone</strong><small>+91 9836493330</small></span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-channel" href="https://www.linkedin.com/in/anirban-bhaduri-b80a5b376">
+              <span><strong>LinkedIn</strong><small>Connect with Anirban Bhaduri</small></span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-channel" href="https://github.com/Anirban-Bhaduri-IITB">
+              <span><strong>GitHub</strong><small>Anirban-Bhaduri-IITB</small></span>
+              <span class="contact-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
     </div>
 
     <div class="view" id="home" tabindex="-1">
@@ -300,6 +400,30 @@
 
     window.addEventListener("hashchange", updateNavigation);
     updateNavigation();
+  </script>
+  <script>
+    {
+      const copyButton = document.getElementById("copy-contact-email");
+      const emailAddress = document.getElementById("contact-email-address");
+      const status = document.getElementById("contact-copy-status");
+
+      copyButton.hidden = false;
+      copyButton.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(emailAddress.textContent.trim());
+          status.textContent = "Email address copied.";
+        } catch {
+          const selection = window.getSelection();
+          if (selection) {
+            const range = document.createRange();
+            range.selectNodeContents(emailAddress);
+            selection.removeAllRanges();
+            selection.addRange(range);
+          }
+          status.textContent = "Automatic copy is unavailable. Copy the email address manually.";
+        }
+      });
+    }
   </script>
 </body>
 </html>
