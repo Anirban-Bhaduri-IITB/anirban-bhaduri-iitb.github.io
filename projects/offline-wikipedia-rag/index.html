@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the IIT Bombay Offline Wikipedia RAG project, download the report and slides, and run the Jupyter notebooks.">
+  <title>Offline Wikipedia RAG | Anirban Bhaduri</title>
+  <style>
+    :root { --navy:#132c3e; --ink:#203341; --teal:#096b66; --muted:#4b6473; --line:#cadadb; --panel:#edf5f4; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:#fff; font:1rem/1.65 Aptos,"Segoe UI",system-ui,sans-serif; overflow-wrap:anywhere; }
+    .wrap { width:min(100% - 2rem, 64rem); margin-inline:auto; }
+    a { color:var(--teal); text-underline-offset:.2em; }
+    a:focus-visible, summary:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+    .skip { position:absolute; transform:translateY(-200%); padding:.5rem; background:#fff; z-index:2; }
+    .skip:focus { transform:translateY(0); }
+    .hero { color:#fff; background:radial-gradient(ellipse at 94% 16%,#246253,transparent 54%),var(--navy); padding:1.25rem 0 2.5rem; }
+    .hero a { color:#d3f5eb; }
+    .hero h1 { margin:.45rem 0 .65rem; font-size:clamp(2.3rem,7vw,4.8rem); line-height:1.02; letter-spacing:-.05em; }
+    .hero p { max-width:64ch; margin:0; }
+    .hero .project-context { color:#c4e9df; margin-top:2rem; font-weight:650; }
+    .jump-links { background:var(--panel); border-bottom:1px solid var(--line); }
+    .actions { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem 1.1rem; }
+    .jump-links .actions { padding:.7rem 0; }
+    .jump-links a { color:var(--navy); font-weight:650; }
+    .button { display:inline-flex; align-items:center; min-height:2.75rem; padding:.45rem .8rem; border:1px solid var(--teal); border-radius:.5rem; background:var(--teal); color:#fff; text-decoration:none; font-weight:650; }
+    .button:hover { background:#08504d; }
+    main { padding-bottom:2.5rem; }
+    section { margin:2rem 0; scroll-margin-top:1rem; }
+    h2,h3 { color:var(--navy); line-height:1.26; }
+    h2 { margin:0 0 .8rem; font-size:clamp(1.55rem,4vw,2.1rem); letter-spacing:-.025em; }
+    h3 { margin:0 0 .5rem; font-size:1.15rem; }
+    p { margin:.45rem 0 .8rem; }
+    ul,ol { padding-left:1.3rem; }
+    li + li { margin-top:.35rem; }
+    .metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; list-style:none; padding:0; margin:1.35rem 0 .7rem; }
+    .metrics li { margin:0; padding:.95rem; background:var(--panel); border:1px solid var(--line); border-radius:.65rem; }
+    .metrics strong { display:block; color:var(--navy); font-size:1.6rem; }
+    .context { color:var(--muted); font-size:.94rem; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:.8rem; list-style:none; padding:0; margin:0; }
+    .grid li { margin:0; padding:1rem; border:1px solid var(--line); border-top:3px solid #8bbdb5; border-radius:.65rem; }
+    .download-grid li { display:flex; flex-direction:column; align-items:flex-start; }
+    .download-grid .button { margin-top:auto; }
+    details { margin:.75rem 0; border:1px solid var(--line); border-radius:.55rem; background:#f7faf9; }
+    summary { min-height:2.75rem; padding:.65rem .9rem; color:var(--navy); cursor:pointer; font-weight:700; }
+    .detail-content { padding:0 1rem 1rem; }
+    .statement-view { display:block; width:100%; height:min(75vh,46rem); border:1px solid var(--line); margin-top:.75rem; background:#fff; }
+    .notebook-list li { padding:.5rem .65rem; }
+    .notebook-list span { display:block; }
+    pre { overflow:auto; padding:1rem; border-radius:.55rem; color:#def5ef; background:var(--navy); }
+    code { font-family:Consolas,monospace; }
+    footer { padding:1rem 0; border-top:1px solid var(--line); }
+    @media(max-width:38rem) { .metrics { grid-template-columns:1fr; } .hero { padding-bottom:1.75rem; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main-content">Skip to project content</a>
+  <header class="hero">
+    <div class="wrap">
+      <nav class="actions" aria-label="Portfolio">
+        <a href="../../index.html#projects">← Back to Projects</a>
+        <a href="https://github.com/Anirban-Bhaduri-IITB/IITB-DL_Offline_RAG">View GitHub repository</a>
+      </nav>
+      <p class="project-context">IIT Bombay · Deep Learning team project</p>
+      <h1>Offline Wikipedia RAG</h1>
+      <p>A local question-answering system that retrieves passages from English Wikipedia, generates answers with Flan-T5-small, and records the evidence supplied to the model.</p>
+    </div>
+  </header>
+  <nav class="jump-links" aria-label="On this page">
+    <div class="wrap actions">
+      <a href="#overview">Overview</a>
+      <a href="#problem-statement">Problem statement</a>
+      <a href="#downloads">Downloads</a>
+      <a href="#run-notebooks">Run the notebooks</a>
+    </div>
+  </nav>
+  <main class="wrap" id="main-content">
+    <section id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">Project summary</h2>
+      <p>The team indexed eight English Wikipedia shards using PostgreSQL with pgvector for semantic search and SQLite FTS5 for BM25 keyword search. The pipeline merges the two result lists with reciprocal rank fusion, reranks excerpts with MiniLM, and sends selected passages to Flan-T5-small. Saved records show the original passages, the excerpts used in the prompt, and the generated answer.</p>
+      <p><strong>My contribution</strong> was coordinating team planning and working on Wikipedia ingestion and chunking, including resumable processing, passage boundaries, and source offsets.</p>
+      <ul class="metrics" aria-label="Results from the project">
+        <li><strong>5.67 million</strong> indexed passages across eight shards</li>
+        <li><strong>90.2%</strong> of the 500 saved prompts included text from the expected article</li>
+        <li><strong>1.61 seconds</strong> median response time in the saved evaluation</li>
+      </ul>
+      <p class="context">The evaluation used 500 questions about 400 articles. Expected-article coverage measures retrieval, and the development question mix limits how far these results generalize.</p>
+    </section>
+
+    <section id="problem-statement" aria-labelledby="problem-title">
+      <h2 id="problem-title">Problem statement</h2>
+      <p>The assignment asks teams to explore retrieval-augmented generation and build a system that shows how evidence retrieval and answer generation work together. Teams may choose offline, online, or hybrid RAG and justify the choice based on feasibility and learning goals.</p>
+      <ol>
+        <li><strong>Choose an approach.</strong> Compare local retrieval, external information sources, and combinations of the two. Choose a feasible architecture and model.</li>
+        <li><strong>Review three relevant papers.</strong> Explain their motivation, methods, components, datasets, metrics, results, limitations, and ideas worth adopting.</li>
+        <li><strong>Select and justify a dataset.</strong> Describe its source, size, contents, and suitability for document or knowledge-intensive question answering.</li>
+        <li><strong>Explain the RAG pipeline.</strong> Cover ingestion, chunking, embeddings, vector indexes, dense and keyword search, top-K retrieval, reranking, prompt construction, generation, and routing where relevant. Explain how to assess retrieval and answer quality.</li>
+        <li><strong>Implement and evaluate the system.</strong> Define individual contributions, document the architecture and implementation plan, and explain the evaluation method and results.</li>
+      </ol>
+      <details>
+        <summary>Read the original three-page assignment</summary>
+        <div class="detail-content">
+          <a href="downloads/Project_problem_statement.pdf">Open the PDF in your browser</a>
+          <object class="statement-view" data="downloads/Project_problem_statement.pdf" type="application/pdf" aria-label="Original project problem statement">
+            <p><a href="downloads/Project_problem_statement.pdf">Open the assignment PDF</a> to read the full statement.</p>
+          </object>
+        </div>
+      </details>
+    </section>
+
+    <section id="downloads" aria-labelledby="downloads-title">
+      <h2 id="downloads-title">Project downloads</h2>
+      <ul class="grid download-grid">
+        <li>
+          <h3>Project report</h3>
+          <p class="context">PDF · 109 pages</p>
+          <p>Architecture, design choices, evaluation, and question-level results.</p>
+          <a class="button" href="downloads/IITB_Offline_RAG_Project_Report.pdf" download>Download report</a>
+        </li>
+        <li>
+          <h3>Problem statement</h3>
+          <p class="context">PDF · 3 pages</p>
+          <p>The course assignment and expected deliverables.</p>
+          <a class="button" href="downloads/Project_problem_statement.pdf" download>Download problem statement</a>
+        </li>
+        <li>
+          <h3>Project presentation</h3>
+          <p class="context">PowerPoint · 28 slides</p>
+          <p>The team’s project review, pipeline, results, and roles.</p>
+          <a class="button" href="downloads/RAG_presentation.pptx" download>Download PPTX</a>
+        </li>
+      </ul>
+    </section>
+
+    <section id="run-notebooks" aria-labelledby="run-title">
+      <h2 id="run-title">Run the notebooks</h2>
+      <p>Download and extract the repository ZIP, or clone the repository. The instructions assume you start Jupyter from the folder containing <code>README.md</code> so the notebooks can find their supporting files.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/Anirban-Bhaduri-IITB/IITB-DL_Offline_RAG/archive/refs/heads/main.zip">Download notebooks and project files (ZIP)</a>
+        <a href="https://github.com/Anirban-Bhaduri-IITB/IITB-DL_Offline_RAG/blob/main/README.md">Read the repository setup guide</a>
+      </div>
+      <p class="context">The repository contains the code and saved evaluation records. Model weights, the local Wikipedia dataset, and built indexes are prepared separately.</p>
+
+      <details open>
+        <summary>1. Review or recalculate the saved results</summary>
+        <div class="detail-content">
+          <ol>
+            <li>Open the <a href="https://github.com/Anirban-Bhaduri-IITB/IITB-DL_Offline_RAG/blob/main/docs/hybrid_rag/RAG_500_VALIDATION.md">saved evaluation</a> to review the results without installing anything.</li>
+            <li>To recalculate the metrics, install JupyterLab in a Python environment and start it from the extracted project root.</li>
+            <li>Open notebook 05 and run only its final two code cells, in order. They read the saved records and require neither a database nor model weights.</li>
+          </ol>
+        </div>
+      </details>
+      <details>
+        <summary>2. Ask a new question on a prepared machine</summary>
+        <div class="detail-content">
+          <ol>
+            <li>Start PostgreSQL with pgvector. Check that the populated eight-shard vector store, its matching SQLite FTS5 index, and the local model files are available.</li>
+            <li>Start Jupyter from the project root, select the project Python kernel, and open notebook 05. Leave <code>RUN_INGEST</code>, <code>BUILD_INDEX</code>, and the optional evaluation flags off for ordinary queries.</li>
+            <li>Run the setup and question-widget cells in order. Ask a question and inspect the selected excerpts and original source passages alongside the answer.</li>
+          </ol>
+        </div>
+      </details>
+      <details>
+        <summary>3. Build the index and run from scratch</summary>
+        <div class="detail-content">
+          <ol>
+            <li>Create and activate a Python virtual environment. Install the project packages and use that environment as the Jupyter kernel.</li>
+            <li>Install PostgreSQL and its server-side pgvector extension with <code>halfvec</code> and HNSW support. Confirm that the Python SQLite build supports FTS5. Configure the database and any alternate project paths using the repository setup guide.</li>
+            <li>Follow notebooks 01–05 in order. Internet access is needed to fetch initial assets unless you already have compatible local copies. Notebook 04 is the expensive step and supports resuming ingestion. The historical run took about five days for embeddings and another one to two days for indexing on the team’s hardware.</li>
+            <li>Use notebook 06 for optional comparisons after notebook 05 is working. Start with the five-question smoke test before running a larger experiment.</li>
+          </ol>
+          <p><strong>From the activated environment, at the project root</strong></p>
+          <pre><code>python -m pip install jupyterlab ipywidgets huggingface-hub pyarrow numpy "psycopg[binary]&gt;=3.2" pgvector sentence-transformers torch transformers sentencepiece
+python -m jupyter lab</code></pre>
+        </div>
+      </details>
+
+      <h3>Notebook order</h3>
+      <ol class="notebook-list">
+        <li><a href="https://github.com/Anirban-Bhaduri-IITB/IITB-DL_Offline_RAG/blob/main/01_download_english_wikipedia_dataset.ipynb">01 · Acquire English Wikipedia</a><span>Download or locate the snapshot and validate the file inventory.</span></li>
+        <li><a href="https://github.com/Anirban-Bhaduri-IITB/IITB-DL_Offline_RAG/blob/main/02_setup_rag_llm_flan_t5_small.ipynb">02 · Prepare Flan-T5-small</a><span>Set up the local generator and tokenizer.</span></li>
+        <li><a href="https://github.com/Anirban-Bhaduri-IITB/IITB-DL_Offline_RAG/blob/main/03_setup_rag_retrieval_and_postgres.ipynb">03 · Set up retrieval and PostgreSQL</a><span>Prepare BGE and MiniLM, check pgvector, and set up the schema.</span></li>
+        <li><a href="https://github.com/Anirban-Bhaduri-IITB/IITB-DL_Offline_RAG/blob/main/04_embed_wikipedia_shards_01_to_08.ipynb">04 · Build the eight-shard index</a><span>Chunk and embed shards 00000–00007, then build and verify HNSW and BM25 indexes.</span></li>
+        <li><a href="https://github.com/Anirban-Bhaduri-IITB/IITB-DL_Offline_RAG/blob/main/05_offline_wikipedia_hybrid_rag.ipynb">05 · Run local question answering</a><span>Load existing assets, ask a question, or recalculate the saved metrics.</span></li>
+        <li><a href="https://github.com/Anirban-Bhaduri-IITB/IITB-DL_Offline_RAG/blob/main/06_controlled_ablations.ipynb">06 · Compare configurations (optional)</a><span>Compare retrieval depth, reranking, and fusion settings with the companion script.</span></li>
+      </ol>
+    </section>
+  </main>
+  <footer><div class="wrap"><a href="../../index.html#projects">← Back to Projects</a></div></footer>
+</body>
+</html>

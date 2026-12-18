@@ -212,6 +212,11 @@
       .view { scroll-margin-top:7rem; }
       #projects .card-grid, .paper-feature { grid-template-columns:minmax(0,1fr); }
     }
+    #projects .project-linked-card { position:relative; }
+    #projects .project-linked-card .project-detail-link { color:var(--navy); padding:0; text-underline-offset:.18em; }
+    #projects .project-detail-link::after { position:absolute; inset:0; border-radius:.65rem; content:""; }
+    #projects .project-detail-link:focus-visible::after { outline:2px solid var(--teal); outline-offset:3px; }
+    #projects .project-linked-card > a { position:relative; z-index:1; }
   </style>
 </head>
 <body>
@@ -244,9 +249,9 @@
     <div class="view subpage" id="projects" tabindex="-1" aria-labelledby="projects-title">
       <h2 id="projects-title">Projects</h2>
       <ul class="card-grid">
-        <li class="card">
-          <h3>Offline Wikipedia RAG</h3>
-          <p>Coordinated team planning and built an offline Q&amp;A prototype with resumable indexing and passage citations. In development tests, hybrid Chroma and BM25 retrieved source articles more often than vector search alone, with longer lookups.</p>
+        <li class="card project-linked-card">
+          <h3><a class="project-detail-link" href="projects/offline-wikipedia-rag/index.html">Offline Wikipedia RAG <span aria-hidden="true">↗</span></a></h3>
+          <p>Coordinated team planning and built an offline Wikipedia Q&amp;A system with resumable indexing and passage citations. The final pipeline combines pgvector and BM25 retrieval with Flan-T5-small generation.</p>
           <a href="https://github.com/Anirban-Bhaduri-IITB/IITB-DL_Offline_RAG">View GitHub repository</a>
         </li>
         <li class="card">
