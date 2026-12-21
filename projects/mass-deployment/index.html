@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Anirban Bhaduri’s Mass Deployment case study on parallel enterprise healthcare rollouts, shared builds and client-level failure isolation.">
+  <title>Mass Deployment Case Study | Anirban Bhaduri</title>
+  <style>
+    :root { --navy:#132c3e; --ink:#203341; --teal:#096b66; --muted:#4b6473; --line:#cadadb; --panel:#edf5f4; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:#fff; font:1rem/1.65 Aptos,"Segoe UI",system-ui,sans-serif; }
+    .wrap { width:min(100% - 2rem, 62rem); margin-inline:auto; }
+    a { color:var(--teal); text-underline-offset:.2em; }
+    :focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+    .skip { position:absolute; transform:translateY(-200%); padding:.55rem; background:#fff; }
+    .skip:focus { transform:translateY(0); }
+    .case-hero { padding:1.2rem 0 clamp(1.5rem, 5vw, 3rem); background:linear-gradient(122deg,var(--navy) 35%,#1c534d); color:#e1f2ee; }
+    .case-hero a { color:#d3f5eb; }
+    .hero-grid { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); align-items:center; gap:clamp(1rem, 5vw, 3.5rem); margin-top:1.6rem; }
+    .context { margin:0; color:#bde9df; font-weight:650; }
+    h1 { margin:.25rem 0 .6rem; color:#fff; font-size:clamp(2.15rem, 7vw, 4.45rem); letter-spacing:-.045em; line-height:1.03; }
+    .hero-grid h1 + p { max-width:52ch; margin:0; }
+    .hero-metric { margin:0; padding:1rem 1.15rem; border:1px solid #88b9b0; border-radius:.75rem; background:rgba(9,34,43,.44); }
+    .hero-metric strong { display:block; margin-bottom:.2rem; color:#bde9df; font-size:clamp(2rem, 6vw, 3.2rem); line-height:1.1; }
+    main { padding-block:clamp(1.4rem, 4vw, 2.6rem); }
+    main > * + * { margin-top:clamp(1.4rem, 4vw, 2.4rem); }
+    h2,h3 { margin:0; color:var(--navy); line-height:1.2; }
+    h2 { font-size:clamp(1.4rem, 3.5vw, 1.95rem); letter-spacing:-.02em; }
+    h3 { font-size:1.1rem; }
+    p { margin:.55rem 0 0; }
+    .overview { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem 2rem; }
+    .workflow { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; padding:0; margin:.8rem 0 0; list-style:none; }
+    .workflow li { padding:1rem; border:1px solid var(--line); border-top:3px solid #8bbdb5; border-radius:.65rem; background:#f8fbfa; }
+    .impact { padding:clamp(.9rem, 3vw, 1.55rem); border:1px solid var(--line); border-radius:.75rem; background:var(--panel); }
+    table { width:100%; border-collapse:collapse; text-align:left; overflow-wrap:anywhere; }
+    caption { padding:.55rem 0; text-align:left; color:var(--muted); }
+    th,td { padding:.5rem .55rem; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { color:var(--navy); }
+    thead { background:#dcece7; }
+    .impact p { margin-top:.75rem; }
+    footer { padding:.9rem 0 1.3rem; border-top:1px solid var(--line); }
+    footer nav { display:flex; flex-wrap:wrap; gap:.45rem 1.3rem; }
+    @media (max-width:40rem) {
+      .hero-grid, .overview, .workflow { grid-template-columns:minmax(0,1fr); }
+      th,td { padding:.45rem .3rem; }
+    }
+    @media print {
+      .case-hero, .hero-metric { background:#fff; color:var(--ink); }
+      .case-hero :is(a,h1,strong,.context) { color:var(--navy); }
+      h2,h3 { break-after:avoid; }
+      .impact, .workflow li { break-inside:avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#case-content">Skip to case study</a>
+  <header class="case-hero">
+    <div class="wrap">
+      <nav aria-label="Portfolio"><a href="../../index.html#home">← Back to Home</a></nav>
+      <div class="hero-grid">
+        <div>
+          <p class="context">Enterprise healthcare case study · Anirban Bhaduri</p>
+          <h1>Mass Deployment</h1>
+          <p>Scaling software rollouts by grouping compatible client updates, running them in parallel, and isolating failures by client.</p>
+        </div>
+        <p class="hero-metric"><strong>1 to 12</strong> Simultaneous client updates per engineer</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="case-content" tabindex="-1">
+    <div class="overview">
+      <section aria-labelledby="bottleneck-title">
+        <h2 id="bottleneck-title">The bottleneck</h2>
+        <p>Each engineer could handle one client update at a time, limiting the team to five or six simultaneous updates. At six client updates per day, a 60-client release cycle would take 10 deployment days.</p>
+      </section>
+      <section aria-labelledby="contribution-title">
+        <h2 id="contribution-title">My contribution</h2>
+        <p>I assessed the hardware and software requirements for parallel execution, designed changes to group compatible deployment events, and worked with the development team to implement Mass Deployment.</p>
+      </section>
+    </div>
+
+    <section aria-labelledby="workflow-title">
+      <h2 id="workflow-title">How parallel rollouts stayed reliable</h2>
+      <ul class="workflow">
+        <li>
+          <h3>Group compatible updates</h3>
+          <p>Group client updates by deployment type so each group uses the same source build and installation media.</p>
+        </li>
+        <li>
+          <h3>Run and monitor in parallel</h3>
+          <p>One engineer can trigger and monitor up to 12 client updates concurrently.</p>
+        </li>
+        <li>
+          <h3>Isolate and escalate failures</h3>
+          <p>A failure at one client leaves the other rollouts running. The engineer reports the affected client’s failure to first-level support.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="impact" aria-labelledby="impact-title">
+      <h2 id="impact-title">What changed at 60 clients</h2>
+      <table>
+        <caption>Rollout capacity example with a six-person team</caption>
+        <thead>
+          <tr><th scope="col">Measure</th><th scope="col">Individual rollouts</th><th scope="col">Mass Deployment</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Concurrent updates per engineer</th><td>1</td><td>Up to 12</td></tr>
+          <tr><th scope="row">Team allocation</th><td>6 engineers running updates</td><td>5 engineers running updates, 1 for backup and troubleshooting</td></tr>
+          <tr><th scope="row">Delivery window for 60 updates</th><td>10 deployment days at 6 per day</td><td>One parallel deployment window at full capacity</td></tr>
+        </tbody>
+      </table>
+      <p>If the parallel window fits within one deployment day, team throughput in this example increases from 6 to 60 client updates per day.</p>
+    </section>
+  </main>
+
+  <footer>
+    <nav class="wrap" aria-label="Continue exploring the portfolio">
+      <a href="../../index.html#home">← Back to Home</a>
+      <a href="../../index.html#experience">View Experience <span aria-hidden="true">→</span></a>
+    </nav>
+  </footer>
+</body>
+</html>

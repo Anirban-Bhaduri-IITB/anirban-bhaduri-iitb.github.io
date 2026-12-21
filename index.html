@@ -259,12 +259,42 @@
     #home .home-timeline :is(p, .details) { margin:.35rem 0 0; }
     #home .home-experience-link { margin:1.1rem 0 0 1.45rem; }
     #home .home-experience-link a { font-weight:650; }
-    #home .card-grid { margin:.75rem 0 0; }
-    #home .card {
+    #home .home-case-study {
+      display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); align-items:center;
+      gap:clamp(1.05rem, 4vw, 2.4rem); padding:clamp(1.15rem, 4vw, 2rem);
+      border-radius:.9rem; color:#e1f2ee;
+      background:linear-gradient(128deg,var(--navy) 32%,#1c534d);
+    }
+    #home .home-case-study h3 {
+      color:#fff; font-size:clamp(1.6rem, 3.75vw, 2.4rem); letter-spacing:-.025em; line-height:1.12;
+    }
+    #home .home-case-context { margin:0 0 .45rem; color:#bde9df; font-size:.9rem; font-weight:650; }
+    #home .home-case-study h3 + p { max-width:44ch; margin:.65rem 0 .95rem; }
+    #home .home-case-metric {
+      margin:0; padding:.85rem 1rem; border:1px solid #88b9b0; border-radius:.65rem;
+      background:rgba(9,34,43,.44);
+    }
+    #home .home-case-metric strong {
+      display:block; margin-bottom:.22rem; color:#bde9df;
+      font-size:clamp(2rem, 5vw, 3rem); line-height:1.1; font-variant-numeric:tabular-nums;
+    }
+    #home .home-paper {
+      display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.35rem 1.2rem;
+      margin-top:.75rem; padding:1rem 1.05rem; border:1px solid var(--line); border-radius:.65rem;
+      background:#f8fbfa;
+    }
+    #home .home-paper p { margin:.32rem 0 0; }
+    #home .home-projects-link { margin:.75rem 0 0; }
+    #home .home-paper a, #home .home-projects-link a { font-weight:650; }
+    #home .home-projects { grid-template-columns:repeat(2,minmax(0,1fr)); margin:.75rem 0 0; }
+    #home .home-projects .card {
       display:flex; flex-direction:column; align-items:flex-start;
       background:#f8fbfa; border-top:3px solid #8bbdb5;
     }
-    #home .card a { margin-top:auto; padding-top:.4rem; }
+    #home .home-projects .card a { margin-top:auto; padding-top:.4rem; }
+    @media (max-width:40rem) {
+      #home .home-case-study, #home .home-projects { grid-template-columns:minmax(0,1fr); }
+    }
     #home .home-education {
       display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:.3rem 1.15rem;
     }
@@ -958,6 +988,39 @@
         </ul>
       </section>
 
+      <section aria-labelledby="home-work-title">
+        <h2 id="home-work-title">Selected work</h2>
+        <article class="home-case-study" aria-labelledby="home-case-title">
+          <div>
+            <p class="home-case-context">Enterprise healthcare case study</p>
+            <h3 id="home-case-title">Mass Deployment</h3>
+            <p>I worked with Development to group compatible client updates into parallel rollouts. A failure at one client could be escalated while the other updates continued.</p>
+            <a class="paper-link" href="projects/mass-deployment/index.html">Read the case study <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="home-case-metric"><strong>1 to 12</strong> Simultaneous client updates per engineer</p>
+        </article>
+        <article class="home-paper" aria-labelledby="home-paper-title">
+          <div>
+            <h3 id="home-paper-title">Deployment Intelligence v1.0</h3>
+            <p>A published architecture for assessing release readiness before cutover.</p>
+          </div>
+          <a href="#white-papers">View white paper</a>
+        </article>
+        <ul class="card-grid home-projects" aria-label="Machine learning projects">
+          <li class="card">
+            <h3>Diabetes Progression Modelling</h3>
+            <p>Compared nine regression configurations on 442 records using nested cross-validation. The selected linear Lasso retained nine of ten predictors.</p>
+            <a href="projects/diabetes-progression-modelling/index.html">Explore the diabetes project</a>
+          </li>
+          <li class="card">
+            <h3>Rice Variety Classification</h3>
+            <p>Removing a highly correlated feature changed the logistic regression coefficients while mean validation accuracy held at 93.11% to two decimal places.</p>
+            <a href="projects/rice-variety-classification/index.html">Explore the rice project</a>
+          </li>
+        </ul>
+        <p class="home-projects-link"><a href="#projects">View all projects <span aria-hidden="true">→</span></a></p>
+      </section>
+
       <section aria-labelledby="home-experience-title">
         <h2 id="home-experience-title">Career overview</h2>
         <ol class="home-timeline">
@@ -988,22 +1051,6 @@
           </li>
         </ol>
         <p class="home-experience-link"><a href="#experience">View full experience</a></p>
-      </section>
-
-      <section aria-labelledby="home-work-title">
-        <h2 id="home-work-title">Selected work</h2>
-        <ul class="card-grid">
-          <li class="card">
-            <h3>Deployment Intelligence v1.0</h3>
-            <p>A published reference architecture for assessing release readiness from validation evidence and signals from the operating environment.</p>
-            <a href="#white-papers">View white paper</a>
-          </li>
-          <li class="card">
-            <h3>Rice Variety Classification</h3>
-            <p>A comparison of classifiers on 3,810 rice grains that examines how correlated features affect model interpretation.</p>
-            <a href="projects/rice-variety-classification/index.html">View project report and notebook</a>
-          </li>
-        </ul>
       </section>
 
       <section aria-labelledby="home-education-title">
