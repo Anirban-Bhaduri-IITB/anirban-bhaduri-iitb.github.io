@@ -211,6 +211,107 @@
     #projects .project-detail-link::after { position:absolute; inset:0; border-radius:.65rem; content:""; }
     #projects .project-detail-link:focus-visible::after { outline:2px solid var(--teal); outline-offset:3px; }
     #projects .project-linked-card > a { position:relative; z-index:1; }
+    #home > section, #experience .experience-section { margin:clamp(1.65rem, 3.6vw, 2.5rem) 0 0; }
+    .portfolio-button {
+      display:inline-flex; align-items:center; justify-content:center; gap:.55rem;
+      min-height:2.75rem; padding:.5rem .95rem; border:1px solid var(--teal);
+      border-radius:.5rem; color:var(--teal); background:#fff; text-decoration:none; font-weight:675;
+    }
+    .portfolio-button:hover { background:#f1faf7; }
+    .portfolio-button span { color:var(--muted); font-size:.76rem; font-weight:550; }
+    .portfolio-button-primary { background:var(--teal); color:#fff; }
+    .portfolio-button-primary:hover { background:#085752; }
+    .home-intro, .experience-intro {
+      display:grid; grid-template-columns:minmax(0, 1.4fr) minmax(0, 1fr);
+      align-items:center; gap:clamp(1.15rem, 3vw, 2.5rem);
+      padding:clamp(1.05rem, 3.5vw, 2.2rem); border:1px solid var(--line); border-radius:1rem;
+      background:linear-gradient(130deg,#f7faf9,#eaf5f2);
+    }
+    #home h2, #experience .experience-section > h3 {
+      margin:0 0 .95rem; padding-bottom:.5rem; border-bottom:1px solid var(--line);
+      color:var(--navy); font-size:clamp(1.25rem, 3vw, 1.5rem);
+      letter-spacing:normal; text-transform:none;
+    }
+    #home .home-intro h2, #experience .experience-intro h2 {
+      margin:0 0 .85rem; padding:0; border:0; line-height:1.12;
+      font-size:clamp(1.75rem, 4vw, 2.9rem); letter-spacing:-.035em;
+    }
+    #home .home-lead, #experience .experience-intro p { margin:0; max-width:54ch; }
+    #home .home-actions { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.15rem; }
+    #home .home-impact {
+      margin:0; padding:.25rem 1rem; list-style:none;
+      border:1px solid var(--line); border-radius:.75rem; background:#fff;
+    }
+    #home .home-impact li {
+      display:grid; grid-template-columns:clamp(3.5rem, 5.2vw, 4.65rem) minmax(0,1fr); align-items:center;
+      gap:.8rem; padding:.75rem 0;
+    }
+    #home .home-impact li + li { border-top:1px solid var(--line); }
+    #home .home-impact strong { color:var(--teal); font-size:clamp(1.5rem,4vw,2rem); line-height:1.1; }
+    #home .home-impact span { display:block; color:var(--navy); font-weight:650; line-height:1.32; }
+    #home .home-impact small { display:block; color:var(--muted); margin-top:.18rem; line-height:1.45; }
+    #home .home-timeline { margin:0 .3rem; border-left:1px solid var(--line); padding:0 0 0 1.15rem; list-style:none; }
+    #home .home-timeline > li { position:relative; padding-bottom:1.05rem; }
+    #home .home-timeline > li:last-child { padding-bottom:0; }
+    #home .home-timeline > li::before {
+      position:absolute; top:.43rem; left:-1.43rem; width:.5rem; height:.5rem;
+      border-radius:50%; background:var(--teal); content:"";
+    }
+    #home .home-timeline :is(p, .details) { margin:.35rem 0 0; }
+    #home .home-experience-link { margin:1.1rem 0 0 1.45rem; }
+    #home .home-experience-link a { font-weight:650; }
+    #home .card-grid { margin:.75rem 0 0; }
+    #home .card {
+      display:flex; flex-direction:column; align-items:flex-start;
+      background:#f8fbfa; border-top:3px solid #8bbdb5;
+    }
+    #home .card a { margin-top:auto; padding-top:.4rem; }
+    #home .home-education {
+      display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:.3rem 1.15rem;
+    }
+    #home .home-education p { margin:.25rem 0 0; color:var(--muted); }
+    #experience .experience-intro { grid-template-columns:minmax(0, 1.45fr) minmax(0, 1fr); }
+    #experience .experience-intro .portfolio-button { margin-top:1rem; }
+    #experience .experience-highlight {
+      padding:1.1rem 1.25rem; color:#fff;
+      background:linear-gradient(140deg,var(--navy),#22574f); border-radius:.7rem;
+    }
+    #experience .experience-highlight strong {
+      display:block; color:#bde9df; font-size:clamp(1.9rem, 4.5vw, 2.75rem); line-height:1.05;
+    }
+    #experience .experience-highlight span { display:block; margin-top:.45rem; font-weight:650; }
+    #experience .experience-highlight p { margin-top:.45rem; font-size:.92rem; color:#deeee9; }
+    #experience .experience-roles, #experience .experience-early { margin:0; padding:0; list-style:none; }
+    #experience .experience-roles { display:grid; gap:.85rem; }
+    #experience .experience-role {
+      border:1px solid var(--line); border-radius:.65rem;
+      border-left:3px solid #8bbdb5; padding:clamp(.9rem, 2.8vw, 1.35rem);
+    }
+    #experience .experience-role:first-child { border-left-color:var(--teal); }
+    #experience h4 { margin:0; color:var(--navy); }
+    #experience .experience-role h4 { font-size:clamp(1.25rem, 3vw, 1.5rem); }
+    #experience .experience-job { margin:.1rem 0 .55rem; color:var(--muted); font-weight:650; }
+    #experience .experience-role p:last-child, #experience .experience-role ul:last-child { margin-bottom:0; }
+    #experience .experience-scope {
+      margin-top:.95rem; padding:.65rem .85rem; background:var(--panel);
+      border-radius:.5rem; font-size:.93rem;
+    }
+    #experience .experience-scope p { margin:.25rem 0; }
+    #experience .experience-scope strong { color:var(--navy); }
+    #experience .experience-early { border:1px solid var(--line); border-radius:.65rem; }
+    #experience .experience-early li { padding:.65rem 1rem; }
+    #experience .experience-early li + li { border-top:1px solid var(--line); }
+    #experience .experience-early p { margin:.12rem 0 0; color:var(--muted); }
+    @media (max-width:46rem) {
+      .home-intro, #experience .experience-intro { grid-template-columns:minmax(0, 1fr); }
+    }
+    @media (max-width:35rem) {
+      .nav-links { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 .2rem; }
+      .nav-links a {
+        display:grid; align-content:center; min-height:2.75rem; padding:.5rem .15rem .4rem;
+        text-align:center; font-size:.875rem; line-height:1.35;
+      }
+    }
   </style>
   <link rel="stylesheet" href="assets/certifications/certifications.css">
   <script src="assets/certifications/certifications.js" defer></script>
@@ -234,6 +335,7 @@
   <nav class="site-nav" aria-label="Main navigation">
     <div class="wrap nav-links">
       <a href="#home" aria-current="page">Home</a>
+      <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
       <a href="#white-papers">White Papers</a>
       <a href="#certifications">Certifications</a>
@@ -242,6 +344,92 @@
   </nav>
 
   <main class="wrap">
+    <div class="view subpage" id="experience" tabindex="-1" aria-labelledby="experience-title">
+      <div class="experience-intro">
+        <div>
+          <h2 id="experience-title">Experience</h2>
+          <p>Two decades in infrastructure and software delivery, with a focus on Soarian Financials release leadership, production reliability, and Oracle Cloud Infrastructure.</p>
+          <a class="portfolio-button" href="Anirban_Bhaduri_CV.pdf" download>Download CV <span>PDF</span></a>
+        </div>
+        <aside class="experience-highlight" aria-label="Rollout capacity at Oracle">
+          <strong>1 to 12</strong>
+          <span>Concurrent rollouts per engineer</span>
+          <p>Parallel jobs, repeatable playbooks, and automated smoke tests made the increase possible.</p>
+        </aside>
+      </div>
+
+      <section class="experience-section" aria-labelledby="experience-roles-title">
+        <h3 id="experience-roles-title">Roles and responsibilities</h3>
+        <ol class="experience-roles">
+          <li class="experience-role">
+            <div class="row">
+              <h4>Oracle</h4>
+              <span class="date">Oct 2023 – Present</span>
+            </div>
+            <p class="experience-job">Senior System Engineer (Technical Lead)</p>
+            <p>I continued the Soarian Financials release program I led at Cerner and now oversee deployments on OCI.</p>
+            <ul class="details">
+              <li><strong>Release execution.</strong> Verify rollout readiness and planned features, stage and tag major-release components, and lead the cut to general availability.</li>
+              <li><strong>Parallel rollouts.</strong> Increased capacity from one to twelve concurrent rollouts per engineer using parallel jobs, batch rollouts, standardized checks, and automated smoke tests.</li>
+              <li><strong>Rollout monitoring.</strong> Built a live dashboard and reporting portal that became the standard across release teams, replacing manual checks and speeding up failure reporting and triage.</li>
+              <li><strong>Readiness and stabilization.</strong> Coordinate rollout schedules and work with development, QA, database, and release teams on pre-cutover validation and post-release stabilization.</li>
+              <li><strong>Handover and support.</strong> Test automation in a controlled environment, coach engineers to lead rollouts, hand over validated procedures, and provide second-line support for major issues.</li>
+            </ul>
+            <div class="experience-scope">
+              <p><strong>OCI scope</strong> Compute, Block Volume, File Storage, Virtual Cloud Network (VCN), Load Balancer, and Monitoring.</p>
+              <p><strong>Delivery tools</strong> Jenkins, Groovy, and PowerShell.</p>
+            </div>
+          </li>
+          <li class="experience-role">
+            <div class="row">
+              <h4>Cerner Corporation</h4>
+              <span class="date">Feb 2015 – Sep 2023</span>
+            </div>
+            <p class="experience-job">Lead System Engineer (Team Lead)</p>
+            <ul class="details">
+              <li>Set Soarian Financials release priorities and led healthcare server migrations through production cutover under service-level agreements.</li>
+              <li>Supported live client environments and coordinated critical incident response with clients and engineering teams.</li>
+              <li>Automated recurring rollout tasks and standardized runbooks for validation checks and handovers.</li>
+            </ul>
+          </li>
+          <li class="experience-role">
+            <div class="row">
+              <h4>Siemens</h4>
+              <span class="date">Aug 2011 – Jan 2015</span>
+            </div>
+            <p class="experience-job">Associate Consultant</p>
+            <p>Supported Soarian healthcare infrastructure from setup and release validation through post-release operations. Coordinated infrastructure changes and helped remediate vulnerabilities.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="experience-section" aria-labelledby="experience-early-title">
+        <h3 id="experience-early-title">Earlier career</h3>
+        <ul class="experience-early">
+          <li>
+            <div class="row"><h4>Magna Infotech</h4><span class="date">Dec 2009 – Jul 2011</span></div>
+            <p>Siemens assignment · Desktop and customer support</p>
+          </li>
+          <li>
+            <div class="row"><h4>S2 Infotech</h4><span class="date">Sep 2007 – Dec 2009</span></div>
+            <p>Siemens assignment · Desktop and customer support</p>
+          </li>
+          <li>
+            <div class="row"><h4>Kaizen IT Services</h4><span class="date">Sep 2006 – Aug 2007</span></div>
+            <p>Siemens assignment · Desktop and customer support</p>
+          </li>
+          <li>
+            <div class="row"><h4>Xenits Infotech</h4><span class="date">Aug 2005 – May 2006</span></div>
+            <p>Production quality control</p>
+          </li>
+          <li>
+            <div class="row"><h4>Technotrack Solutions</h4><span class="date">Aug 2003 – Jul 2005</span></div>
+            <p>Desktop engineering</p>
+          </li>
+        </ul>
+      </section>
+    </div>
+
     <div class="view subpage" id="projects" tabindex="-1" aria-labelledby="projects-title">
       <h2 id="projects-title">Projects</h2>
       <ul class="card-grid">
@@ -608,101 +796,85 @@
     </div>
 
     <div class="view" id="home" tabindex="-1">
-      <ul class="metrics" aria-label="Career highlights">
-        <li><strong>12×</strong><span>Concurrent rollout capacity</span><small>1 → 12 per engineer · Oracle</small></li>
-        <li><strong>60+</strong><span>Live client environment capacity</span><small>Soarian Financials program</small></li>
-        <li><strong>750+</strong><span>Client &amp; development issues handled</span><small>34% of team support volume · 12 months</small></li>
-      </ul>
-
-      <section>
-        <h2>Executive summary</h2>
-        <p>Lead <strong>Soarian Financials</strong> releases through general availability (GA) and coordinate deployment readiness across Oracle Cloud Infrastructure (OCI) and on-premises environments. Published <a href="#white-papers"><strong>Deployment Intelligence v1.0</strong></a>, a reference architecture for pre-cutover risk assessment.</p>
+      <section class="home-intro" aria-labelledby="home-intro-title">
+        <div>
+          <h2 id="home-intro-title">Production releases at enterprise scale</h2>
+          <p class="home-lead">I lead enterprise healthcare software releases across Oracle Cloud Infrastructure (OCI) and on-premises environments. My work focuses on parallel rollouts, production readiness, and reliability through automated checks and clearer reporting.</p>
+          <div class="home-actions">
+            <a class="portfolio-button portfolio-button-primary" href="#projects">View Projects</a>
+            <a class="portfolio-button" href="Anirban_Bhaduri_CV.pdf" download>Download CV <span>PDF</span></a>
+          </div>
+        </div>
+        <ul class="home-impact" aria-label="Career impact">
+          <li>
+            <strong>12×</strong><div><span>Concurrent rollout capacity</span><small>From 1 to 12 rollouts per engineer</small></div>
+          </li>
+          <li>
+            <strong>60+</strong><div><span>Live client environment capacity</span><small>Soarian Financials program</small></div>
+          </li>
+          <li>
+            <strong>750+</strong><div><span>Client and development issues handled</span><small>34% of team support volume over 12 months</small></div>
+          </li>
+        </ul>
       </section>
 
-      <section>
-        <h2>Core competencies</h2>
-        <p><strong>Release and reliability</strong> · Production cutovers, release validation, stabilization, SLAs and incident response.</p>
-        <p><strong>OCI and delivery automation</strong> · OCI deployment scope includes Compute, Block Volume, File Storage, Virtual Cloud Network (VCN), Load Balancer and Monitoring. Jenkins and Groovy CI/CD, PowerShell and cloud migrations.</p>
-        <p><strong>Applied AI &amp; ML</strong> · Retrieval-augmented generation (RAG), dense vector search, keyword search, hybrid retrieval, and ML model development and evaluation.</p>
+      <section aria-labelledby="home-experience-title">
+        <h2 id="home-experience-title">Career overview</h2>
+        <ol class="home-timeline">
+          <li>
+            <div class="row">
+              <h3>Oracle <span class="role">· Senior System Engineer (Technical Lead)</span></h3>
+              <span class="date">Oct 2023 – Present</span>
+            </div>
+            <ul class="details">
+              <li>Lead Soarian Financials releases through general availability and coordinate OCI rollout readiness and post-release stabilization.</li>
+              <li>Scaled rollout capacity with parallel jobs, standardized playbooks, and automated smoke tests.</li>
+              <li>Built the live rollout dashboard and reporting portal that replaced manual checks and sped up failure reporting and triage.</li>
+            </ul>
+          </li>
+          <li>
+            <div class="row">
+              <h3>Cerner Corporation <span class="role">· Lead System Engineer (Team Lead)</span></h3>
+              <span class="date">Feb 2015 – Sep 2023</span>
+            </div>
+            <p>Set Soarian Financials release priorities, led production cutovers, and automated recurring tasks.</p>
+          </li>
+          <li>
+            <div class="row">
+              <h3>Siemens <span class="role">· Associate Consultant</span></h3>
+              <span class="date">Aug 2011 – Jan 2015</span>
+            </div>
+            <p>Supported Soarian healthcare infrastructure, release validation, and post-release operations.</p>
+          </li>
+        </ol>
+        <p class="home-experience-link"><a href="#experience">View full experience</a></p>
       </section>
 
-      <section>
-        <h2>Professional experience</h2>
-        <article>
-          <div class="row">
-            <h3>Oracle <span class="role">· Senior System Engineer (Technical Lead)</span></h3>
-            <span class="date">Oct 2023 – Present</span>
-          </div>
-          <p>Continue the Soarian Financials release program begun at Cerner and oversee deployments on OCI. Across both roles, coordinated critical incident response with clients and engineering teams.</p>
-          <ul class="details">
-            <li><strong>Parallel Rollouts.</strong> Increased capacity from 1 to 12 concurrent rollouts per engineer using parallel release jobs and batch rollouts, backed by standardized checks, playbooks and automated smoke tests.</li>
-            <li><strong>GA Release Execution.</strong> Led Soarian Financials releases through GA. Verified rollouts and planned features, staged and tagged major-release components, and released the GA branch.</li>
-            <li><strong>Rollout Monitoring.</strong> Built a live rollout dashboard and reporting portal that became the standard across release teams, replacing manual status checks and speeding up failure reporting and triage.</li>
-            <li><strong>Release Coordination.</strong> Manage rollout schedules across component distributions. Coordinate pre-cutover validation and post-rollout stabilization with development, QA, database and release teams.</li>
-            <li><strong>Rollout Validation and Handover.</strong> Design and test automation in a controlled environment. Coach engineers to lead deployments, hand off validated procedures to client teams and brief first-line support on known issues. Provide second-line support for major issues.</li>
-          </ul>
-        </article>
-        <article>
-          <div class="row">
-            <h3>Cerner Corporation <span class="role">· Lead System Engineer (Team Lead)</span></h3>
-            <span class="date">Feb 2015 – Sep 2023</span>
-          </div>
-          <ul class="details">
-            <li><strong>Production Cutovers.</strong> Set Soarian Financials release priorities and led server migrations through cutover under service-level agreements. Automated recurring deployment tasks and standardized runbooks.</li>
-          </ul>
-        </article>
-        <article>
-          <div class="row">
-            <h3>Siemens <span class="role">· Associate Consultant</span></h3>
-            <span class="date">Aug 2011 – Jan 2015</span>
-          </div>
-          <ul class="details">
-            <li><strong>Healthcare Infrastructure.</strong> Supported Soarian setup, release validation and post-deployment operations. Coordinated infrastructure changes and helped remediate vulnerabilities.</li>
-          </ul>
-        </article>
-        <article>
-          <h3>Earlier Career <span class="role">· 2003–2011</span></h3>
-          <p>Desktop engineering at Technotrack Solutions and production quality control at Xenits Infotech, followed by Siemens desktop and customer support assignments through Kaizen IT Services, S2 Infotech and Magna Infotech.</p>
-        </article>
+      <section aria-labelledby="home-work-title">
+        <h2 id="home-work-title">Selected work</h2>
+        <ul class="card-grid">
+          <li class="card">
+            <h3>Deployment Intelligence v1.0</h3>
+            <p>A published reference architecture for assessing release readiness from validation evidence and signals from the operating environment.</p>
+            <a href="#white-papers">View white paper</a>
+          </li>
+          <li class="card">
+            <h3>Rice Variety Classification</h3>
+            <p>A comparison of classifiers on 3,810 rice grains that examines how correlated features affect model interpretation.</p>
+            <a href="projects/rice-variety-classification/index.html">View project report and notebook</a>
+          </li>
+        </ul>
       </section>
 
-      <section>
-        <h2>Applied AI</h2>
-        <article>
-          <h3>Applied AI and ML <span class="role">· IIT Bombay coursework</span></h3>
-          <ul class="details">
-            <li><strong>Hybrid Retrieval Evaluation.</strong> Coordinated team planning and built an offline Wikipedia Q&amp;A prototype with resumable indexing and passage citations. In development tests, hybrid Chroma and BM25 found source articles more often than vector search alone, with longer lookups.</li>
-            <li><strong>Model Selection.</strong> Compared nine regression models on diabetes progression data from 442 patients. Selected a nine-predictor Lasso model for its balance of error and interpretability and assessed selection with nested cross-validation.</li>
-            <li><strong>Inference Packaging.</strong> Packaged the IPL recognition team’s final XGBoost inference pipeline.</li>
-            <li><strong>Feature Validation.</strong> In rice classification, showed that removing a correlated feature changed logistic regression coefficients while average validation accuracy held steady.</li>
-          </ul>
-        </article>
-      </section>
-
-      <section>
-        <h2>Education &amp; professional development</h2>
-        <article>
-          <div class="row">
-            <h3>Indian Institute of Technology Bombay</h3>
-            <span class="date">In progress · Expected Jun 2027</span>
+      <section aria-labelledby="home-education-title">
+        <h2 id="home-education-title">Education</h2>
+        <div class="home-education">
+          <div>
+            <h3>IIT Bombay</h3>
+            <p>Executive Post-Graduate Diploma in Artificial Intelligence and Data Science · In progress</p>
           </div>
-          <p>Executive Post-Graduate Diploma in Artificial Intelligence and Data Science</p>
-          <div class="row">
-            <h3>MCKV Institute of Engineering</h3>
-            <span class="date">1999–2003</span>
-          </div>
-          <p>B.Tech in Electronics and Communications Engineering · First Class</p>
-        </article>
-        <p><a href="#certifications">View Oracle certifications</a></p>
-        <article>
-          <h3>Professional development</h3>
-          <ul class="credentials">
-            <li class="row"><span>Foundational Maths for ML: Statistics · NPTEL+</span><time datetime="2026-06">Jun 2026</time></li>
-            <li class="row"><span>Foundational Maths for ML: Optimization · NPTEL+</span><time datetime="2026-04">Apr 2026</time></li>
-            <li class="row"><span>AI/ML using Python · IITM Pravartak, SWAYAM Plus</span><time datetime="2026-03">Mar 2026</time></li>
-            <li class="row"><span>Generative AI for Everyone · DeepLearning.AI</span><time datetime="2026-01">Jan 2026</time></li>
-          </ul>
-        </article>
+          <a href="#certifications">View certifications</a>
+        </div>
       </section>
     </div>
   </main>
