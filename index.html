@@ -69,7 +69,7 @@
     .nav-links a:hover { background:var(--panel); }
     .nav-links a:focus-visible { outline-offset:-4px; }
     .nav-links a[aria-current="page"] { color:var(--teal); border-bottom-color:var(--teal); }
-    .view { scroll-margin-top:4rem; }
+    .view { display:flow-root; scroll-margin-top:var(--view-scroll-margin, 18rem); }
     .subpage:not(:target), .subpage:target ~ #home { display:none; }
     .subpage { padding-top:clamp(1.3rem, 4vw, 2.65rem); }
     .subpage h2 {
@@ -203,7 +203,6 @@
     @media (max-width:40rem) {
       .nav-links { column-gap:.3rem; }
       .nav-links a { padding-inline:.6rem; }
-      .view { scroll-margin-top:7rem; }
       #projects .card-grid, .paper-feature { grid-template-columns:minmax(0,1fr); }
     }
     #projects .project-linked-card { position:relative; }
@@ -879,8 +878,21 @@
     </div>
   </main>
   <script>
-    const links = Array.from(document.querySelectorAll(".site-nav a"));
+    const navigation = document.querySelector(".site-nav");
+    const banner = document.querySelector("body > header");
+    const links = Array.from(navigation.querySelectorAll("a"));
     const homeTitle = document.title;
+
+    function updateViewScrollMargin() {
+      // Keep the banner and navigation above the native fragment target.
+      const height = banner.getBoundingClientRect().height + navigation.getBoundingClientRect().height;
+      document.documentElement.style.setProperty("--view-scroll-margin", Math.ceil(height) + "px");
+    }
+
+    updateViewScrollMargin();
+    const chromeSizeObserver = new ResizeObserver(updateViewScrollMargin);
+    chromeSizeObserver.observe(banner);
+    chromeSizeObserver.observe(navigation);
 
     function updateNavigation() {
       const active = links.find(link => link.hash === location.hash) || links[0];
