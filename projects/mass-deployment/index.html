@@ -110,31 +110,32 @@
 
     <section class="impact" id="simulation" aria-labelledby="impact-title">
       <h2 id="impact-title">2026 Rollout Statistics</h2>
-      <p>The 2026 rollout workbook models monthly 3M and Payer Rules updates for the same 60 clients in Test and Prod from January through December. It compares six engineers running individual updates with five engineers running parallel batches and one backup engineer.</p>
-      <ul class="impact-results" aria-label="Annual rollout statistics">
-        <li><strong>80.9% shorter</strong> Prod rollout windows, from 390.40 to 74.75 hours</li>
-        <li><strong>613.30 hours saved</strong> across Test and Prod, a 80.7% reduction</li>
+      <p>3M updates run quarterly in January, April, July and October. Payer Rules updates run every month. Each release covers the same 60 clients in Test and then in Prod.</p>
+      <p>The workbook uses generated event timings to compare six engineers running individual updates with five engineers monitoring parallel batches and one engineer available for troubleshooting. The 32 rollout windows cover 1,920 client events.</p>
+      <ul class="impact-results" aria-label="Modeled annual rollout statistics">
+        <li><strong>84.0% shorter · modeled</strong> Total Prod rollout time fell from 187.60 to 30.05 hours in the comparison.</li>
+        <li><strong>303.15 hours saved · modeled</strong> Combined Test and Prod rollout time fell from 363.42 to 60.27 hours (83.4%).</li>
       </ul>
       <table>
-        <caption>Average time per 60-client Prod rollout</caption>
+        <caption>Modeled average elapsed time per 60-client Prod rollout</caption>
         <thead>
-          <tr><th scope="col">Event type</th><th scope="col">Baseline</th><th scope="col">Batched</th></tr>
+          <tr><th scope="col">Event type</th><th scope="col">Individual updates</th><th scope="col">Batched updates</th></tr>
         </thead>
         <tbody>
           <tr>
-            <th scope="row">3M Update <span class="row-detail">120 min nominal runtime, up to 8 clients per batch</span></th>
-            <td>25 h 7 min <span class="row-detail">10 waves</span></td>
-            <td><strong>5 h 26 min</strong> <span class="row-detail">78.4% shorter<br>8 batches in 2 waves</span></td>
+            <th scope="row">3M Update<span class="row-detail">Quarterly · 120 min nominal runtime · up to 8 clients per batch</span></th>
+            <td>24 h 44 min<span class="row-detail">10 waves</span></td>
+            <td><strong>5 h 11 min</strong><span class="row-detail">79.0% shorter<br>8 batches in 2 waves</span></td>
           </tr>
           <tr>
-            <th scope="row">Payer Rules Update <span class="row-detail">30 min nominal runtime, up to 12 clients per batch</span></th>
-            <td>7 h 25 min <span class="row-detail">10 waves</span></td>
-            <td><strong>48 min</strong> <span class="row-detail">89.2% shorter<br>5 batches in 1 wave</span></td>
+            <th scope="row">Payer Rules Update<span class="row-detail">Monthly · 30 min nominal runtime · up to 12 clients per batch</span></th>
+            <td>7 h 23 min<span class="row-detail">10 waves</span></td>
+            <td><strong>46 min</strong><span class="row-detail">89.5% shorter<br>5 batches in 1 wave</span></td>
           </tr>
         </tbody>
       </table>
-      <p>Both rollout methods use the same client runtimes and recovery delays. The workbook includes staggered starts, handovers between waves, and recovery time. The annual totals sum the elapsed rollout windows. The per-rollout averages are rounded to the nearest minute.</p>
-      <p><a class="download-link" download="Mass_Deployment_2026_Stats.xlsx" href="downloads/Mass_Deployment_2026_Stats.xlsx">Download the rollout workbook (XLSX)</a></p>
+      <p>Elapsed time runs from the first client start to the last client finish in each window. Both methods use the same client runtimes and recovery delays. Annual totals sum these windows, including staggered starts and handovers. Averages are rounded to the nearest minute.</p>
+      <p><a class="download-link" download="Mass_Deployment_2026_Stats.xlsx" href="downloads/Mass_Deployment_2026_Stats.xlsx?v=3982ff728cc3">Download the rollout workbook (XLSX)</a></p>
     </section>
   </main>
 
