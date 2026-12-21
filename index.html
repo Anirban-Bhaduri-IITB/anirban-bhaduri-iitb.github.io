@@ -237,18 +237,26 @@
     }
     #home .home-lead, #experience .experience-intro p { margin:0; max-width:54ch; }
     #home .home-actions { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.15rem; }
+    #home .home-intro { grid-template-areas:"title rollout" "copy impact"; row-gap:0; }
+    #home .home-intro h2 { grid-area:title; align-self:end; }
+    #home .home-intro-copy { grid-area:copy; align-self:start; }
+    #home .home-rollout {
+      grid-area:rollout; align-self:end; padding:.9rem 1rem .75rem; background:#fff;
+      border:1px solid var(--line); border-bottom:0; border-radius:.75rem .75rem 0 0;
+    }
     #home .home-impact {
-      margin:0; padding:.25rem 1rem; list-style:none;
-      border:1px solid var(--line); border-radius:.75rem; background:#fff;
+      grid-area:impact; align-self:start; margin:0; padding:0 1rem .25rem; list-style:none;
+      border:1px solid var(--line); border-top:0; border-radius:0 0 .75rem .75rem; background:#fff;
     }
-    #home .home-impact li {
+    #home .home-rollout, #home .home-impact li {
       display:grid; grid-template-columns:clamp(3.5rem, 5.2vw, 4.65rem) minmax(0,1fr); align-items:center;
-      gap:.8rem; padding:.75rem 0;
+      gap:.8rem;
     }
-    #home .home-impact li + li { border-top:1px solid var(--line); }
-    #home .home-impact strong { color:var(--teal); font-size:clamp(1.5rem,4vw,2rem); line-height:1.1; }
-    #home .home-impact span { display:block; color:var(--navy); font-weight:650; line-height:1.32; }
-    #home .home-impact small { display:block; color:var(--muted); margin-top:.18rem; line-height:1.45; }
+    #home .home-impact li { padding:.75rem 0; border-top:1px solid var(--line); }
+    #home :is(.home-rollout,.home-impact) strong { color:var(--teal); font-size:clamp(1.5rem,4vw,2rem); line-height:1.1; }
+    #home :is(.home-rollout,.home-impact) span { display:block; color:var(--navy); font-weight:650; line-height:1.32; }
+    #home :is(.home-rollout,.home-impact) small { display:block; color:var(--muted); margin-top:.18rem; line-height:1.45; }
+    #home .home-case-link { display:inline-block; margin-top:.28rem; font-size:.88rem; font-weight:700; }
     #home .home-timeline { margin:0 .3rem; border-left:1px solid var(--line); padding:0 0 0 1.15rem; list-style:none; }
     #home .home-timeline > li { position:relative; padding-bottom:1.05rem; }
     #home .home-timeline > li:last-child { padding-bottom:0; }
@@ -260,24 +268,14 @@
     #home .home-experience-link { margin:1.1rem 0 0 1.45rem; }
     #home .home-experience-link a { font-weight:650; }
     #home .home-case-study {
-      display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); align-items:center;
-      gap:clamp(1.05rem, 4vw, 2.4rem); padding:clamp(1.15rem, 4vw, 2rem);
-      border-radius:.9rem; color:#e1f2ee;
+      display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center;
+      gap:.65rem 1.35rem; padding:1rem 1.15rem;
+      border-radius:.75rem; color:#e1f2ee;
       background:linear-gradient(128deg,var(--navy) 32%,#1c534d);
     }
-    #home .home-case-study h3 {
-      color:#fff; font-size:clamp(1.6rem, 3.75vw, 2.4rem); letter-spacing:-.025em; line-height:1.12;
-    }
-    #home .home-case-context { margin:0 0 .45rem; color:#bde9df; font-size:.9rem; font-weight:650; }
-    #home .home-case-study h3 + p { max-width:44ch; margin:.65rem 0 .95rem; }
-    #home .home-case-metric {
-      margin:0; padding:.85rem 1rem; border:1px solid #88b9b0; border-radius:.65rem;
-      background:rgba(9,34,43,.44);
-    }
-    #home .home-case-metric strong {
-      display:block; margin-bottom:.22rem; color:#bde9df;
-      font-size:clamp(2rem, 5vw, 3rem); line-height:1.1; font-variant-numeric:tabular-nums;
-    }
+    #home .home-case-study h2 { margin:0; padding:0; border:0; color:#fff; font-size:1.3rem; line-height:1.25; }
+    #home .home-case-study p { margin:.3rem 0 0; max-width:55ch; font-size:.94rem; line-height:1.45; }
+    #home .home-case-study .paper-link { flex:none; font-size:.9rem; }
     #home .home-paper {
       display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.35rem 1.2rem;
       margin-top:.75rem; padding:1rem 1.05rem; border:1px solid var(--line); border-radius:.65rem;
@@ -292,8 +290,18 @@
       background:#f8fbfa; border-top:3px solid #8bbdb5;
     }
     #home .home-projects .card a { margin-top:auto; padding-top:.4rem; }
-    @media (max-width:40rem) {
-      #home .home-case-study, #home .home-projects { grid-template-columns:minmax(0,1fr); }
+    @media (max-width:46rem) {
+      #home .home-intro { grid-template-areas:"title" "rollout" "copy" "impact"; gap:.85rem; }
+      #home .home-intro h2 { margin:0; }
+      #home :is(.home-rollout,.home-impact) { border:1px solid var(--line); border-radius:.75rem; }
+      #home .home-impact li:first-child { border-top:0; }
+    }
+    @media (max-width:40rem) { #home .home-projects { grid-template-columns:minmax(0,1fr); } }
+    @media (max-width:23rem) {
+      #home .home-intro { margin-top:1rem; padding:.75rem; }
+      #home .home-lead { font-size:.92rem; line-height:1.48; }
+      #home .home-actions { gap:.4rem; margin-top:.75rem; }
+      #home .home-actions .portfolio-button { padding-inline:.55rem; font-size:.86rem; }
     }
     #home .home-education {
       display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:.3rem 1.15rem;
@@ -613,8 +621,8 @@
           <p>Compared nine regression models on data from 442 patients. Selected a nine-predictor Lasso model for its balance of prediction error and interpretability, and assessed the selection with nested cross-validation.</p>
           <a href="https://github.com/Anirban-Bhaduri-IITB/Diabetes-Progression-Modelling">View GitHub repository</a>
         </li>
-        <li class="card">
-          <h3>IPL Jersey Identification</h3>
+        <li class="card project-linked-card">
+          <h3><a class="project-detail-link" href="projects/ipl-jersey-identification/index.html">IPL Jersey Identification <span aria-hidden="true">↗</span></a></h3>
           <p>An IIT Bombay team project that used color and texture features to classify IPL teams across an 8×8 grid on 3,605 annotated cricket frames. I packaged the team’s XGBoost inference pipeline and exported cell-level predictions to CSV.</p>
           <a href="https://github.com/Anirban-Bhaduri-IITB/Image_classification_Project">View GitHub repository</a>
         </li>
@@ -659,10 +667,10 @@
       <div class="cert-group-picker" id="cert-group-picker" role="group" aria-label="Credential groups" hidden>
         <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-oracle-professional">Oracle Professional<small>3 credentials</small></button>
         <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-oracle-foundations">Oracle Foundations<small>4 credentials</small></button>
-        <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-iit-bombay-postgraduate">IIT Bombay Postgraduate<small>2 credentials</small></button>
-        <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-course-certificates">Course Certificates<small>5 credentials</small></button>
+        <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-iit-bombay-postgraduate">IIT Bombay<small>2 credentials</small></button>
+        <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-course-certificates">Courses<small>5 credentials</small></button>
         <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-itil-v3">ITIL v3<small>5 credentials</small></button>
-        <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-exin-information-security">EXIN Information Security<small>1 credential</small></button>
+        <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-exin-information-security">EXIN Security<small>1 credential</small></button>
       </div>
       <section class="cert-group" id="cert-group-oracle-professional" aria-labelledby="cert-title-oracle-professional">
         <h3 id="cert-title-oracle-professional">Oracle Professional</h3>
@@ -1070,18 +1078,23 @@
 
     <div class="view" id="home" tabindex="-1">
       <section class="home-intro" aria-labelledby="home-intro-title">
-        <div>
-          <h2 id="home-intro-title">Production releases at enterprise scale</h2>
+        <h2 id="home-intro-title">Production releases at enterprise scale</h2>
+        <div class="home-rollout">
+          <strong>12×</strong>
+          <div>
+            <span>Concurrent rollout capacity</span>
+            <small>From 1 to 12 rollouts per engineer</small>
+            <a class="home-case-link" href="projects/mass-deployment/index.html">Read the case study</a>
+          </div>
+        </div>
+        <div class="home-intro-copy">
           <p class="home-lead">I lead enterprise healthcare software releases across Oracle Cloud Infrastructure (OCI) and on-premises environments. My work focuses on parallel rollouts, production readiness, and reliability through automated checks and clearer reporting.</p>
           <div class="home-actions">
             <a class="portfolio-button portfolio-button-primary" href="#projects">View Projects</a>
             <a class="portfolio-button" href="Anirban_Bhaduri_CV.pdf" download>Download CV <span>PDF</span></a>
           </div>
         </div>
-        <ul class="home-impact" aria-label="Career impact">
-          <li>
-            <strong>12×</strong><div><span>Concurrent rollout capacity</span><small>From 1 to 12 rollouts per engineer</small></div>
-          </li>
+        <ul class="home-impact" aria-label="Additional career impact">
           <li>
             <strong>60+</strong><div><span>Live client environment capacity</span><small>Soarian Financials program</small></div>
           </li>
@@ -1093,15 +1106,6 @@
 
       <section aria-labelledby="home-work-title">
         <h2 id="home-work-title">Selected work</h2>
-        <article class="home-case-study" aria-labelledby="home-case-title">
-          <div>
-            <p class="home-case-context">Enterprise healthcare case study</p>
-            <h3 id="home-case-title">Mass Deployment</h3>
-            <p>I worked with Development to group compatible client updates into parallel rollouts. A failure at one client could be escalated while the other updates continued.</p>
-            <a class="paper-link" href="projects/mass-deployment/index.html">Read the case study <span aria-hidden="true">→</span></a>
-          </div>
-          <p class="home-case-metric"><strong>1 to 12</strong> Simultaneous client updates per engineer</p>
-        </article>
         <article class="home-paper" aria-labelledby="home-paper-title">
           <div>
             <h3 id="home-paper-title">Deployment Intelligence v1.0</h3>
@@ -1165,6 +1169,14 @@
           </div>
           <a href="#certifications">View certifications</a>
         </div>
+      </section>
+
+      <section class="home-case-study" aria-labelledby="home-case-title">
+        <div>
+          <h2 id="home-case-title">Mass Deployment</h2>
+          <p>Parallel healthcare rollouts with client-level failure isolation.</p>
+        </div>
+        <a class="paper-link" href="projects/mass-deployment/index.html">Read the case study <span aria-hidden="true">→</span></a>
       </section>
     </div>
   </main>

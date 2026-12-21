@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Anirban Bhaduri’s IIT Bombay team project on identifying IPL teams in cricket broadcast frames with classical machine learning.">
+  <title>IPL Jersey Identification | Anirban Bhaduri</title>
+  <style>
+    :root { --navy:#132c3e; --ink:#203341; --teal:#096b66; --muted:#4b6473; --line:#cadadb; --panel:#edf5f4; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:#fff; font:1rem/1.65 Aptos,"Segoe UI",system-ui,sans-serif; overflow-wrap:anywhere; }
+    .wrap { width:min(100% - 2rem, 64rem); margin-inline:auto; }
+    a { color:var(--teal); text-underline-offset:.2em; }
+    a:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+    .skip { position:absolute; transform:translateY(-200%); padding:.5rem; background:#fff; z-index:2; }
+    .skip:focus { transform:translateY(0); }
+    .hero { color:#fff; background:radial-gradient(ellipse at 94% 16%,#246253,transparent 54%),var(--navy); padding:1.25rem 0 2.5rem; }
+    .hero a { color:#d3f5eb; }
+    .hero h1 { margin:.45rem 0 .65rem; font-size:clamp(2.3rem,7vw,4.8rem); line-height:1.02; letter-spacing:-.05em; }
+    .hero p { max-width:64ch; margin:0; }
+    .hero .project-context { color:#c4e9df; margin-top:2rem; font-weight:650; }
+    .actions { display:flex; flex-wrap:wrap; align-items:center; gap:.55rem 1.1rem; }
+    .jump-links { background:var(--panel); border-bottom:1px solid var(--line); }
+    .jump-links .actions { padding:.7rem 0; }
+    .jump-links a { color:var(--navy); font-weight:650; }
+    main { padding-bottom:2.5rem; }
+    section { margin:2rem 0; scroll-margin-top:1rem; }
+    h2,h3 { color:var(--navy); line-height:1.26; }
+    h2 { margin:0 0 .8rem; font-size:clamp(1.55rem,4vw,2.1rem); letter-spacing:-.025em; }
+    h3 { margin:0 0 .5rem; font-size:1.15rem; }
+    p { margin:.45rem 0 .8rem; }
+    ul,ol { padding-left:1.3rem; }
+    li + li { margin-top:.35rem; }
+    .metrics,.files { display:grid; gap:.75rem; padding:0; list-style:none; }
+    .metrics { grid-template-columns:repeat(3,minmax(0,1fr)); margin:1rem 0; }
+    .files { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .metrics li,.files li { margin:0; padding:.95rem; border:1px solid var(--line); border-radius:.65rem; }
+    .metrics li { background:var(--panel); }
+    .metrics strong { display:block; color:var(--navy); font-size:clamp(1.3rem,3vw,1.65rem); }
+    .files li { border-top:3px solid #8bbdb5; }
+    .files a { font-weight:650; }
+    .finding-figure { max-width:35rem; margin:1.15rem 0; padding:.85rem; border:1px solid var(--line); border-radius:.65rem; }
+    .finding-figure img { display:block; width:100%; height:auto; }
+    .finding-figure figcaption { margin-top:.55rem; color:var(--muted); font-size:.92rem; }
+    footer { padding:1rem 0; border-top:1px solid var(--line); }
+    @media (max-width:38rem) { .files { grid-template-columns:minmax(0,1fr); } .hero { padding-bottom:1.75rem; } }
+    @media (max-width:27rem) { .metrics { grid-template-columns:minmax(0,1fr); } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main-content">Skip to project content</a>
+  <header class="hero">
+    <div class="wrap">
+      <nav class="actions" aria-label="Portfolio">
+        <a href="../../index.html#projects">← Back to Projects</a>
+        <a href="https://github.com/Anirban-Bhaduri-IITB/Image_classification_Project">View GitHub repository</a>
+      </nav>
+      <p class="project-context">IIT Bombay · Machine Learning team project</p>
+      <h1>IPL Jersey Identification</h1>
+      <p>Identify IPL teams in cricket broadcast frames using jersey color and texture features on an 8×8 image grid.</p>
+    </div>
+  </header>
+  <nav class="jump-links" aria-label="On this page">
+    <div class="wrap actions">
+      <a href="#problem-statement">Problem statement</a>
+      <a href="#results">Results</a>
+      <a href="#downloads">Project files</a>
+      <a href="#run-notebook">Run the notebook</a>
+    </div>
+  </nav>
+  <main class="wrap" id="main-content" tabindex="-1">
+    <section id="problem-statement" aria-labelledby="problem-title">
+      <h2 id="problem-title">Problem statement</h2>
+      <p>Assign one of ten IPL teams or a background label to each of 64 cells per frame. The dataset contained 3,605 annotated frames, split by image into 2,307 training, 577 validation, and 721 test frames so that cells from the same frame stayed together.</p>
+      <p>The team extracted HSV color histograms, HOG descriptors, and local binary patterns, then compared linear, neural, and tree-based classifiers. Macro-F1 and balanced accuracy helped assess team performance when background cells dominated the dataset.</p>
+      <p><strong>My contribution.</strong> I packaged the team’s XGBoost inference pipeline and exported cell-level predictions to CSV.</p>
+    </section>
+
+    <section id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Evaluation results</h2>
+      <p>The saved evaluation selected Random Forest by validation macro-F1. These test metrics are for that run on 721 held-out frames, comprising 46,144 grid cells.</p>
+      <ul class="metrics" aria-label="Random Forest test metrics">
+        <li><strong>0.530</strong> Macro-F1</li>
+        <li><strong>62.84%</strong> Balanced accuracy</li>
+        <li><strong>81.99%</strong> Overall accuracy</li>
+      </ul>
+      <p>In the validation comparison, XGBoost scored 0.510 macro-F1 and 70.67% balanced accuracy. I packaged that pipeline for the team’s submission.</p>
+      <figure class="finding-figure">
+        <img src="images/held-out-confusion-matrix.png" width="1470" height="1266" loading="lazy" decoding="async" alt="Normalized Random Forest test confusion matrix. Several team classes are misclassified as background, shown in prediction column zero.">
+        <figcaption>Saved test confusion matrix for Random Forest. Class 0 is background. Classes 1 to 10 represent IPL teams.</figcaption>
+      </figure>
+      <a href="https://github.com/Anirban-Bhaduri-IITB/Image_classification_Project/blob/eea3d213697680a9381f9369f5190e15b0950491/05-Other-Data/01-Final_Project_data/outputs/reports/final_summary.json">View the saved evaluation</a>
+    </section>
+
+    <section id="downloads" aria-labelledby="downloads-title">
+      <h2 id="downloads-title">Project files</h2>
+      <ul class="files">
+        <li>
+          <h3>Development notebook</h3>
+          <p>Data checks, feature exploration, model comparisons, and diagnostic plots.</p>
+          <a href="https://github.com/Anirban-Bhaduri-IITB/Image_classification_Project/blob/eea3d213697680a9381f9369f5190e15b0950491/group20_development.ipynb">Open development notebook</a>
+        </li>
+        <li>
+          <h3>Final experiment notebook</h3>
+          <p>Model selection, held-out evaluation, and prediction export.</p>
+          <a href="https://github.com/Anirban-Bhaduri-IITB/Image_classification_Project/blob/eea3d213697680a9381f9369f5190e15b0950491/05-Other-Data/01-Final_Project_data/group20_endsem.ipynb">Open final experiment notebook</a>
+        </li>
+        <li>
+          <h3>Notebook guide</h3>
+          <p>Project setup, required inputs, and output locations.</p>
+          <a href="https://github.com/Anirban-Bhaduri-IITB/Image_classification_Project/blob/eea3d213697680a9381f9369f5190e15b0950491/README.pdf">Open notebook guide (PDF)</a>
+        </li>
+        <li>
+          <h3>Prediction export</h3>
+          <p>One row per frame, with predicted labels for cells <code>c01</code> through <code>c64</code>.</p>
+          <a href="https://github.com/Anirban-Bhaduri-IITB/Image_classification_Project/blob/eea3d213697680a9381f9369f5190e15b0950491/05-Other-Data/03-Prediction%20files/model_anirban_train_test_predictions.csv">Open prediction export (CSV)</a>
+        </li>
+      </ul>
+    </section>
+
+    <section id="run-notebook" aria-labelledby="run-title">
+      <h2 id="run-title">Run the notebook</h2>
+      <ol>
+        <li>Download the final experiment notebook and <a href="https://github.com/Anirban-Bhaduri-IITB/Image_classification_Project/blob/eea3d213697680a9381f9369f5190e15b0950491/05-Other-Data/01-Final_Project_data/annotations.csv">annotations.csv</a> into your local project folder.</li>
+        <li>Obtain the original frame images separately and place them in the <code>image/</code> folder. The notebook reuses <code>artifacts/feature_dataset.csv</code> if that feature matrix is already available.</li>
+        <li>Open the notebook in Jupyter, set <code>PROJECT_ROOT</code> in the configuration cell, and run the cells in order. Evaluation summaries and prediction CSVs are saved under <code>outputs/</code>.</li>
+      </ol>
+    </section>
+  </main>
+  <footer><div class="wrap"><a href="../../index.html#projects">← Back to Projects</a></div></footer>
+</body>
+</html>

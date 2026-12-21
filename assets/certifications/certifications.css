@@ -15,7 +15,7 @@
 .cert-hero p { margin: 0; max-width: 54ch; }
 .cert-group-picker {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: .65rem;
   margin: 1.25rem 0 1.15rem;
   padding-bottom: 1rem;
@@ -34,7 +34,8 @@
   font-weight: 700;
   line-height: 1.25;
   cursor: pointer;
-  overflow-wrap: anywhere;
+  font-size:.875rem;
+  white-space:nowrap;
 }
 .cert-group-button small { display: block; margin-top: .3rem; font-weight: 500; color: var(--muted); }
 .cert-group-button:hover { background: var(--panel); }
@@ -124,8 +125,13 @@
 #cert-preview.showing-badge .cert-preview-top h3 { color:#fff; }
 #cert-preview.showing-badge #cert-preview-image { background:#000; mix-blend-mode:screen; }
 .cert-preview-footer { margin-top:.8rem; }
-@media (max-width:42rem) {
-  .cert-group-picker { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; margin-top:1rem; }
+@media (max-width:62rem) {
+  .cert-group-button { padding-inline:.4rem; font-size:.8rem; }
+}
+@media (max-width:57rem) {
+  .cert-group-picker { display:flex; gap:.5rem; overflow-x:auto; scrollbar-width:thin; }
+  .cert-group-button { flex:none; min-width:7.25rem; }
+  .cert-group-button:focus-visible { outline-offset:-3px; }
 }
 @media (prefers-reduced-motion:reduce) {
   .cert-group.revealing .cert-card, #cert-preview[open] { animation:none; }
