@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Anirban Bhaduri’s Mass Deployment case study on client-level failure isolation and rollout statistics from the 2026 model for 3M and Payer Rules updates.">
+  <meta name="description" content="How Anirban Bhaduri defined batch and failure-handling requirements for parallel Soarian Financials releases and worked with Development on Mass Deployment.">
   <title>Mass Deployment Case Study | Anirban Bhaduri</title>
   <style>
     :root { --navy:#132c3e; --ink:#203341; --teal:#096b66; --muted:#4b6473; --line:#cadadb; --panel:#edf5f4; }
@@ -30,6 +30,7 @@
     h3 { font-size:1.1rem; }
     p { margin:.55rem 0 0; }
     .overview { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem 2rem; }
+    .architecture-copy { max-width:78ch; }
     .workflow { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; padding:0; margin:.8rem 0 0; list-style:none; }
     .workflow li { padding:1rem; border:1px solid var(--line); border-top:3px solid #8bbdb5; border-radius:.65rem; background:#f8fbfa; }
     .impact { padding:clamp(.9rem, 3vw, 1.55rem); border:1px solid var(--line); border-radius:.75rem; background:var(--panel); }
@@ -86,31 +87,36 @@
       </section>
       <section aria-labelledby="contribution-title">
         <h2 id="contribution-title">My contribution</h2>
-        <p>I assessed the hardware and software requirements for parallel execution, designed changes to group compatible deployment events, and worked with the development team to implement Mass Deployment.</p>
+        <p>As technical lead for Soarian Financials releases, I assessed the hardware and software requirements for parallel updates. I proposed the batching rules and worked with Development to build them into Mass Deployment.</p>
       </section>
     </div>
 
+    <section aria-labelledby="architecture-title">
+      <h2 id="architecture-title">Architecture decision</h2>
+      <p class="architecture-copy">I specified that engineers could group client updates by deployment type when they shared the same source build and installation media. That let one engineer start a batch, but the engineer still needed to know exactly which client required attention. I specified a separate status and outcome for each client so that a failure at one site would leave the other updates running.</p>
+    </section>
+
     <section aria-labelledby="workflow-title">
-      <h2 id="workflow-title">How parallel rollouts stayed reliable</h2>
+      <h2 id="workflow-title">How the teams used the design</h2>
       <ul class="workflow">
         <li>
-          <h3>Group compatible updates</h3>
-          <p>Group client updates by deployment type so each group uses the same source build and installation media.</p>
+          <h3>Development</h3>
+          <p>Development implemented the grouping and parallel execution. The software reported the outcome of each client update within the batch.</p>
         </li>
         <li>
-          <h3>Run and monitor in parallel</h3>
-          <p>One engineer can trigger and monitor up to 12 client updates concurrently.</p>
+          <h3>Release Engineering</h3>
+          <p>One release engineer could start a compatible batch and monitor up to 12 client updates. If an update failed, the engineer identified the affected client and continued monitoring the others.</p>
         </li>
         <li>
-          <h3>Isolate and escalate failures</h3>
-          <p>A failure at one client leaves the other rollouts running. The engineer reports the affected client’s failure to first-level support.</p>
+          <h3>First-line support</h3>
+          <p>The release engineer passed the failed client’s details to first-line support for troubleshooting. The other clients in the batch could finish while support investigated.</p>
         </li>
       </ul>
     </section>
 
     <section class="impact" id="simulation" aria-labelledby="impact-title">
       <h2 id="impact-title">2026 Rollout Statistics</h2>
-      <p>3M updates run quarterly in January, April, July and October. Payer Rules updates run every month. Each release covers the same 60 clients in Test and then in Prod.</p>
+      <p>3M updates run quarterly in January, April, July and October. Payer Rules updates run every month. The comparison below uses 60 clients for each release, first in Test and then in Prod.</p>
       <p>The workbook uses generated event timings to compare six engineers running individual updates with five engineers monitoring parallel batches and one engineer available for troubleshooting. The 32 rollout windows cover 1,920 client events.</p>
       <ul class="impact-results" aria-label="Modeled annual rollout statistics">
         <li><strong>84.0% shorter · modeled</strong> Total Prod rollout time fell from 187.60 to 30.05 hours in the comparison.</li>
