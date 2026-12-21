@@ -281,26 +281,62 @@
     #experience .experience-highlight span { display:block; margin-top:.45rem; font-weight:650; }
     #experience .experience-highlight p { margin-top:.45rem; font-size:.92rem; color:#deeee9; }
     #experience .experience-roles, #experience .experience-early { margin:0; padding:0; list-style:none; }
-    #experience .experience-roles { display:grid; gap:.85rem; }
+    #experience .experience-roles { display:grid; gap:1rem; }
     #experience .experience-role {
-      border:1px solid var(--line); border-radius:.65rem;
-      border-left:3px solid #8bbdb5; padding:clamp(.9rem, 2.8vw, 1.35rem);
+      border:1px solid var(--line); border-radius:.75rem; border-left:3px solid #8bbdb5;
+      padding:clamp(.9rem, 2.8vw, 1.45rem); background:#fff;
     }
     #experience .experience-role:first-child { border-left-color:var(--teal); }
     #experience h4 { margin:0; color:var(--navy); }
     #experience .experience-role h4 { font-size:clamp(1.25rem, 3vw, 1.5rem); }
-    #experience .experience-job { margin:.1rem 0 .55rem; color:var(--muted); font-weight:650; }
-    #experience .experience-role p:last-child, #experience .experience-role ul:last-child { margin-bottom:0; }
-    #experience .experience-scope {
-      margin-top:.95rem; padding:.65rem .85rem; background:var(--panel);
-      border-radius:.5rem; font-size:.93rem;
+    #experience .experience-role-heading {
+      display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:.3rem 1rem;
     }
-    #experience .experience-scope p { margin:.25rem 0; }
-    #experience .experience-scope strong { color:var(--navy); }
+    #experience .experience-role-heading .date { color:var(--muted); font-size:.9rem; }
+    #experience .experience-job { margin:.1rem 0 0; color:var(--muted); font-weight:650; }
+    #experience .experience-role-layout {
+      display:grid; grid-template-columns:minmax(0, 1fr) minmax(14.5rem, .54fr);
+      align-items:start; gap:clamp(1.05rem, 2.7vw, 1.8rem); margin-top:.95rem;
+    }
+    #experience .experience-evidence > p:first-child { margin:0 0 .7rem; }
+    #experience .experience-evidence .details { margin-bottom:0; }
+    #experience .experience-evidence .details li + li { margin-top:.5rem; }
+    #experience .experience-footprint {
+      margin:.95rem 0 0; padding:.65rem .8rem; background:var(--panel); border-radius:.45rem; font-size:.92rem;
+    }
+    #experience .experience-metrics {
+      display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem;
+      margin:0 0 .84rem; padding:0; list-style:none;
+    }
+    #experience .experience-metrics li {
+      min-width:0; padding:.6rem .65rem; border:1px solid #c9ded9; border-radius:.5rem; background:#f8fcfb;
+    }
+    #experience .experience-metrics strong { display:block; color:var(--teal); font-size:1.42rem; line-height:1.1; }
+    #experience .experience-metrics span { display:block; margin-top:.2rem; color:var(--muted); font-size:.85rem; line-height:1.35; }
+    #experience .experience-skills {
+      padding:.85rem .95rem; border:1px solid #c9ded9; border-radius:.6rem; background:#f3f8f7;
+    }
+    #experience .experience-skills h5 { margin:0 0 .68rem; color:var(--navy); font-size:1.02rem; line-height:1.25; }
+    #experience .experience-skills dl, #experience .experience-skills dd { margin:0; }
+    #experience .experience-skills dl > div + div { margin-top:.72rem; padding-top:.62rem; border-top:1px solid #d5e6e2; }
+    #experience .experience-skills dt { margin-bottom:.34rem; color:var(--muted); font-size:.84rem; font-weight:700; }
+    #experience .skill-tags { display:flex; flex-wrap:wrap; gap:.34rem; margin:0; padding:0; list-style:none; }
+    #experience .skill-tags li {
+      min-width:0; padding:.17rem .48rem; border:1px solid #bfd9d3; border-radius:.35rem;
+      background:#fff; color:var(--navy); font-size:.81rem; line-height:1.45; overflow-wrap:anywhere;
+    }
     #experience .experience-early { border:1px solid var(--line); border-radius:.65rem; }
-    #experience .experience-early li { padding:.65rem 1rem; }
-    #experience .experience-early li + li { border-top:1px solid var(--line); }
-    #experience .experience-early p { margin:.12rem 0 0; color:var(--muted); }
+    #experience .experience-early-role {
+      display:grid; grid-template-columns:minmax(0,1fr) minmax(12rem,.6fr); align-items:center; gap:.4rem 1.2rem;
+      padding:.7rem 1rem;
+    }
+    #experience .experience-early-role + .experience-early-role { border-top:1px solid var(--line); }
+    #experience .experience-early-role p { margin:.12rem 0 0; color:var(--muted); font-size:.9rem; }
+    #experience .experience-early-role .skill-tags { justify-content:flex-end; }
+    @media (max-width:46rem) {
+      #experience .experience-role-layout, #experience .experience-early-role { grid-template-columns:minmax(0,1fr); }
+      #experience .experience-early-role .skill-tags { justify-content:flex-start; }
+    }
     @media (max-width:46rem) {
       .home-intro, #experience .experience-intro { grid-template-columns:minmax(0, 1fr); }
     }
@@ -361,71 +397,176 @@
         <h3 id="experience-roles-title">Roles and responsibilities</h3>
         <ol class="experience-roles">
           <li class="experience-role">
-            <div class="row">
-              <h4>Oracle</h4>
+            <div class="experience-role-heading">
+              <div>
+                <h4>Oracle</h4>
+                <p class="experience-job">Senior System Engineer (Technical Lead)</p>
+              </div>
               <span class="date">Oct 2023 – Present</span>
             </div>
-            <p class="experience-job">Senior System Engineer (Technical Lead)</p>
-            <p>I continued the Soarian Financials release program I led at Cerner and now oversee deployments on OCI.</p>
-            <ul class="details">
-              <li><strong>Release execution.</strong> Verify rollout readiness and planned features, stage and tag major-release components, and lead the cut to general availability.</li>
-              <li><strong>Parallel rollouts.</strong> Increased capacity from one to twelve concurrent rollouts per engineer using parallel jobs, batch rollouts, standardized checks, and automated smoke tests.</li>
-              <li><strong>Rollout monitoring.</strong> Built a live dashboard and reporting portal that became the standard across release teams, replacing manual checks and speeding up failure reporting and triage.</li>
-              <li><strong>Readiness and stabilization.</strong> Coordinate rollout schedules and work with development, QA, database, and release teams on pre-cutover validation and post-release stabilization.</li>
-              <li><strong>Handover and support.</strong> Test automation in a controlled environment, coach engineers to lead rollouts, hand over validated procedures, and provide second-line support for major issues.</li>
-            </ul>
-            <div class="experience-scope">
-              <p><strong>OCI scope</strong> Compute, Block Volume, File Storage, Virtual Cloud Network (VCN), Load Balancer, and Monitoring.</p>
-              <p><strong>Delivery tools</strong> Jenkins, Groovy, and PowerShell.</p>
+            <div class="experience-role-layout">
+              <div class="experience-evidence">
+                <p>I continued the Soarian Financials release program I led at Cerner. At Oracle, I lead cloud and on-premises releases and coordinate rollout readiness for mission-critical healthcare environments.</p>
+                <ul class="experience-metrics" aria-label="Operations scale">
+                  <li><strong>60+</strong><span>Live client environments supported within the Soarian Financials program</span></li>
+                  <li><strong>750+</strong><span>Client and development issues handled over 12 months</span></li>
+                </ul>
+                <ul class="details">
+                  <li><strong>Release ownership.</strong> Lead releases through general availability. Verify rollout readiness and planned features, then stage and tag major-release components before the production cut.</li>
+                  <li><strong>Automation and rollout capacity.</strong> Increased concurrent rollout capacity from 1 to 12 per engineer using parallel release jobs, batch rollouts, standardized playbooks, and automated smoke tests.</li>
+                  <li><strong>Rollout visibility.</strong> Built a dashboard and reporting portal that became the standard across release teams. It replaced manual status checks and sped up failure reporting and triage.</li>
+                  <li><strong>Cloud operations.</strong> Oversee deployment readiness on OCI and contribute to cloud migrations. Coordinate pre-cutover checks and post-release stabilization with Development, QA, DevOps, Database, Platform, and Release Engineering.</li>
+                  <li><strong>Engineering enablement.</strong> Test automation in controlled environments, document release procedures, mentor engineers to lead production rollouts independently, and provide second-line support for major issues.</li>
+                </ul>
+                <p class="experience-footprint"><strong>OCI footprint.</strong> Compute, Block Volume, File Storage, Virtual Cloud Network, Load Balancer, and Monitoring.</p>
+              </div>
+              <div class="experience-skills" role="group" aria-label="Oracle skills">
+                <h5>Skills applied</h5>
+                <dl>
+                  <div>
+                    <dt>Release engineering</dt>
+                    <dd><ul class="skill-tags"><li>GA releases</li><li>Release readiness</li><li>Parallel rollouts</li><li>Smoke-test automation</li></ul></dd>
+                  </div>
+                  <div>
+                    <dt>Cloud operations</dt>
+                    <dd><ul class="skill-tags"><li>Oracle Cloud Infrastructure</li><li>Cloud migration</li><li>Production stabilization</li><li>Incident response</li></ul></dd>
+                  </div>
+                  <div>
+                    <dt>Delivery tools</dt>
+                    <dd><ul class="skill-tags"><li>Jenkins</li><li>Groovy</li><li>PowerShell</li></ul></dd>
+                  </div>
+                  <div>
+                    <dt>Technical leadership</dt>
+                    <dd><ul class="skill-tags"><li>Cross-team delivery</li><li>Engineering mentoring</li><li>Operational playbooks</li></ul></dd>
+                  </div>
+                </dl>
+              </div>
             </div>
           </li>
           <li class="experience-role">
-            <div class="row">
-              <h4>Cerner Corporation</h4>
+            <div class="experience-role-heading">
+              <div>
+                <h4>Cerner Corporation</h4>
+                <p class="experience-job">Lead System Engineer (Team Lead)</p>
+              </div>
               <span class="date">Feb 2015 – Sep 2023</span>
             </div>
-            <p class="experience-job">Lead System Engineer (Team Lead)</p>
-            <ul class="details">
-              <li>Set Soarian Financials release priorities and led healthcare server migrations through production cutover under service-level agreements.</li>
-              <li>Supported live client environments and coordinated critical incident response with clients and engineering teams.</li>
-              <li>Automated recurring rollout tasks and standardized runbooks for validation checks and handovers.</li>
-            </ul>
+            <div class="experience-role-layout">
+              <div class="experience-evidence">
+                <p>Led engineering delivery and production operations for Soarian Financials across cloud and on-premises environments, from release planning to production support.</p>
+                <ul class="details">
+                  <li><strong>Production cutovers.</strong> Led environment setup, server migrations, release validation, and production rollouts for healthcare systems operating under service-level agreements.</li>
+                  <li><strong>Reliability and client support.</strong> Managed high-availability client environments and coordinated incident response, post-release stabilization, and communications with clients and engineering teams.</li>
+                  <li><strong>Cross-functional delivery.</strong> Set release priorities and coordinated Agile planning across Development, QA, DevOps, Database, and Release Engineering.</li>
+                  <li><strong>Automation and team enablement.</strong> Automated recurring rollout tasks, standardized runbooks and handovers, and mentored engineers to lead production rollouts and support activities independently.</li>
+                </ul>
+              </div>
+              <div class="experience-skills" role="group" aria-label="Cerner Corporation skills">
+                <h5>Skills applied</h5>
+                <dl>
+                  <div>
+                    <dt>Delivery and infrastructure</dt>
+                    <dd><ul class="skill-tags"><li>Release planning</li><li>Environment setup</li><li>Server migration</li><li>Production cutovers</li></ul></dd>
+                  </div>
+                  <div>
+                    <dt>Production operations</dt>
+                    <dd><ul class="skill-tags"><li>High availability</li><li>SLA management</li><li>Incident coordination</li><li>Release validation</li></ul></dd>
+                  </div>
+                  <div>
+                    <dt>Team leadership</dt>
+                    <dd><ul class="skill-tags"><li>Agile planning</li><li>Client communication</li><li>Runbook standardization</li><li>Engineer mentoring</li></ul></dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
           </li>
           <li class="experience-role">
-            <div class="row">
-              <h4>Siemens</h4>
+            <div class="experience-role-heading">
+              <div>
+                <h4>Siemens</h4>
+                <p class="experience-job">Associate Consultant</p>
+              </div>
               <span class="date">Aug 2011 – Jan 2015</span>
             </div>
-            <p class="experience-job">Associate Consultant</p>
-            <p>Supported Soarian healthcare infrastructure from setup and release validation through post-release operations. Coordinated infrastructure changes and helped remediate vulnerabilities.</p>
+            <div class="experience-role-layout">
+              <div class="experience-evidence">
+                <p>Supported Soarian healthcare infrastructure and release operations, with responsibilities spanning system support, IT coordination, and client-facing rollout activities.</p>
+                <ul class="details">
+                  <li><strong>Infrastructure and security.</strong> Supported Soarian framework setup and system operations, coordinated infrastructure changes, and helped remediate security vulnerabilities.</li>
+                  <li><strong>Release validation and support.</strong> Contributed to release planning, deployment validation, and post-rollout support. Standardized operational documentation to support onboarding and handovers.</li>
+                  <li><strong>Project and client coordination.</strong> Supported project management office and IT coordination activities, including onsite communication with clients and engineering teams during critical production events.</li>
+                </ul>
+              </div>
+              <div class="experience-skills" role="group" aria-label="Siemens skills">
+                <h5>Skills applied</h5>
+                <dl>
+                  <div>
+                    <dt>Healthcare infrastructure</dt>
+                    <dd><ul class="skill-tags"><li>Soarian framework</li><li>System operations</li><li>Infrastructure changes</li><li>Vulnerability remediation</li></ul></dd>
+                  </div>
+                  <div>
+                    <dt>Release and coordination</dt>
+                    <dd><ul class="skill-tags"><li>Release validation</li><li>Post-rollout support</li><li>PMO coordination</li><li>Client communication</li></ul></dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
           </li>
         </ol>
       </section>
 
       <section class="experience-section" aria-labelledby="experience-early-title">
         <h3 id="experience-early-title">Earlier career</h3>
-        <ul class="experience-early">
-          <li>
-            <div class="row"><h4>Magna Infotech</h4><span class="date">Dec 2009 – Jul 2011</span></div>
-            <p>Siemens assignment · Desktop and customer support</p>
+        <ol class="experience-early">
+          <li class="experience-early-role">
+            <div class="experience-role-heading">
+              <div>
+                <h4>Magna Infotech</h4>
+                <p>Siemens assignment</p>
+              </div>
+              <span class="date">Dec 2009 – Jul 2011</span>
+            </div>
+            <ul class="skill-tags" aria-label="Magna Infotech skills"><li>Desktop support</li><li>Customer support</li></ul>
           </li>
-          <li>
-            <div class="row"><h4>S2 Infotech</h4><span class="date">Sep 2007 – Dec 2009</span></div>
-            <p>Siemens assignment · Desktop and customer support</p>
+          <li class="experience-early-role">
+            <div class="experience-role-heading">
+              <div>
+                <h4>S2 Infotech</h4>
+                <p>Siemens assignment</p>
+              </div>
+              <span class="date">Sep 2007 – Dec 2009</span>
+            </div>
+            <ul class="skill-tags" aria-label="S2 Infotech skills"><li>Desktop support</li><li>Customer support</li></ul>
           </li>
-          <li>
-            <div class="row"><h4>Kaizen IT Services</h4><span class="date">Sep 2006 – Aug 2007</span></div>
-            <p>Siemens assignment · Desktop and customer support</p>
+          <li class="experience-early-role">
+            <div class="experience-role-heading">
+              <div>
+                <h4>Kaizen IT Services</h4>
+                <p>Siemens assignment</p>
+              </div>
+              <span class="date">Sep 2006 – Aug 2007</span>
+            </div>
+            <ul class="skill-tags" aria-label="Kaizen IT Services skills"><li>Desktop support</li><li>Customer support</li></ul>
           </li>
-          <li>
-            <div class="row"><h4>Xenits Infotech</h4><span class="date">Aug 2005 – May 2006</span></div>
-            <p>Production quality control</p>
+          <li class="experience-early-role">
+            <div class="experience-role-heading">
+              <div>
+                <h4>Xenits Infotech</h4>
+              </div>
+              <span class="date">Aug 2005 – May 2006</span>
+            </div>
+            <ul class="skill-tags" aria-label="Xenits Infotech skills"><li>Production quality control</li></ul>
           </li>
-          <li>
-            <div class="row"><h4>Technotrack Solutions</h4><span class="date">Aug 2003 – Jul 2005</span></div>
-            <p>Desktop engineering</p>
+          <li class="experience-early-role">
+            <div class="experience-role-heading">
+              <div>
+                <h4>Technotrack Solutions</h4>
+              </div>
+              <span class="date">Aug 2003 – Jul 2005</span>
+            </div>
+            <ul class="skill-tags" aria-label="Technotrack Solutions skills"><li>Desktop engineering</li></ul>
           </li>
-        </ul>
+        </ol>
       </section>
     </div>
 
