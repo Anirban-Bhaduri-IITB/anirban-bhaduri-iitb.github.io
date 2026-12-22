@@ -36,6 +36,11 @@
     .files { grid-template-columns:repeat(2,minmax(0,1fr)); }
     .metrics li,.files li { margin:0; padding:.95rem; border:1px solid var(--line); border-radius:.65rem; }
     .metrics li { background:var(--panel); }
+    .recall-details { margin:1rem 0; }
+    .recall-details summary { min-height:2.75rem; padding:.5rem 0; cursor:pointer; color:var(--teal); font-weight:650; }
+    .recall-details table { width:100%; border-collapse:collapse; text-align:left; }
+    .recall-details caption { padding:.3rem 0; text-align:left; color:var(--muted); }
+    .recall-details th,.recall-details td { padding:.4rem .45rem; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
     .metrics strong { display:block; color:var(--navy); font-size:clamp(1.3rem,3vw,1.65rem); }
     .files li { border-top:3px solid #8bbdb5; }
     .files a { font-weight:650; }
@@ -82,12 +87,34 @@
     <section id="results" aria-labelledby="results-title">
       <h2 id="results-title">Evaluation results</h2>
       <p>The team chose Random Forest based on macro-F1 before testing it on 721 separate frames containing 46,144 grid cells.</p>
-      <ul class="metrics" aria-label="Random Forest test metrics and background baseline">
-        <li><strong>0.530</strong> Macro-F1</li>
-        <li><strong>62.84%</strong> Balanced accuracy</li>
-        <li><strong>81.99%</strong> Random Forest accuracy<br><strong>83.45%</strong> Always-background accuracy</li>
+      <ul class="metrics" aria-label="Random Forest and always-background results">
+        <li><strong>0.530 vs 0.083</strong> Macro-F1</li>
+        <li><strong>62.66% vs 0.00%</strong> Team-cell recall (correct team)</li>
+        <li><strong>81.99% vs 83.45%</strong> Overall cell accuracy</li>
       </ul>
-      <p>Background was the most common label, covering 38,509 of 46,144 test cells. Always predicting background got those cells right and missed every team cell. The baseline can be reproduced from the <a href="https://github.com/Anirban-Bhaduri-IITB/Image_classification_Project/blob/eea3d213697680a9381f9369f5190e15b0950491/05-Other-Data/01-Final_Project_data/outputs/tables/final_test_predictions.csv">published test predictions</a>.</p>
+      <p>Accuracy favors the always-background baseline because background accounts for 38,509 of 46,144 cells, even though the baseline misses every team cell.</p>
+      <p>Macro-F1 weights each of the 11 classes equally. Team-cell recall is the share of actual team cells assigned the correct team: 4,784 of 7,635 for Random Forest. If any team prediction counts as detecting a team cell, recall is 80.89% for Random Forest and 0.00% for the baseline.</p>
+      <details class="recall-details">
+        <summary>View recall by class</summary>
+        <table>
+          <caption>Recall on the same 721 test frames</caption>
+          <thead><tr><th scope="col">Class</th><th scope="col">Random Forest</th><th scope="col">Always background</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">No Team / Background</th><td>85.82%</td><td>100.00%</td></tr>
+            <tr><th scope="row">Chennai Super Kings</th><td>71.24%</td><td>0.00%</td></tr>
+            <tr><th scope="row">Delhi Capitals</th><td>53.64%</td><td>0.00%</td></tr>
+            <tr><th scope="row">Gujarat Titans</th><td>58.91%</td><td>0.00%</td></tr>
+            <tr><th scope="row">Kolkata Knight Riders</th><td>62.57%</td><td>0.00%</td></tr>
+            <tr><th scope="row">Lucknow Super Giants</th><td>51.92%</td><td>0.00%</td></tr>
+            <tr><th scope="row">Mumbai Indians</th><td>77.68%</td><td>0.00%</td></tr>
+            <tr><th scope="row">Punjab Kings</th><td>47.64%</td><td>0.00%</td></tr>
+            <tr><th scope="row">Rajasthan Royals</th><td>70.14%</td><td>0.00%</td></tr>
+            <tr><th scope="row">Royal Challengers Bengaluru</th><td>44.34%</td><td>0.00%</td></tr>
+            <tr><th scope="row">Sunrisers Hyderabad</th><td>67.30%</td><td>0.00%</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <p>Both comparisons can be reproduced from the <a href="https://github.com/Anirban-Bhaduri-IITB/Image_classification_Project/blob/eea3d213697680a9381f9369f5190e15b0950491/05-Other-Data/01-Final_Project_data/outputs/tables/final_test_predictions.csv">published test predictions</a>. Random Forest scored 62.84% balanced accuracy.</p>
       <p>In the validation comparison, XGBoost scored 0.510 macro-F1 and 70.67% balanced accuracy. The XGBoost inference pipeline was part of the main submission.</p>
       <figure class="finding-figure">
         <img src="images/held-out-confusion-matrix.png" width="1470" height="1266" loading="lazy" decoding="async" alt="Normalized Random Forest test confusion matrix. Several team classes are misclassified as background, shown in prediction column zero.">

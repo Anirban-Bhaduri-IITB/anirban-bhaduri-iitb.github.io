@@ -42,6 +42,15 @@
       text-align:center; line-height:1.35;
     }
     .batch-origin { width:fit-content; max-width:100%; margin-inline:auto; background:var(--navy); color:#fff; }
+    .batch-group {
+      position:relative; width:fit-content; max-width:100%; margin:var(--stem) auto 0;
+      border:1px solid var(--line); border-radius:.5rem; padding:.55rem .8rem;
+      background:#fff; text-align:center;
+    }
+    .batch-group::before {
+      position:absolute; bottom:100%; left:50%; height:var(--stem);
+      border-left:2px solid var(--connector); content:"";
+    }
     .isolation-diagram strong, .isolation-diagram span { display:block; }
     .isolation-diagram span { margin-top:.15rem; font-size:.88rem; }
     .client-branches {
@@ -66,7 +75,8 @@
     .support-node::before { bottom:calc(100% + 1px); left:50%; height:var(--stem); border-left:2px dashed #936e46; }
     @media (max-width:36rem) {
       .isolation-diagram { --rail:1rem; --stem:.8rem; }
-      .batch-origin { margin:0; }
+      .batch-origin, .batch-group { margin-inline:0; }
+      .batch-group::before { left:var(--rail); }
       .client-branches { display:block; margin:0; }
       .client-branches::before, .client-branches::after { display:none; }
       .client-branch { padding:var(--stem) 0 0 calc(var(--rail) + 1rem); }
@@ -121,7 +131,7 @@
           <p class="context">Enterprise healthcare case study · Anirban Bhaduri</p>
           <h1>Mass Deployment</h1>
           <p>Scaling software rollouts by grouping compatible client updates, running them in parallel, and isolating failures by client.</p>
-          <a class="simulation-link" href="#simulation">See the modeled 2026 rollout comparison <span aria-hidden="true">↓</span></a>
+          <a class="simulation-link" href="#simulation">See the Modeled 2026 rollout comparison <span aria-hidden="true">↓</span></a>
         </div>
         <p class="hero-metric"><strong>Up to 12</strong> Concurrent client updates per engineer for Payer Rules · up to 8 for 3M</p>
       </div>
@@ -132,30 +142,32 @@
     <div class="overview">
       <section aria-labelledby="bottleneck-title">
         <h2 id="bottleneck-title">The bottleneck</h2>
-        <p>Each engineer could handle one client update at a time. In the modeled comparison, six engineers need ten waves to reach 60 clients.</p>
+        <p>Each engineer could handle one client update at a time. The Modeled 2026 rollout comparison below shows the staffing and wave assumptions.</p>
       </section>
       <section aria-labelledby="contribution-title">
         <h2 id="contribution-title">My contribution</h2>
-        <p>As technical lead for Soarian Financials releases, I assessed the hardware and software requirements for parallel updates. I proposed the batching rules and worked with Development to build them into Mass Deployment.</p>
+        <p>As technical lead for Soarian Financials releases, I assessed the hardware and software requirements for parallel updates. I proposed the batching and client-level failure isolation rules. Development implemented them in Mass Deployment.</p>
       </section>
     </div>
 
     <section aria-labelledby="architecture-title">
       <h2 id="architecture-title">Architecture decision</h2>
       <p class="architecture-copy">I specified that engineers could group client updates by deployment type when they shared the same source build and installation media. That let one engineer start a batch, but the engineer still needed to know exactly which client required attention. I specified a separate status and outcome for each client so that a failure at one site would leave the other updates running.</p>
-      <figure class="isolation-diagram" aria-labelledby="isolation-title">
-        <figcaption id="isolation-title">Failure isolation in a parallel batch</figcaption>
-        <div class="batch-origin"><strong>One release engineer</strong><span>Starts three compatible updates in parallel</span></div>
-        <ul class="client-branches" aria-label="Example client outcomes in the same batch">
+      <figure class="isolation-diagram" aria-labelledby="isolation-title" aria-describedby="isolation-summary">
+        <figcaption id="isolation-title">Mass Deployment architecture</figcaption>
+        <p id="isolation-summary">An engineer starts a batch of compatible updates. Updates run in parallel and report status for each client. The engineer hands failed updates to first-line support while the others continue.</p>
+        <div class="batch-origin"><strong>Release engineer</strong><span>Starts the batch</span></div>
+        <div class="batch-group"><strong>Batch grouping</strong><span>Same deployment type, source build, and installation media</span></div>
+        <ul class="client-branches" aria-label="Parallel client updates and per-client status (illustrative)">
           <li class="client-branch">
-            <div class="client-node"><strong>Client A</strong><span>Update completed</span></div>
+            <div class="client-node"><strong>Client A update</strong><span>Status: Completed</span></div>
           </li>
           <li class="client-branch client-failed">
-            <div class="client-node"><strong>Client B</strong><span>Update failed</span></div>
+            <div class="client-node"><strong>Client B update</strong><span>Status: Failed</span></div>
             <div class="support-node"><strong>First-line support</strong><span>Investigates Client B while A and C continue</span></div>
           </li>
           <li class="client-branch">
-            <div class="client-node"><strong>Client C</strong><span>Update completed</span></div>
+            <div class="client-node"><strong>Client C update</strong><span>Status: Completed</span></div>
           </li>
         </ul>
       </figure>
@@ -181,16 +193,16 @@
 
     <section class="impact" id="simulation" aria-labelledby="impact-title">
       <h2 id="impact-title">Modeled 2026 rollout comparison</h2>
-      <p>3M updates run quarterly in January, April, July and October. Payer Rules updates run every month. The comparison below uses 60 clients for each release, first in Test and then in Prod.</p>
-      <p>This is an illustrative comparison using generated timings. It compares six engineers running individual updates with five engineers monitoring parallel batches and one engineer available for troubleshooting. The 32 rollout windows cover 1,920 client events.</p>
+      <p>3M updates run quarterly in January, April, July and October. Payer Rules updates run every month. The model uses 60 clients for each release, first in Test and then in Prod.</p>
+      <p>The model uses generated timings. It compares six engineers running individual updates with five engineers monitoring parallel batches and one engineer available for troubleshooting. The model covers 32 rollout windows and 1,920 client events.</p>
       <ul class="impact-results" aria-label="Modeled annual rollout statistics">
-        <li><strong>84.0% shorter · modeled</strong> Total Prod rollout time fell from 187.60 to 30.05 hours in the comparison.</li>
-        <li><strong>303.15 hours saved · modeled</strong> Combined Test and Prod rollout time fell from 363.42 to 60.27 hours (83.4%).</li>
+        <li><strong>Modeled · 84.0% shorter</strong> Total Prod rollout time was 187.60 hours with individual updates and 30.05 hours with batching.</li>
+        <li><strong>Modeled · 303.15 hours saved</strong> Combined Test and Prod time was 363.42 hours with individual updates and 60.27 hours with batching, a modeled reduction of 83.4%.</li>
       </ul>
       <table>
         <caption>Modeled average elapsed time per 60-client Prod rollout</caption>
         <thead>
-          <tr><th scope="col">Event type</th><th scope="col">Individual updates</th><th scope="col">Batched updates</th></tr>
+          <tr><th scope="col">Event type</th><th scope="col">Modeled individual updates</th><th scope="col">Modeled batched updates</th></tr>
         </thead>
         <tbody>
           <tr>
@@ -206,7 +218,7 @@
         </tbody>
       </table>
       <p>Elapsed time runs from the first client start to the last client finish in each window. Both methods use the same client runtimes and recovery delays. Annual totals sum these windows, including staggered starts and handovers. Averages are rounded to the nearest minute.</p>
-      <p><a class="download-link" download="Mass_Deployment_2026_Stats.xlsx" href="downloads/Mass_Deployment_2026_Stats.xlsx?v=3982ff728cc3">Download the rollout workbook (XLSX)</a></p>
+      <p><a class="download-link" download="Mass_Deployment_2026_Stats.xlsx" href="downloads/Mass_Deployment_2026_Stats.xlsx?v=3982ff728cc3">Download the modeled rollout workbook (XLSX)</a></p>
     </section>
   </main>
 
