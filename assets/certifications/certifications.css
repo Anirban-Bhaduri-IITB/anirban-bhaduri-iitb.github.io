@@ -9,7 +9,7 @@
 .cert-hero p { margin:0; max-width:64ch; }
 .cert-group-picker {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr)) minmax(0, 1.15fr);
   gap: .65rem;
   margin: 1.25rem 0 1.15rem;
   padding-bottom: 1rem;
@@ -35,6 +35,18 @@
 .cert-group-button:hover { background: var(--panel); }
 .cert-group-button[aria-pressed="true"] { color: #fff; background: var(--teal); border-color: var(--teal); }
 .cert-group-button[aria-pressed="true"] small { color: #e0f4ef; }
+.cert-group-academic-button {
+  position:relative; background:#edf2f7; border-color:#a3b6ca; color:var(--navy);
+}
+.cert-group-academic-button:hover { background:#e1eaf3; }
+.cert-group-academic-button[aria-pressed="true"] { background:var(--navy); border-color:var(--navy); }
+.cert-group-academic-button[aria-pressed="true"] small { color:#e4edf5; }
+@media (width > 57rem) {
+  .cert-group-academic-button::before {
+    position:absolute; inset-block:.35rem; left:-.4rem; width:1px;
+    background:#a3b6ca; content:""; pointer-events:none;
+  }
+}
 .cert-group { margin: 1rem 0 2rem; }
 .cert-group h3 { margin: 0 0 .9rem; font-size: clamp(1.3rem, 3vw, 1.75rem); }
 .cert-grid { margin: 0; grid-template-columns: repeat(auto-fit,minmax(min(100%,17rem),1fr)); }
