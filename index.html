@@ -317,6 +317,7 @@
       display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:.3rem 1.15rem;
     }
     #home .home-education p { margin:.25rem 0 0; color:var(--muted); }
+    #home .home-education + .home-education { margin-top:1rem; }
     #experience .experience-intro { grid-template-columns:minmax(0, 1.45fr) minmax(0, 1fr); }
     #experience .experience-intro .portfolio-button { margin-top:1rem; }
     #experience .experience-highlight {
@@ -480,7 +481,7 @@
         <div>
           <h2 id="experience-title">Experience</h2>
           <p>More than two decades in infrastructure and software delivery, with a focus on Soarian Financials release leadership, production reliability, and Oracle Cloud Infrastructure.</p>
-          <a class="portfolio-button" href="Anirban_Bhaduri_CV.pdf?v=6954c56592" download="Anirban_Bhaduri_CV.pdf">Download CV <span>PDF</span></a>
+          <a class="portfolio-button" href="Anirban_Bhaduri_CV.pdf?v=091d30592f" download="Anirban_Bhaduri_CV.pdf">Download CV <span>PDF</span></a>
         </div>
         <aside class="experience-highlight" aria-label="Rollout capacity at Oracle">
           <strong>1 to 12</strong>
@@ -763,6 +764,7 @@
         <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-course-certificates">Courses<small>5 credentials</small></button>
         <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-itil-v3">ITIL v3<small>5 credentials</small></button>
         <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-exin-information-security">EXIN Security<small>1 credential</small></button>
+        <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-academic">Academic Credentials<small>2 qualifications</small></button>
       </div>
       <section class="cert-group" id="cert-group-oracle-professional" aria-labelledby="cert-title-oracle-professional">
         <h3 id="cert-title-oracle-professional">Oracle Professional</h3>
@@ -1109,6 +1111,25 @@
           </li>
         </ul>
       </section>
+      <section class="cert-group" id="cert-group-academic" aria-labelledby="cert-title-academic">
+        <h3 id="cert-title-academic">Academic Credentials</h3>
+        <ul class="card-grid cert-grid">
+          <li class="cert-card">
+            <div class="cert-body">
+              <h4>B.E. (Hons.) in Electronics &amp; Communication Engineering</h4>
+              <p class="cert-meta">MCKV Institute of Engineering · Vidyasagar University</p>
+              <p>First Class · 1999–2003</p>
+            </div>
+          </li>
+          <li class="cert-card">
+            <div class="cert-body">
+              <h4>Executive Post-Graduate Diploma in Artificial Intelligence and Data Science</h4>
+              <p class="cert-meta">IIT Bombay</p>
+              <p><strong>In progress</strong></p>
+            </div>
+          </li>
+        </ul>
+      </section>
       <dialog id="cert-preview" aria-labelledby="cert-preview-title">
         <div class="cert-preview-inner">
           <div class="cert-preview-top">
@@ -1159,7 +1180,7 @@
             </a>
           </li>
           <li>
-            <a class="contact-channel" href="Anirban_Bhaduri_CV.pdf?v=6954c56592" download="Anirban_Bhaduri_CV.pdf">
+            <a class="contact-channel" href="Anirban_Bhaduri_CV.pdf?v=091d30592f" download="Anirban_Bhaduri_CV.pdf">
               <span><strong>Download CV</strong><small>PDF · 2 pages</small></span>
               <span class="contact-arrow" aria-hidden="true">↓</span>
             </a>
@@ -1183,7 +1204,7 @@
           <p class="home-lead">I lead enterprise healthcare software releases across Oracle Cloud Infrastructure (OCI) and on-premises environments. My work focuses on parallel rollouts, production readiness, and reliability through automated checks and clearer reporting.</p>
           <div class="home-actions">
             <a class="portfolio-button portfolio-button-primary" href="#projects">View Projects</a>
-            <a class="portfolio-button" href="Anirban_Bhaduri_CV.pdf?v=6954c56592" download="Anirban_Bhaduri_CV.pdf">Download CV <span>PDF</span></a>
+            <a class="portfolio-button" href="Anirban_Bhaduri_CV.pdf?v=091d30592f" download="Anirban_Bhaduri_CV.pdf">Download CV <span>PDF</span></a>
           </div>
         </div>
         <ul class="home-impact" aria-label="Additional career impact">
@@ -1260,6 +1281,12 @@
             <p>Executive Post-Graduate Diploma in Artificial Intelligence and Data Science · In progress</p>
           </div>
           <a href="#certifications">View certifications</a>
+        </div>
+        <div class="home-education">
+          <div>
+            <h3>MCKV Institute of Engineering · Vidyasagar University</h3>
+            <p>B.E. (Hons.) in Electronics &amp; Communication Engineering · First Class · 1999 – 2003</p>
+          </div>
         </div>
       </section>
 

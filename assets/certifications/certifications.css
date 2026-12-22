@@ -15,7 +15,7 @@
 .cert-hero p { margin: 0; max-width: 54ch; }
 .cert-group-picker {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: .65rem;
   margin: 1.25rem 0 1.15rem;
   padding-bottom: 1rem;
@@ -35,7 +35,7 @@
   line-height: 1.25;
   cursor: pointer;
   font-size:.875rem;
-  white-space:nowrap;
+  white-space:normal;
 }
 .cert-group-button small { display: block; margin-top: .3rem; font-weight: 500; color: var(--muted); }
 .cert-group-button:hover { background: var(--panel); }
