@@ -291,9 +291,14 @@
       margin-top:.75rem; padding:1rem 1.05rem; border:1px solid var(--line); border-radius:.65rem;
       background:#f8fbfa;
     }
+    #home .home-paper { border-left:3px solid #8bbdb5; row-gap:.75rem; }
     #home .home-paper p { margin:.32rem 0 0; }
     #home :is(.home-projects-link, .home-experience-link) { margin:.75rem 0 0; }
-    #home .home-paper a, #home .home-projects-link a { font-weight:650; }
+    #home .home-paper-action {
+      flex:none; padding:.32rem .8rem .32rem .4rem; border:1px solid #83b8b1;
+      border-radius:999px; background:#fff; white-space:nowrap;
+    }
+    #home .home-paper-action:hover { border-color:var(--teal); background:#e4f3ef; }
     #home .home-projects { grid-template-columns:repeat(2,minmax(0,1fr)); margin:.75rem 0 0; }
     #home .home-projects .card {
       display:flex; flex-direction:column; align-items:flex-start;
@@ -446,6 +451,14 @@
     .site-footer { border-top:1px solid var(--line); padding:1rem 0; }
   </style>
   <link rel="stylesheet" href="assets/certifications/certifications.css">
+  <style>
+    #cert-group-academic .academic-institute {
+      display:flex; align-items:center; gap:.55rem;
+    }
+    #cert-group-academic .academic-institute .academic-institute-logo {
+      display:block; flex:none; width:32px; height:31px; object-fit:contain;
+    }
+  </style>
   <script src="assets/certifications/certifications.js" defer></script>
 </head>
 <body>
@@ -1133,7 +1146,7 @@
             <div class="cert-body">
               <h4>Executive Post-Graduate Diploma in Artificial Intelligence and Data Science</h4>
               <p class="cert-meta academic-institute">
-                <img src="assets/certifications/branding/iit-bombay-logo.jpg" alt="" width="1977" height="1927" loading="lazy" decoding="async">
+                <img src="assets/certifications/branding/iit-bombay-logo.jpg" class="academic-institute-logo" alt="" width="32" height="31" loading="lazy" decoding="async">
                 <span>IIT Bombay</span>
               </p>
               <p><strong>In progress</strong></p>
@@ -1235,7 +1248,7 @@
             <h3 id="home-paper-title">Deployment Intelligence v1.0</h3>
             <p>A published architecture for assessing release readiness before cutover.</p>
           </div>
-          <a href="#white-papers">View white paper</a>
+          <a class="home-arrow-link home-paper-action" href="#white-papers"><span class="home-link-chevron" aria-hidden="true"></span>View white paper</a>
         </article>
         <ul class="card-grid home-projects" aria-label="Machine learning projects">
           <li class="card">
