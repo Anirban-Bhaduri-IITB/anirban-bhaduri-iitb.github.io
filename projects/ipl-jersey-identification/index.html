@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Anirban Bhaduri’s IIT Bombay team project on identifying IPL teams in cricket broadcast frames with classical machine learning.">
+  <meta name="description" content="An IIT Bombay machine learning team project led by Anirban Bhaduri to identify IPL teams in cricket broadcast frames.">
   <title>IPL Jersey Identification | Anirban Bhaduri</title>
   <style>
     :root { --navy:#132c3e; --ink:#203341; --teal:#096b66; --muted:#4b6473; --line:#cadadb; --panel:#edf5f4; }
@@ -57,7 +57,7 @@
       <nav class="actions project-nav" aria-label="Portfolio">
         <a class="project-nav-button project-back" href="../../index.html#projects"><svg aria-hidden="true" focusable="false" viewBox="0 0 20 20"><path d="M16 10H4m5.5-5.5L4 10l5.5 5.5"/></svg>Back to Projects</a>
       </nav>
-      <p class="project-context">IIT Bombay · Machine Learning team project</p>
+      <p class="project-context">IIT Bombay · Machine Learning team project · Project Lead</p>
       <h1>IPL Jersey Identification</h1>
       <p>Identify IPL teams in cricket broadcast frames using jersey color and texture features on an 8×8 image grid.</p>
     </div>
@@ -76,7 +76,7 @@
       <h2 id="problem-title">Problem statement</h2>
       <p>Assign one of ten IPL teams or a background label to each of 64 cells per frame. The dataset contained 3,605 annotated frames, split by image into 2,307 training, 577 validation, and 721 test frames so that cells from the same frame stayed together.</p>
       <p>The team extracted HSV color histograms, HOG descriptors, and local binary patterns, then compared linear, neural, and tree-based classifiers. Macro-F1 and balanced accuracy helped assess team performance when background cells dominated the dataset.</p>
-      <p><strong>My contribution.</strong> I packaged the team’s XGBoost inference pipeline and exported cell-level predictions to CSV.</p>
+      <p><strong>My role as project lead.</strong> I led the team and built the end-to-end implementation used as the main project submission. I also packaged the XGBoost inference pipeline and exported cell-level predictions to CSV.</p>
     </section>
 
     <section id="results" aria-labelledby="results-title">
@@ -87,7 +87,7 @@
         <li><strong>62.84%</strong> Balanced accuracy</li>
         <li><strong>81.99%</strong> Overall accuracy</li>
       </ul>
-      <p>In the validation comparison, XGBoost scored 0.510 macro-F1 and 70.67% balanced accuracy. I packaged that pipeline for the team’s submission.</p>
+      <p>In the validation comparison, XGBoost scored 0.510 macro-F1 and 70.67% balanced accuracy. The XGBoost inference pipeline was part of the main submission.</p>
       <figure class="finding-figure">
         <img src="images/held-out-confusion-matrix.png" width="1470" height="1266" loading="lazy" decoding="async" alt="Normalized Random Forest test confusion matrix. Several team classes are misclassified as background, shown in prediction column zero.">
         <figcaption>Saved test confusion matrix for Random Forest. Class 0 is background. Classes 1 to 10 represent IPL teams.</figcaption>
