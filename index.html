@@ -49,7 +49,13 @@
       .metrics { grid-template-columns:1fr; padding:.35rem 1rem; }
       .metrics li { padding:.65rem 0; }
       .metrics li + li { border-left:0; border-top:1px solid var(--line); }
-      .intro { align-items:flex-start; min-height:0; padding-block:1.25rem; }
+      .intro { align-items:center; gap:.85rem; min-height:0; padding-block:.85rem; }
+      .intro > div { min-width:0; }
+      .intro h1 { font-size:clamp(1.48rem, 6vw, 2rem); line-height:1.1; }
+      .intro .headline { margin:.35rem 0 .15rem; font-size:.92rem; line-height:1.35; }
+      .intro .sector { margin:0; font-size:.8rem; line-height:1.35; }
+      .intro .contacts { display:none; }
+      .intro .portrait { width:clamp(3.2rem, 15vw, 4.25rem); flex:none; }
     }
     @media print {
       body { font-size:10pt; }
@@ -72,7 +78,7 @@
     .view { display:flow-root; scroll-margin-top:var(--view-scroll-margin, 18rem); }
     .subpage:not(:target), .subpage:target ~ #home { display:none; }
     .subpage { padding-top:clamp(1.3rem, 4vw, 2.65rem); }
-    .subpage h2 {
+    .subpage > h2 {
       margin-bottom:1rem; border:0; padding:0; color:var(--navy);
       font-size:clamp(1.65rem, 4vw, 2.35rem); line-height:1.2;
       letter-spacing:normal; text-transform:none;
@@ -122,12 +128,8 @@
       content:""; width:.53rem; height:.53rem; flex:none;
       border-radius:50%; background:#9edfd4;
     }
-    #contact #contact-title {
-      margin:0; color:#fff; font-size:clamp(2.65rem, 7vw, 5.1rem);
-      font-weight:750; letter-spacing:-.06em; line-height:1;
-    }
     #contact .contact-intro {
-      margin:.95rem 0 0; max-width:31ch; color:#daeee9;
+      margin:0; max-width:31ch; color:#daeee9;
       font-size:clamp(1rem, 1.75vw, 1.15rem);
     }
     #contact .contact-email { min-width:0; max-width:100%; }
@@ -168,7 +170,7 @@
     @media (max-width:43rem) {
       #contact .contact-deck { grid-template-columns:minmax(0,1fr); }
     }
-    #projects .card-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    #projects .card-grid { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:0; }
     #projects .card {
       display:flex; flex-direction:column; align-items:flex-start;
       border-top:3px solid #8bbdb5; background:#f7faf9;
@@ -237,7 +239,7 @@
       color:var(--navy); font-size:clamp(1.25rem, 3vw, 1.5rem);
       letter-spacing:normal; text-transform:none;
     }
-    #home .home-intro h2, #experience .experience-intro h2 {
+    #home .home-intro h2 {
       margin:0 0 .85rem; padding:0; border:0; line-height:1.12;
       font-size:clamp(1.75rem, 4vw, 2.9rem); letter-spacing:-.035em;
     }
@@ -450,7 +452,7 @@
     .portfolio-credit { margin:0; color:var(--muted); font-size:.875rem; }
     .site-footer { border-top:1px solid var(--line); padding:1rem 0; }
   </style>
-  <link rel="stylesheet" href="assets/certifications/certifications.css">
+  <link rel="stylesheet" href="assets/certifications/certifications.css?v=c1e43e4541">
   <style>
     #cert-group-academic .academic-institute {
       display:flex; align-items:center; gap:.55rem;
@@ -490,9 +492,9 @@
 
   <main class="wrap">
     <div class="view subpage" id="experience" tabindex="-1" aria-labelledby="experience-title">
+      <h2 id="experience-title">Experience</h2>
       <div class="experience-intro">
         <div>
-          <h2 id="experience-title">Experience</h2>
           <p>More than two decades in infrastructure and software delivery, with a focus on Soarian Financials release leadership, production reliability, and Oracle Cloud Infrastructure.</p>
           <a class="portfolio-button" href="Anirban_Bhaduri_CV.pdf?v=091d30592f" download="Anirban_Bhaduri_CV.pdf">Download CV <span>PDF</span></a>
         </div>
@@ -766,8 +768,8 @@
     </div>
 
     <div class="view subpage" id="certifications" tabindex="-1" aria-labelledby="certifications-title">
+      <h2 id="certifications-title">Certifications</h2>
       <div class="cert-hero">
-        <h2 id="certifications-title">Certifications</h2>
         <p>Credentials in cloud infrastructure, applied AI, postgraduate machine learning, IT service management, and information security.</p>
       </div>
       <div class="cert-group-picker" id="cert-group-picker" role="group" aria-label="Credential groups" hidden>
@@ -1169,11 +1171,11 @@
     </div>
 
     <div class="view subpage" id="contact" tabindex="-1" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
       <div class="contact-deck">
         <div class="contact-feature">
           <div>
             <p class="contact-location">Kolkata, India</p>
-            <h2 id="contact-title">Contact</h2>
             <p class="contact-intro">Get in touch about platform engineering, release reliability, or applied AI projects.</p>
           </div>
           <div class="contact-email">
