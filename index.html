@@ -244,29 +244,35 @@
       font-size:clamp(1.75rem, 4vw, 2.9rem); letter-spacing:-.035em;
     }
     #home .home-lead, #experience .experience-intro p { margin:0; max-width:54ch; }
-    #home .home-scale { margin:.65rem 0 0; }
-    #home .home-actions { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.15rem; }
-    #home .home-intro { grid-template-areas:"title rollout" "copy rollout"; row-gap:0; }
+    #home .home-actions { grid-area:actions; align-self:start; display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.15rem; }
+    #home .home-intro {
+      grid-template-areas:"title rollout" "copy rollout" "actions rollout";
+      grid-template-rows:auto auto 1fr; row-gap:0;
+    }
     #home .home-intro h2 { grid-area:title; align-self:end; }
     #home .home-intro-copy { grid-area:copy; align-self:start; }
     #home .home-rollout {
-      grid-area:rollout; align-self:center; padding:.9rem 1rem .75rem; background:#fff;
+      grid-area:rollout; align-self:center; padding:0 1rem; background:#fff;
       border:1px solid var(--line); border-radius:.75rem;
     }
-    #home .home-rollout {
-      display:grid; grid-template-columns:clamp(3.5rem, 5.2vw, 4.65rem) minmax(0,1fr); align-items:center;
-      gap:.8rem;
+    #home .home-metric {
+      display:grid; grid-template-columns:5rem minmax(0,1fr); align-items:center;
+      gap:.65rem; padding:1rem 0;
     }
-    #home .home-rollout strong { color:var(--teal); font-size:clamp(1.5rem,4vw,2rem); line-height:1.1; }
+    #home .home-metric + .home-metric { border-top:1px solid var(--line); }
+    #home .home-rollout strong { color:var(--teal); font-size:2rem; line-height:1.1; white-space:nowrap; }
     #home .home-rollout span { display:block; color:var(--navy); font-weight:650; line-height:1.32; }
     #home .home-rollout small { display:block; color:var(--muted); margin-top:.18rem; line-height:1.45; }
+    #home .home-metric-action {
+      grid-column:1 / -1; width:100%; margin:.8rem 0 0;
+      font-size:.88rem; line-height:1.3; text-align:center;
+    }
     #home .home-arrow-link {
       display:inline-flex; align-items:center; gap:.6rem; max-width:100%; min-height:2.75rem;
       border-radius:.4rem; color:var(--teal); font-weight:650; text-decoration:none;
     }
     #home .home-arrow-link:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
     #home .rollout-limit small { margin:0 0 .1rem; font-size:.72rem; }
-    #home .home-case-link { margin-top:.28rem; font-size:.88rem; font-weight:700; }
     #home .home-paper {
       display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.35rem 1.2rem;
       margin-top:.75rem; padding:1rem 1.05rem; border:1px solid var(--line); border-radius:.65rem;
@@ -287,9 +293,12 @@
     }
     #home .home-projects .card a { margin-top:auto; padding-top:.4rem; }
     @media (max-width:46rem) {
-      #home .home-intro { grid-template-areas:"title" "copy" "rollout"; gap:.85rem; }
+      #home .home-intro {
+        grid-template-areas:"title" "copy" "rollout" "actions";
+        grid-template-rows:auto; gap:.85rem;
+      }
       #home .home-intro h2 { margin:0; }
-      #home .home-rollout { border:1px solid var(--line); border-radius:.75rem; }
+      #home .home-actions { margin-top:.2rem; }
     }
     @media (max-width:40rem) { #home .home-projects { grid-template-columns:minmax(0,1fr); } }
     @media (max-width:23rem) {
@@ -297,6 +306,8 @@
       #home .home-lead { font-size:.92rem; line-height:1.48; }
       #home .home-actions { gap:.4rem; margin-top:.75rem; }
       #home .home-actions .portfolio-button { padding-inline:.55rem; font-size:.86rem; }
+      #home .home-rollout { padding-inline:.75rem; }
+      #home .home-metric { grid-template-columns:4.75rem minmax(0,1fr); }
     }
     #home .home-education {
       display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:.3rem 1.15rem;
@@ -412,10 +423,10 @@
       .home-intro, #experience .experience-intro { grid-template-columns:minmax(0, 1fr); }
     }
     @media (max-width:35rem) {
-      .nav-links { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 .2rem; }
+      .nav-links { display:flex; flex-wrap:wrap; gap:0 .25rem; }
       .nav-links a {
-        display:grid; align-content:center; min-height:2.75rem; padding:.5rem .15rem .4rem;
-        text-align:center; font-size:.875rem; line-height:1.35;
+        display:grid; align-content:center; flex:1 0 auto; min-height:2.75rem; padding:.5rem .35rem .4rem;
+        text-align:center; font-size:clamp(.72rem, 3.25vw, .85rem); line-height:1.35;
       }
     }
     .portfolio-credit { margin:0; color:var(--muted); font-size:.875rem; }
@@ -456,6 +467,7 @@
       <a href="#white-papers">White Papers</a>
       <a href="#certifications">Certifications</a>
       <a href="#contact">Contact</a>
+      <a href="#download-cv">Download CV</a>
     </div>
   </nav>
 
@@ -465,21 +477,34 @@
         <h2 id="home-intro-title">Production releases at enterprise scale</h2>
         <div class="home-intro-copy">
           <p class="home-lead">I lead healthcare software releases. I proposed the batching rules that let one engineer run up to 12 client updates at once, with failures isolated by client. Development implemented the rules in Mass Deployment.</p>
-          <p class="home-scale">The Soarian Financials program supports <strong>60+ live client environments</strong>.</p>
-          <div class="home-actions">
-            <a class="portfolio-button portfolio-button-primary" href="projects/mass-deployment/index.html">Read the Mass Deployment case study</a>
-            <a class="portfolio-button" href="#projects">View Projects</a>
-            <a class="portfolio-button" href="#experience">View full experience</a>
-            <a class="portfolio-button" href="Anirban_Bhaduri_CV.pdf?v=13853f46ec" download="Anirban_Bhaduri_CV.pdf">Download CV <span>PDF</span></a>
-          </div>
         </div>
         <div class="home-rollout">
-          <strong class="rollout-limit"><small>Up to</small>12</strong>
-          <div>
-            <span>Concurrent rollout capacity</span>
-            <small>Simultaneous client updates per engineer</small>
-            <a class="home-case-link home-arrow-link" href="projects/mass-deployment/index.html"><span class="home-link-chevron" aria-hidden="true"></span>Read the case study</a>
+          <div class="home-metric">
+            <strong>60+</strong>
+            <div>
+              <span>Live client environments</span>
+              <small>Supported by the Soarian Financials program</small>
+            </div>
           </div>
+          <div class="home-metric">
+            <strong class="rollout-limit"><small>Up to</small>12</strong>
+            <div>
+              <span>Concurrent rollout capacity</span>
+              <small>Payer Rules updates per engineer</small>
+            </div>
+            <a class="portfolio-button portfolio-button-primary home-metric-action" href="projects/mass-deployment/index.html">Read the Mass Deployment case study</a>
+          </div>
+          <div class="home-metric">
+            <strong>750+</strong>
+            <div>
+              <span>Client and development issues I handled</span>
+              <small>Jun 2025 – May 2026</small>
+              <small>About 34% of the team’s total support issues</small>
+            </div>
+          </div>
+        </div>
+        <div class="home-actions">
+          <a class="portfolio-button" href="#projects">View Projects</a>
         </div>
       </section>
 
@@ -1215,6 +1240,11 @@
       </div>
     </div>
 
+    <div class="view subpage" id="download-cv" tabindex="-1" aria-labelledby="download-cv-title">
+      <h2 id="download-cv-title">Download CV</h2>
+      <p>PDF · 2 pages</p>
+      <a class="portfolio-button portfolio-button-primary" href="Anirban_Bhaduri_CV.pdf?v=13853f46ec" download="Anirban_Bhaduri_CV.pdf">Download PDF</a>
+    </div>
   </main>
   <footer class="site-footer">
     <div class="wrap"><p class="portfolio-credit">© Anirban Bhaduri</p></div>
