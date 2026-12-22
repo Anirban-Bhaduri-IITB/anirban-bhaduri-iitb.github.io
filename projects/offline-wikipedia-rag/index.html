@@ -84,10 +84,10 @@
       <p><strong>My contribution</strong> was coordinating team planning and working on Wikipedia ingestion and chunking, including resumable processing, passage boundaries, and source offsets.</p>
       <ul class="metrics" aria-label="Results from the project">
         <li><strong>5.67 million</strong> indexed passages across eight shards</li>
-        <li><strong>90.2%</strong> of the 500 saved prompts included text from the expected article</li>
-        <li><strong>1.61 seconds</strong> median response time in the saved evaluation</li>
+        <li><strong>90.2%</strong> of the 500 test questions retrieved text from the expected article</li>
+        <li><strong>1.61 seconds</strong> median response time</li>
       </ul>
-      <p class="context">The evaluation used 500 questions about 400 articles. Expected-article coverage measures retrieval, and the development question mix limits how far these results generalize.</p>
+      <p class="context">The test used 500 questions about 400 articles. On 175 questions that asked the model to name a subject from a description, <strong>93 answers (53.1%) included an expected name</strong>. On 150 factual questions used during development, <strong>104 answers (69.3%) included an expected term</strong>. These automated checks look for accepted names or terms and can miss valid paraphrases or count incorrect answers that include the expected term.</p>
     </section>
 
     <section id="problem-statement" aria-labelledby="problem-title">

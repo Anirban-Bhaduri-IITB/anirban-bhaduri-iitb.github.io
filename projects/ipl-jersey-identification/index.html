@@ -81,12 +81,13 @@
 
     <section id="results" aria-labelledby="results-title">
       <h2 id="results-title">Evaluation results</h2>
-      <p>The saved evaluation selected Random Forest by validation macro-F1. These test metrics are for that run on 721 held-out frames, comprising 46,144 grid cells.</p>
-      <ul class="metrics" aria-label="Random Forest test metrics">
+      <p>The team chose Random Forest based on macro-F1 before testing it on 721 separate frames containing 46,144 grid cells.</p>
+      <ul class="metrics" aria-label="Random Forest test metrics and background baseline">
         <li><strong>0.530</strong> Macro-F1</li>
         <li><strong>62.84%</strong> Balanced accuracy</li>
-        <li><strong>81.99%</strong> Overall accuracy</li>
+        <li><strong>81.99%</strong> Random Forest accuracy<br><strong>83.45%</strong> Always-background accuracy</li>
       </ul>
+      <p>Background was the most common label, covering 38,509 of 46,144 test cells. Always predicting background got those cells right and missed every team cell. The baseline can be reproduced from the <a href="https://github.com/Anirban-Bhaduri-IITB/Image_classification_Project/blob/eea3d213697680a9381f9369f5190e15b0950491/05-Other-Data/01-Final_Project_data/outputs/tables/final_test_predictions.csv">published test predictions</a>.</p>
       <p>In the validation comparison, XGBoost scored 0.510 macro-F1 and 70.67% balanced accuracy. The XGBoost inference pipeline was part of the main submission.</p>
       <figure class="finding-figure">
         <img src="images/held-out-confusion-matrix.png" width="1470" height="1266" loading="lazy" decoding="async" alt="Normalized Random Forest test confusion matrix. Several team classes are misclassified as background, shown in prediction column zero.">

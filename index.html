@@ -244,6 +244,7 @@
       font-size:clamp(1.75rem, 4vw, 2.9rem); letter-spacing:-.035em;
     }
     #home .home-lead, #experience .experience-intro p { margin:0; max-width:54ch; }
+    #home .home-scale { margin:.65rem 0 0; }
     #home .home-actions { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.15rem; }
     #home .home-intro { grid-template-areas:"title rollout" "copy rollout"; row-gap:0; }
     #home .home-intro h2 { grid-area:title; align-self:end; }
@@ -464,8 +465,10 @@
         <h2 id="home-intro-title">Production releases at enterprise scale</h2>
         <div class="home-intro-copy">
           <p class="home-lead">I lead healthcare software releases. I proposed the batching rules that let one engineer run up to 12 client updates at once, with failures isolated by client. Development implemented the rules in Mass Deployment.</p>
+          <p class="home-scale">The Soarian Financials program supports <strong>60+ live client environments</strong>.</p>
           <div class="home-actions">
-            <a class="portfolio-button portfolio-button-primary" href="#projects">View Projects</a>
+            <a class="portfolio-button portfolio-button-primary" href="projects/mass-deployment/index.html">Read the Mass Deployment case study</a>
+            <a class="portfolio-button" href="#projects">View Projects</a>
             <a class="portfolio-button" href="#experience">View full experience</a>
             <a class="portfolio-button" href="Anirban_Bhaduri_CV.pdf?v=13853f46ec" download="Anirban_Bhaduri_CV.pdf">Download CV <span>PDF</span></a>
           </div>
@@ -492,12 +495,12 @@
         <ul class="card-grid home-projects" aria-label="Machine learning projects">
           <li class="card">
             <h3>Offline Wikipedia RAG</h3>
-            <p>In a saved 500-question evaluation, retrieval found text from the expected article for 90.2% of prompts. Median response time was 1.61 seconds.</p>
+            <p>In a 500-question test, the system found text from the expected article for 90.2% of questions. On 175 questions that asked it to name a subject from a description, 93 answers (53.1%) included an expected name. Median response time was 1.61 seconds.</p>
             <a href="projects/offline-wikipedia-rag/index.html">Explore the RAG project</a>
           </li>
           <li class="card">
             <h3>IPL Jersey Identification</h3>
-            <p>I led the team and built the submitted code. The team’s validation-selected Random Forest achieved 81.99% cell-level accuracy on 721 held-out frames.</p>
+            <p>I led the team and built the submitted code. The team’s Random Forest reached 81.99% cell-level accuracy across 721 test frames. Labeling every cell as background scored 83.45%.</p>
             <a href="projects/ipl-jersey-identification/index.html">Explore the IPL project</a>
           </li>
         </ul>
@@ -544,7 +547,7 @@
             </div>
             <p>I continued the Soarian Financials release program I led at Cerner. At Oracle, I lead cloud and on-premises releases and coordinate rollout readiness for mission-critical healthcare environments.</p>
             <ul class="details role-highlights">
-              <li>Proposed the batching and client-level failure isolation rules that Development implemented in Mass Deployment.</li>
+              <li>Proposed the batching and client-level failure isolation rules that Development implemented in Mass Deployment, enabling up to 12 concurrent Payer Rules updates per engineer.</li>
               <li>Built the reporting portal release teams adopted for status checks and failure triage.</li>
             </ul>
             <details class="role-disclosure">
@@ -731,8 +734,15 @@
       <h2 id="projects-title">Projects</h2>
       <ul class="card-grid">
         <li class="card project-linked-card">
+          <h3><a class="project-detail-link" href="projects/mass-deployment/index.html">Mass Deployment</a></h3>
+          <p>How release engineers run compatible client updates in parallel and isolate failures so other updates can finish.</p>
+          <div class="project-actions">
+            <a class="portfolio-button portfolio-button-primary" href="projects/mass-deployment/index.html">Read the case study<span class="link-context"> — Mass Deployment</span></a>
+          </div>
+        </li>
+        <li class="card project-linked-card">
           <h3><a class="project-detail-link" href="projects/offline-wikipedia-rag/index.html">Offline Wikipedia RAG</a></h3>
-          <p>Coordinated team planning and built an offline Wikipedia Q&amp;A system with resumable indexing and passage citations. The saved 500-question evaluation retrieved text from the expected article for 90.2% of prompts.</p>
+          <p>Coordinated team planning and built an offline Wikipedia Q&amp;A system with resumable indexing and passage citations. In a 500-question test, the system found text from the expected article for 90.2% of questions. On 175 questions that asked it to name a subject from a description, 93 answers (53.1%) included an expected name.</p>
           <div class="project-actions">
             <a class="portfolio-button portfolio-button-primary" href="projects/offline-wikipedia-rag/index.html">View project<span class="link-context"> — Offline Wikipedia RAG</span></a>
             <a class="project-repo" href="https://github.com/Anirban-Bhaduri-IITB/IITB-DL_Offline_RAG">GitHub<span class="link-context"> repository for Offline Wikipedia RAG</span></a>
@@ -748,7 +758,7 @@
         </li>
         <li class="card project-linked-card">
           <h3><a class="project-detail-link" href="projects/ipl-jersey-identification/index.html">IPL Jersey Identification</a></h3>
-          <p>Led the IIT Bombay team and built the code used for the main submission. The team’s validation-selected Random Forest reached 81.99% cell-level accuracy on 721 held-out frames.</p>
+          <p>Led the IIT Bombay team and built the code used for the main submission. The team’s Random Forest reached 81.99% cell-level accuracy across 721 test frames. Labeling every cell as background scored 83.45%.</p>
           <div class="project-actions">
             <a class="portfolio-button portfolio-button-primary" href="projects/ipl-jersey-identification/index.html">View project<span class="link-context"> — IPL Jersey Identification</span></a>
             <a class="project-repo" href="https://github.com/Anirban-Bhaduri-IITB/Image_classification_Project">GitHub<span class="link-context"> repository for IPL Jersey Identification</span></a>
