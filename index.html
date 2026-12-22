@@ -229,10 +229,12 @@
     .portfolio-button-primary { background:var(--teal); color:#fff; }
     .portfolio-button-primary:hover { background:#085752; }
     .home-intro, .experience-intro {
-      display:grid; grid-template-columns:minmax(0, 1.4fr) minmax(0, 1fr);
-      align-items:center; gap:clamp(1.15rem, 3vw, 2.5rem);
       padding:clamp(1.05rem, 3.5vw, 2.2rem); border:1px solid var(--line); border-radius:1rem;
       background:linear-gradient(130deg,#f7faf9,#eaf5f2);
+    }
+    .home-intro {
+      display:grid; grid-template-columns:minmax(0, 1.4fr) minmax(0, 1fr);
+      align-items:center; gap:clamp(1.15rem, 3vw, 2.5rem);
     }
     #home h2, #experience .experience-section > h3 {
       margin:0 0 .95rem; padding-bottom:.5rem; border-bottom:1px solid var(--line);
@@ -243,7 +245,7 @@
       margin:0 0 .85rem; padding:0; border:0; line-height:1.12;
       font-size:clamp(1.75rem, 4vw, 2.9rem); letter-spacing:-.035em;
     }
-    #home .home-lead, #experience .experience-intro p { margin:0; max-width:54ch; }
+    #home .home-lead { margin:0; max-width:54ch; }
     #home .home-actions { grid-area:actions; align-self:start; display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.15rem; }
     #home .home-intro {
       grid-template-areas:"title rollout" "copy rollout" "actions rollout";
@@ -314,8 +316,8 @@
     }
     #home .home-education p { margin:.25rem 0 0; color:var(--muted); }
     #home .home-education + .home-education { margin-top:1rem; }
-    #experience .experience-intro { grid-template-columns:minmax(0, 1fr); }
-    #experience .experience-intro .portfolio-button { margin-top:1rem; }
+    #experience .experience-intro { padding:clamp(1.05rem, 2.8vw, 1.45rem); }
+    #experience .experience-intro p { margin:0; }
     #experience .experience-roles, #experience .experience-early { margin:0; padding:0; list-style:none; }
     #experience .experience-roles { display:grid; gap:1rem; }
     #experience .experience-role {
@@ -420,7 +422,7 @@
       #experience .experience-early-role .skill-tags { justify-content:flex-start; }
     }
     @media (max-width:46rem) {
-      .home-intro, #experience .experience-intro { grid-template-columns:minmax(0, 1fr); }
+      .home-intro { grid-template-columns:minmax(0, 1fr); }
     }
     @media (max-width:35rem) {
       .nav-links { display:flex; flex-wrap:wrap; gap:0 .25rem; }
@@ -554,9 +556,7 @@
     <div class="view subpage" id="experience" tabindex="-1" aria-labelledby="experience-title">
       <h2 id="experience-title">Experience</h2>
       <div class="experience-intro">
-        <div>
-          <p>More than two decades in infrastructure and software delivery, with a focus on Soarian Financials release leadership, production reliability, and Oracle Cloud Infrastructure.</p>
-        </div>
+        <p>More than two decades in infrastructure and software delivery, with a focus on Soarian Financials release leadership, production reliability, and Oracle Cloud Infrastructure.</p>
       </div>
 
       <section class="experience-section" aria-labelledby="experience-roles-title">
@@ -766,11 +766,11 @@
           </div>
         </li>
         <li class="card project-linked-card">
-          <h3><a class="project-detail-link" href="projects/offline-wikipedia-rag/index.html">Offline Wikipedia RAG</a></h3>
-          <p>Coordinated team planning and built an offline Wikipedia Q&amp;A system with resumable indexing and passage citations. The expected article reached the model for 90.2% of all 500 questions. On the 175 questions that asked it to name a subject, it retrieved the expected article for 148 (84.6%) and produced an answer containing an expected name for 93 (53.1%). Of the 82 answers that missed the name match, 55 had the expected article in the prompt.</p>
+          <h3><a class="project-detail-link" href="projects/rice-variety-classification/index.html">Rice Variety Classification</a></h3>
+          <p>Removing a correlated feature changed the logistic regression coefficients, while mean validation accuracy stayed at 93.11%.</p>
           <div class="project-actions">
-            <a class="portfolio-button portfolio-button-primary" href="projects/offline-wikipedia-rag/index.html">View project<span class="link-context"> — Offline Wikipedia RAG</span></a>
-            <a class="project-repo" href="https://github.com/Anirban-Bhaduri-IITB/IITB-DL_Offline_RAG">GitHub<span class="link-context"> repository for Offline Wikipedia RAG</span></a>
+            <a class="portfolio-button portfolio-button-primary" href="projects/rice-variety-classification/index.html">View project<span class="link-context"> — Rice Variety Classification</span></a>
+            <a class="project-repo" href="https://github.com/Anirban-Bhaduri-IITB/Binary_Classification_-Rice_Varietis-">GitHub<span class="link-context"> repository for Rice Variety Classification</span></a>
           </div>
         </li>
         <li class="card project-linked-card">
@@ -790,11 +790,11 @@
           </div>
         </li>
         <li class="card project-linked-card">
-          <h3><a class="project-detail-link" href="projects/rice-variety-classification/index.html">Rice Variety Classification</a></h3>
-          <p>Removing a correlated feature changed the logistic regression coefficients, while mean validation accuracy stayed at 93.11%.</p>
+          <h3><a class="project-detail-link" href="projects/offline-wikipedia-rag/index.html">Offline Wikipedia RAG</a></h3>
+          <p>Coordinated team planning and built an offline Wikipedia Q&amp;A system with resumable indexing and passage citations. The expected article reached the model for 90.2% of all 500 questions. On the 175 questions that asked it to name a subject, it retrieved the expected article for 148 (84.6%) and produced an answer containing an expected name for 93 (53.1%). Of the 82 answers that missed the name match, 55 had the expected article in the prompt.</p>
           <div class="project-actions">
-            <a class="portfolio-button portfolio-button-primary" href="projects/rice-variety-classification/index.html">View project<span class="link-context"> — Rice Variety Classification</span></a>
-            <a class="project-repo" href="https://github.com/Anirban-Bhaduri-IITB/Binary_Classification_-Rice_Varietis-">GitHub<span class="link-context"> repository for Rice Variety Classification</span></a>
+            <a class="portfolio-button portfolio-button-primary" href="projects/offline-wikipedia-rag/index.html">View project<span class="link-context"> — Offline Wikipedia RAG</span></a>
+            <a class="project-repo" href="https://github.com/Anirban-Bhaduri-IITB/IITB-DL_Offline_RAG">GitHub<span class="link-context"> repository for Offline Wikipedia RAG</span></a>
           </div>
         </li>
       </ul>
