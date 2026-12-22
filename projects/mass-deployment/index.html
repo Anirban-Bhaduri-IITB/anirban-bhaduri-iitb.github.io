@@ -121,9 +121,9 @@
           <p class="context">Enterprise healthcare case study · Anirban Bhaduri</p>
           <h1>Mass Deployment</h1>
           <p>Scaling software rollouts by grouping compatible client updates, running them in parallel, and isolating failures by client.</p>
-          <a class="simulation-link" href="#simulation">See 2026 Rollout Statistics <span aria-hidden="true">↓</span></a>
+          <a class="simulation-link" href="#simulation">See the modeled 2026 rollout comparison <span aria-hidden="true">↓</span></a>
         </div>
-        <p class="hero-metric"><strong>1 to 12</strong> Simultaneous client updates per engineer</p>
+        <p class="hero-metric"><strong>Up to 12</strong> Concurrent client updates per engineer for Payer Rules · up to 8 for 3M</p>
       </div>
     </div>
   </header>
@@ -132,7 +132,7 @@
     <div class="overview">
       <section aria-labelledby="bottleneck-title">
         <h2 id="bottleneck-title">The bottleneck</h2>
-        <p>Each engineer could handle one client update at a time. With six engineers running updates, a 60-client rollout needed ten waves.</p>
+        <p>Each engineer could handle one client update at a time. In the modeled comparison, six engineers need ten waves to reach 60 clients.</p>
       </section>
       <section aria-labelledby="contribution-title">
         <h2 id="contribution-title">My contribution</h2>
@@ -170,7 +170,7 @@
         </li>
         <li>
           <h3>Release Engineering</h3>
-          <p>One release engineer could start a compatible batch and monitor up to 12 client updates. If an update failed, the engineer identified the affected client and continued monitoring the others.</p>
+          <p>One release engineer could start and monitor a compatible batch. The batch cap is 12 client updates for Payer Rules and 8 for 3M. If an update failed, the engineer identified the affected client and continued monitoring the others.</p>
         </li>
         <li>
           <h3>First-line support</h3>
@@ -180,9 +180,9 @@
     </section>
 
     <section class="impact" id="simulation" aria-labelledby="impact-title">
-      <h2 id="impact-title">2026 Rollout Statistics</h2>
+      <h2 id="impact-title">Modeled 2026 rollout comparison</h2>
       <p>3M updates run quarterly in January, April, July and October. Payer Rules updates run every month. The comparison below uses 60 clients for each release, first in Test and then in Prod.</p>
-      <p>The workbook uses generated event timings to compare six engineers running individual updates with five engineers monitoring parallel batches and one engineer available for troubleshooting. The 32 rollout windows cover 1,920 client events.</p>
+      <p>This is an illustrative comparison using generated timings. It compares six engineers running individual updates with five engineers monitoring parallel batches and one engineer available for troubleshooting. The 32 rollout windows cover 1,920 client events.</p>
       <ul class="impact-results" aria-label="Modeled annual rollout statistics">
         <li><strong>84.0% shorter · modeled</strong> Total Prod rollout time fell from 187.60 to 30.05 hours in the comparison.</li>
         <li><strong>303.15 hours saved · modeled</strong> Combined Test and Prod rollout time fell from 363.42 to 60.27 hours (83.4%).</li>

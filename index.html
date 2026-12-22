@@ -76,7 +76,7 @@
     .nav-links a:focus-visible { outline-offset:-4px; }
     .nav-links a[aria-current="page"] { color:var(--teal); border-bottom-color:var(--teal); }
     .view { display:flow-root; scroll-margin-top:var(--view-scroll-margin, 18rem); }
-    .subpage:not(:target), .subpage:target ~ #home { display:none; }
+    .subpage:not(:target), main:has(> .subpage:target) > #home { display:none; }
     .subpage { padding-top:clamp(1.3rem, 4vw, 2.65rem); }
     .subpage > h2 {
       margin-bottom:1rem; border:0; padding:0; color:var(--navy);
@@ -96,7 +96,7 @@
     .card :last-child { margin-bottom:0; }
     @media print {
       .site-nav, .subpage:target { display:none; }
-      .subpage:target ~ #home { display:block; }
+      main:has(> .subpage:target) > #home { display:block; }
     }
     @media screen {
       body:has(#contact:target) {
@@ -245,49 +245,27 @@
     }
     #home .home-lead, #experience .experience-intro p { margin:0; max-width:54ch; }
     #home .home-actions { display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.15rem; }
-    #home .home-intro { grid-template-areas:"title rollout" "copy impact"; row-gap:0; }
+    #home .home-intro { grid-template-areas:"title rollout" "copy rollout"; row-gap:0; }
     #home .home-intro h2 { grid-area:title; align-self:end; }
     #home .home-intro-copy { grid-area:copy; align-self:start; }
     #home .home-rollout {
-      grid-area:rollout; align-self:end; padding:.9rem 1rem .75rem; background:#fff;
-      border:1px solid var(--line); border-bottom:0; border-radius:.75rem .75rem 0 0;
+      grid-area:rollout; align-self:center; padding:.9rem 1rem .75rem; background:#fff;
+      border:1px solid var(--line); border-radius:.75rem;
     }
-    #home .home-impact {
-      grid-area:impact; align-self:start; margin:0; padding:0 1rem .25rem; list-style:none;
-      border:1px solid var(--line); border-top:0; border-radius:0 0 .75rem .75rem; background:#fff;
-    }
-    #home .home-rollout, #home .home-impact li {
+    #home .home-rollout {
       display:grid; grid-template-columns:clamp(3.5rem, 5.2vw, 4.65rem) minmax(0,1fr); align-items:center;
       gap:.8rem;
     }
-    #home .home-impact li { padding:.75rem 0; border-top:1px solid var(--line); }
-    #home :is(.home-rollout,.home-impact) strong { color:var(--teal); font-size:clamp(1.5rem,4vw,2rem); line-height:1.1; }
-    #home :is(.home-rollout,.home-impact) span { display:block; color:var(--navy); font-weight:650; line-height:1.32; }
-    #home :is(.home-rollout,.home-impact) small { display:block; color:var(--muted); margin-top:.18rem; line-height:1.45; }
+    #home .home-rollout strong { color:var(--teal); font-size:clamp(1.5rem,4vw,2rem); line-height:1.1; }
+    #home .home-rollout span { display:block; color:var(--navy); font-weight:650; line-height:1.32; }
+    #home .home-rollout small { display:block; color:var(--muted); margin-top:.18rem; line-height:1.45; }
     #home .home-arrow-link {
       display:inline-flex; align-items:center; gap:.6rem; max-width:100%; min-height:2.75rem;
       border-radius:.4rem; color:var(--teal); font-weight:650; text-decoration:none;
     }
     #home .home-arrow-link:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+    #home .rollout-limit small { margin:0 0 .1rem; font-size:.72rem; }
     #home .home-case-link { margin-top:.28rem; font-size:.88rem; font-weight:700; }
-    #home .home-timeline { margin:0 .3rem; border-left:1px solid var(--line); padding:0 0 0 1.15rem; list-style:none; }
-    #home .home-timeline > li { position:relative; padding-bottom:1.05rem; }
-    #home .home-timeline > li:last-child { padding-bottom:0; }
-    #home .home-timeline > li::before {
-      position:absolute; top:.43rem; left:-1.43rem; width:.5rem; height:.5rem;
-      border-radius:50%; background:var(--teal); content:"";
-    }
-    #home .home-timeline :is(p, .details) { margin:.35rem 0 0; }
-    #home .home-experience-link a { font-weight:650; }
-    #home .home-case-study {
-      display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center;
-      gap:.65rem 1.35rem; padding:1rem 1.15rem;
-      border-radius:.75rem; color:#e1f2ee;
-      background:linear-gradient(128deg,var(--navy) 32%,#1c534d);
-    }
-    #home .home-case-study h2 { margin:0; padding:0; border:0; color:#fff; font-size:1.3rem; line-height:1.25; }
-    #home .home-case-study p { margin:.3rem 0 0; max-width:55ch; font-size:.94rem; line-height:1.45; }
-    #home .home-case-study .home-arrow-link { color:#d3f5eb; font-size:.9rem; }
     #home .home-paper {
       display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.35rem 1.2rem;
       margin-top:.75rem; padding:1rem 1.05rem; border:1px solid var(--line); border-radius:.65rem;
@@ -295,7 +273,7 @@
     }
     #home .home-paper { border-left:3px solid #8bbdb5; row-gap:.75rem; }
     #home .home-paper p { margin:.32rem 0 0; }
-    #home :is(.home-projects-link, .home-experience-link) { margin:.75rem 0 0; }
+    #home .home-projects-link { margin:.75rem 0 0; }
     #home .home-paper-action {
       flex:none; padding:.32rem .8rem .32rem .4rem; border:1px solid #83b8b1;
       border-radius:999px; background:#fff; white-space:nowrap;
@@ -308,10 +286,9 @@
     }
     #home .home-projects .card a { margin-top:auto; padding-top:.4rem; }
     @media (max-width:46rem) {
-      #home .home-intro { grid-template-areas:"title" "rollout" "copy" "impact"; gap:.85rem; }
+      #home .home-intro { grid-template-areas:"title" "copy" "rollout"; gap:.85rem; }
       #home .home-intro h2 { margin:0; }
-      #home :is(.home-rollout,.home-impact) { border:1px solid var(--line); border-radius:.75rem; }
-      #home .home-impact li:first-child { border-top:0; }
+      #home .home-rollout { border:1px solid var(--line); border-radius:.75rem; }
     }
     @media (max-width:40rem) { #home .home-projects { grid-template-columns:minmax(0,1fr); } }
     @media (max-width:23rem) {
@@ -325,17 +302,8 @@
     }
     #home .home-education p { margin:.25rem 0 0; color:var(--muted); }
     #home .home-education + .home-education { margin-top:1rem; }
-    #experience .experience-intro { grid-template-columns:minmax(0, 1.45fr) minmax(0, 1fr); }
+    #experience .experience-intro { grid-template-columns:minmax(0, 1fr); }
     #experience .experience-intro .portfolio-button { margin-top:1rem; }
-    #experience .experience-highlight {
-      padding:1.1rem 1.25rem; color:#fff;
-      background:linear-gradient(140deg,var(--navy),#22574f); border-radius:.7rem;
-    }
-    #experience .experience-highlight strong {
-      display:block; color:#bde9df; font-size:clamp(1.9rem, 4.5vw, 2.75rem); line-height:1.05;
-    }
-    #experience .experience-highlight span { display:block; margin-top:.45rem; font-weight:650; }
-    #experience .experience-highlight p { margin-top:.45rem; font-size:.92rem; color:#deeee9; }
     #experience .experience-roles, #experience .experience-early { margin:0; padding:0; list-style:none; }
     #experience .experience-roles { display:grid; gap:1rem; }
     #experience .experience-role {
@@ -452,7 +420,7 @@
     .portfolio-credit { margin:0; color:var(--muted); font-size:.875rem; }
     .site-footer { border-top:1px solid var(--line); padding:1rem 0; }
   </style>
-  <link rel="stylesheet" href="assets/certifications/certifications.css?v=c1e43e4541">
+  <link rel="stylesheet" href="assets/certifications/certifications.css?v=0a9b5630c3">
   <style>
     #cert-group-academic .academic-institute {
       display:flex; align-items:center; gap:.55rem;
@@ -491,18 +459,76 @@
   </nav>
 
   <main class="wrap">
+    <div class="view" id="home" tabindex="-1">
+      <section class="home-intro" aria-labelledby="home-intro-title">
+        <h2 id="home-intro-title">Production releases at enterprise scale</h2>
+        <div class="home-intro-copy">
+          <p class="home-lead">I lead healthcare software releases. I proposed the batching rules that let one engineer run up to 12 client updates at once, with failures isolated by client. Development implemented the rules in Mass Deployment.</p>
+          <div class="home-actions">
+            <a class="portfolio-button portfolio-button-primary" href="#projects">View Projects</a>
+            <a class="portfolio-button" href="#experience">View full experience</a>
+            <a class="portfolio-button" href="Anirban_Bhaduri_CV.pdf?v=13853f46ec" download="Anirban_Bhaduri_CV.pdf">Download CV <span>PDF</span></a>
+          </div>
+        </div>
+        <div class="home-rollout">
+          <strong class="rollout-limit"><small>Up to</small>12</strong>
+          <div>
+            <span>Concurrent rollout capacity</span>
+            <small>Simultaneous client updates per engineer</small>
+            <a class="home-case-link home-arrow-link" href="projects/mass-deployment/index.html"><span class="home-link-chevron" aria-hidden="true"></span>Read the case study</a>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="home-work-title">
+        <h2 id="home-work-title">Selected work</h2>
+        <article class="home-paper" aria-labelledby="home-paper-title">
+          <div>
+            <h3 id="home-paper-title">Deployment Intelligence v1.0</h3>
+            <p>A published architecture for assessing release readiness before cutover.</p>
+          </div>
+          <a class="home-arrow-link home-paper-action" href="#white-papers"><span class="home-link-chevron" aria-hidden="true"></span>View white paper</a>
+        </article>
+        <ul class="card-grid home-projects" aria-label="Machine learning projects">
+          <li class="card">
+            <h3>Offline Wikipedia RAG</h3>
+            <p>In a saved 500-question evaluation, retrieval found text from the expected article for 90.2% of prompts. Median response time was 1.61 seconds.</p>
+            <a href="projects/offline-wikipedia-rag/index.html">Explore the RAG project</a>
+          </li>
+          <li class="card">
+            <h3>IPL Jersey Identification</h3>
+            <p>I led the team and built the submitted code. The team’s validation-selected Random Forest achieved 81.99% cell-level accuracy on 721 held-out frames.</p>
+            <a href="projects/ipl-jersey-identification/index.html">Explore the IPL project</a>
+          </li>
+        </ul>
+        <p class="home-projects-link"><a class="home-arrow-link" href="#projects"><span class="home-link-chevron" aria-hidden="true"></span>View all projects</a></p>
+      </section>
+
+      <section aria-labelledby="home-education-title">
+        <h2 id="home-education-title">Education</h2>
+        <div class="home-education">
+          <div>
+            <h3>IIT Bombay</h3>
+            <p>Executive Post-Graduate Diploma in Artificial Intelligence and Data Science · In progress</p>
+          </div>
+          <a href="#certifications">View certifications</a>
+        </div>
+        <div class="home-education">
+          <div>
+            <h3>MCKV Institute of Engineering · Vidyasagar University</h3>
+            <p>B.E. (Hons.) in Electronics &amp; Communication Engineering · First Class · 1999 – 2003</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
     <div class="view subpage" id="experience" tabindex="-1" aria-labelledby="experience-title">
       <h2 id="experience-title">Experience</h2>
       <div class="experience-intro">
         <div>
           <p>More than two decades in infrastructure and software delivery, with a focus on Soarian Financials release leadership, production reliability, and Oracle Cloud Infrastructure.</p>
-          <a class="portfolio-button" href="Anirban_Bhaduri_CV.pdf?v=341b206e9b" download="Anirban_Bhaduri_CV.pdf">Download CV <span>PDF</span></a>
+          <a class="portfolio-button" href="Anirban_Bhaduri_CV.pdf?v=13853f46ec" download="Anirban_Bhaduri_CV.pdf">Download CV <span>PDF</span></a>
         </div>
-        <aside class="experience-highlight" aria-label="Rollout capacity at Oracle">
-          <strong>1 to 12</strong>
-          <span>Concurrent rollouts per engineer</span>
-          <p>Parallel jobs, repeatable playbooks, and automated smoke tests made the increase possible.</p>
-        </aside>
       </div>
 
       <section class="experience-section" aria-labelledby="experience-roles-title">
@@ -518,8 +544,7 @@
             </div>
             <p>I continued the Soarian Financials release program I led at Cerner. At Oracle, I lead cloud and on-premises releases and coordinate rollout readiness for mission-critical healthcare environments.</p>
             <ul class="details role-highlights">
-              <li>Scaled concurrent rollouts from one to 12 per engineer.</li>
-              <li>Specified per-client failure handling so other updates could finish.</li>
+              <li>Proposed the batching and client-level failure isolation rules that Development implemented in Mass Deployment.</li>
               <li>Built the reporting portal release teams adopted for status checks and failure triage.</li>
             </ul>
             <details class="role-disclosure">
@@ -532,8 +557,6 @@
                   </ul>
                   <ul class="details">
                     <li><strong>Release ownership.</strong> Lead releases through general availability. Verify rollout readiness and planned features, then stage and tag major-release components before the production cut.</li>
-                    <li><strong>Automation and rollout capacity.</strong> Increased concurrent rollout capacity from 1 to 12 per engineer using parallel release jobs, batch rollouts, standardized playbooks, and automated smoke tests.</li>
-                    <li><strong>Rollout visibility.</strong> Built a dashboard and reporting portal that became the standard across release teams. It replaced manual status checks and sped up failure reporting and triage.</li>
                     <li><strong>Cloud operations.</strong> Oversee deployment readiness on OCI and contribute to cloud migrations. Coordinate pre-cutover checks and post-release stabilization with Development, QA, DevOps, Database, Platform, and Release Engineering.</li>
                     <li><strong>Engineering enablement.</strong> Test automation in controlled environments, document release procedures, mentor engineers to lead production rollouts independently, and provide second-line support for major issues.</li>
                   </ul>
@@ -709,7 +732,7 @@
       <ul class="card-grid">
         <li class="card project-linked-card">
           <h3><a class="project-detail-link" href="projects/offline-wikipedia-rag/index.html">Offline Wikipedia RAG</a></h3>
-          <p>Coordinated team planning and built an offline Wikipedia Q&amp;A system with resumable indexing and passage citations. The final pipeline combines pgvector and BM25 retrieval with Flan-T5-small generation.</p>
+          <p>Coordinated team planning and built an offline Wikipedia Q&amp;A system with resumable indexing and passage citations. The saved 500-question evaluation retrieved text from the expected article for 90.2% of prompts.</p>
           <div class="project-actions">
             <a class="portfolio-button portfolio-button-primary" href="projects/offline-wikipedia-rag/index.html">View project<span class="link-context"> — Offline Wikipedia RAG</span></a>
             <a class="project-repo" href="https://github.com/Anirban-Bhaduri-IITB/IITB-DL_Offline_RAG">GitHub<span class="link-context"> repository for Offline Wikipedia RAG</span></a>
@@ -717,7 +740,7 @@
         </li>
         <li class="card project-linked-card">
           <h3><a class="project-detail-link" href="projects/diabetes-progression-modelling/index.html">Diabetes Progression Modelling</a></h3>
-          <p>Compared nine regression models on data from 442 patients. Selected a nine-predictor Lasso model for its balance of prediction error and interpretability, and assessed the selection with nested cross-validation.</p>
+          <p>Compared nine regression configurations on data from 442 patients. Selected a nine-predictor Lasso model for its balance of prediction error and interpretability, and assessed the selection with nested cross-validation.</p>
           <div class="project-actions">
             <a class="portfolio-button portfolio-button-primary" href="projects/diabetes-progression-modelling/index.html">View project<span class="link-context"> — Diabetes Progression Modelling</span></a>
             <a class="project-repo" href="https://github.com/Anirban-Bhaduri-IITB/Diabetes-Progression-Modelling">GitHub<span class="link-context"> repository for Diabetes Progression Modelling</span></a>
@@ -725,7 +748,7 @@
         </li>
         <li class="card project-linked-card">
           <h3><a class="project-detail-link" href="projects/ipl-jersey-identification/index.html">IPL Jersey Identification</a></h3>
-          <p>Led the IIT Bombay team project and built the end-to-end code used for the main submission. The project classified IPL teams across an 8×8 grid on 3,605 annotated cricket frames.</p>
+          <p>Led the IIT Bombay team and built the code used for the main submission. The team’s validation-selected Random Forest reached 81.99% cell-level accuracy on 721 held-out frames.</p>
           <div class="project-actions">
             <a class="portfolio-button portfolio-button-primary" href="projects/ipl-jersey-identification/index.html">View project<span class="link-context"> — IPL Jersey Identification</span></a>
             <a class="project-repo" href="https://github.com/Anirban-Bhaduri-IITB/Image_classification_Project">GitHub<span class="link-context"> repository for IPL Jersey Identification</span></a>
@@ -733,7 +756,7 @@
         </li>
         <li class="card project-linked-card">
           <h3><a class="project-detail-link" href="projects/rice-variety-classification/index.html">Rice Variety Classification</a></h3>
-          <p>Showed that removing a correlated feature changed logistic regression coefficients while average validation accuracy held steady.</p>
+          <p>Removing a correlated feature changed the logistic regression coefficients, while mean validation accuracy stayed at 93.11%.</p>
           <div class="project-actions">
             <a class="portfolio-button portfolio-button-primary" href="projects/rice-variety-classification/index.html">View project<span class="link-context"> — Rice Variety Classification</span></a>
             <a class="project-repo" href="https://github.com/Anirban-Bhaduri-IITB/Binary_Classification_-Rice_Varietis-">GitHub<span class="link-context"> repository for Rice Variety Classification</span></a>
@@ -772,27 +795,14 @@
       <div class="cert-hero">
         <p>Credentials in cloud infrastructure, applied AI, postgraduate machine learning, IT service management, and information security.</p>
       </div>
-      <div class="cert-group-picker" id="cert-group-picker" role="group" aria-label="Credential groups" hidden>
-        <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-oracle-professional">Oracle Professional<small>3 credentials</small></button>
-        <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-oracle-foundations">Oracle Foundations<small>4 credentials</small></button>
-        <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-iit-bombay-postgraduate">IIT Bombay<small>2 credentials</small></button>
-        <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-course-certificates">Courses<small>5 credentials</small></button>
-        <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-itil-v3">ITIL v3<small>5 credentials</small></button>
-        <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-exin-information-security">EXIN Security<small>1 credential</small></button>
-        <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-academic">Academic Credentials<small>2 qualifications</small></button>
-      </div>
-      <section class="cert-group" id="cert-group-oracle-professional" aria-labelledby="cert-title-oracle-professional">
-        <h3 id="cert-title-oracle-professional">Oracle Professional</h3>
-        <ul class="card-grid cert-grid">
-          <li class="cert-card">
+      <section class="featured-credentials" aria-labelledby="featured-credentials-title"><h3 id="featured-credentials-title">Selected credentials</h3><ul class="card-grid cert-grid"><li class="cert-card">
             <a class="cert-media cert-badge" href="assets/certifications/previews/oci-generative-ai-professional-badge.webp" data-cert-preview="assets/certifications/previews/oci-generative-ai-professional-badge.webp" data-preview-title="Oracle Cloud Infrastructure 2025 Certified Generative AI Professional badge" data-certificate="assets/certifications/documents/oci-generative-ai-professional.pdf" aria-label="Enlarge badge: Oracle Cloud Infrastructure 2025 Certified Generative AI Professional">
-              <img src="assets/certifications/previews/oci-generative-ai-professional-badge.webp" width="552" height="276" loading="lazy" decoding="async" alt="">
+              <img src="assets/certifications/previews/oci-generative-ai-professional-badge.webp" width="552" height="276" loading="lazy" decoding="async" alt="Oracle Cloud Infrastructure 2025 Certified Generative AI Professional badge">
             </a>
             <div class="cert-body">
               <h4>Oracle Cloud Infrastructure 2025 Certified Generative AI Professional</h4>
               <p class="cert-meta">Oracle University · <time datetime="2025-07-10">10 July 2025</time></p>
               <p>Covers large language models, embeddings, retrieval-augmented generation and OCI Generative AI services.</p>
-              <p><strong>Profile relevance:</strong> Connects my OCI platform work with my applied RAG experience.</p>
               <a class="cert-source" href="https://blogs.oracle.com/oracleuniversity/announcing-oci-2025-generative-ai-professional-certification-and-course">Credential or course details</a>
               <div class="cert-actions">
                 <a class="cert-action" href="assets/certifications/documents/oci-generative-ai-professional.pdf" data-cert-preview="assets/certifications/previews/oci-generative-ai-professional-certificate.webp" data-preview-title="Oracle Cloud Infrastructure 2025 Certified Generative AI Professional certificate" data-certificate="assets/certifications/documents/oci-generative-ai-professional.pdf">View certificate</a>
@@ -802,14 +812,12 @@
           </li>
           <li class="cert-card">
             <a class="cert-media cert-badge" href="assets/certifications/previews/oci-data-science-professional-badge.webp" data-cert-preview="assets/certifications/previews/oci-data-science-professional-badge.webp" data-preview-title="Oracle Cloud Infrastructure 2025 Certified Data Science Professional badge" data-certificate="assets/certifications/documents/oci-data-science-professional.pdf" aria-label="Enlarge badge: Oracle Cloud Infrastructure 2025 Certified Data Science Professional">
-              <img src="assets/certifications/previews/oci-data-science-professional-badge.webp" width="552" height="276" loading="lazy" decoding="async" alt="">
+              <img src="assets/certifications/previews/oci-data-science-professional-badge.webp" width="552" height="276" loading="lazy" decoding="async" alt="Oracle Cloud Infrastructure 2025 Certified Data Science Professional badge">
             </a>
             <div class="cert-body">
               <h4>Oracle Cloud Infrastructure 2025 Certified Data Science Professional</h4>
               <p class="cert-meta">Oracle University · <time datetime="2025-07-21">21 July 2025</time></p>
               <p>Covers cloud model development, managed training jobs, model catalogs and deployment on OCI.</p>
-              <p><strong>Profile relevance:</strong> Complements my release engineering work with knowledge of how ML models are trained, versioned and deployed.</p>
-              <a class="cert-source" href="https://blogs.oracle.com/oracleuniversity/announcing-oci-2024-data-science-professional-certification-and-course">Credential or course details</a>
               <div class="cert-actions">
                 <a class="cert-action" href="assets/certifications/documents/oci-data-science-professional.pdf" data-cert-preview="assets/certifications/previews/oci-data-science-professional-certificate.webp" data-preview-title="Oracle Cloud Infrastructure 2025 Certified Data Science Professional certificate" data-certificate="assets/certifications/documents/oci-data-science-professional.pdf">View certificate</a>
                 <a class="cert-action primary" href="assets/certifications/documents/oci-data-science-professional.pdf" download>Download PDF</a>
@@ -818,13 +826,12 @@
           </li>
           <li class="cert-card">
             <a class="cert-media cert-badge" href="assets/certifications/previews/oracle-ai-vector-search-professional-badge.webp" data-cert-preview="assets/certifications/previews/oracle-ai-vector-search-professional-badge.webp" data-preview-title="Oracle AI Vector Search Certified Professional badge" data-certificate="assets/certifications/documents/oracle-ai-vector-search-professional.pdf" aria-label="Enlarge badge: Oracle AI Vector Search Certified Professional">
-              <img src="assets/certifications/previews/oracle-ai-vector-search-professional-badge.webp" width="552" height="276" loading="lazy" decoding="async" alt="">
+              <img src="assets/certifications/previews/oracle-ai-vector-search-professional-badge.webp" width="552" height="276" loading="lazy" decoding="async" alt="Oracle AI Vector Search Certified Professional badge">
             </a>
             <div class="cert-body">
               <h4>Oracle AI Vector Search Certified Professional</h4>
               <p class="cert-meta">Oracle University · <time datetime="2025-08-05">5 August 2025</time></p>
               <p>Covers embeddings, similarity search, vector indexes and RAG in Oracle Database.</p>
-              <p><strong>Profile relevance:</strong> Adds Oracle-specific depth to the retrieval and indexing work in my offline Wikipedia RAG project.</p>
               <a class="cert-source" href="https://blogs.oracle.com/oracleuniversity/announcing-oracle-ai-vector-search-professional-certification-and-course">Credential or course details</a>
               <div class="cert-actions">
                 <a class="cert-action" href="assets/certifications/documents/oracle-ai-vector-search-professional.pdf" data-cert-preview="assets/certifications/previews/oracle-ai-vector-search-professional-certificate.webp" data-preview-title="Oracle AI Vector Search Certified Professional certificate" data-certificate="assets/certifications/documents/oracle-ai-vector-search-professional.pdf">View certificate</a>
@@ -832,20 +839,68 @@
               </div>
             </div>
           </li>
-        </ul>
-      </section>
+        <li class="cert-card">
+            <a class="cert-media cert-document" href="assets/certifications/previews/iitb-statistical-foundations-certificate.webp" data-cert-preview="assets/certifications/previews/iitb-statistical-foundations-certificate.webp" data-preview-title="Statistical Foundations of Machine Learning certificate" data-certificate="assets/certifications/documents/iitb-statistical-foundations.pdf" aria-label="Enlarge certificate: Statistical Foundations of Machine Learning">
+              <img src="assets/certifications/previews/iitb-statistical-foundations-certificate.webp" width="1450" height="1025" loading="lazy" decoding="async" alt="Statistical Foundations of Machine Learning certificate">
+            </a>
+            <div class="cert-body">
+              <h4>Statistical Foundations of Machine Learning</h4>
+              <p class="cert-meta">IIT Bombay · C-MInDS · <time datetime="2026-05-30">January–May 2026 · 6 credits</time></p>
+              <p>Covers probability, estimation, hypothesis testing and regression as part of postgraduate coursework.</p>
+              <a class="cert-source" href="https://www.eo.iitb.ac.in/degree/epgd/ai-ds/IITB_ePGD_AI-DS_6DEC.pdf#page=7">Credential or course details</a>
+              <div class="cert-actions">
+                <a class="cert-action" href="assets/certifications/documents/iitb-statistical-foundations.pdf" data-cert-preview="assets/certifications/previews/iitb-statistical-foundations-certificate.webp" data-preview-title="Statistical Foundations of Machine Learning certificate" data-certificate="assets/certifications/documents/iitb-statistical-foundations.pdf">View certificate</a>
+                <a class="cert-action primary" href="assets/certifications/documents/iitb-statistical-foundations.pdf" download>Download PDF</a>
+              </div>
+            </div>
+          </li>
+          <li class="cert-card">
+            <a class="cert-media cert-document" href="assets/certifications/documents/itil-v3-service-transition.webp" data-cert-preview="assets/certifications/documents/itil-v3-service-transition.webp" data-preview-title="ITIL Intermediate · Service Transition certificate" data-certificate="assets/certifications/documents/itil-v3-service-transition.webp" aria-label="Enlarge certificate: ITIL Intermediate · Service Transition">
+              <img src="assets/certifications/documents/itil-v3-service-transition.webp" width="1155" height="1604" loading="lazy" decoding="async" alt="ITIL Intermediate · Service Transition certificate">
+            </a>
+            <div class="cert-body">
+              <h4>ITIL Intermediate · Service Transition</h4>
+              <p class="cert-meta">AXELOS / APMG International · <time datetime="2015-01-09">9 January 2015</time></p>
+              <p>Covers change management, release and deployment management, and validation of new or changed services.</p>
+              <div class="cert-actions">
+                <a class="cert-action" href="assets/certifications/documents/itil-v3-service-transition.webp" data-cert-preview="assets/certifications/documents/itil-v3-service-transition.webp" data-preview-title="ITIL Intermediate · Service Transition certificate" data-certificate="assets/certifications/documents/itil-v3-service-transition.webp">View certificate</a>
+                <a class="cert-action primary" href="assets/certifications/documents/itil-v3-service-transition.webp" download>Download certificate</a>
+              </div>
+            </div>
+          </li>
+          <li class="cert-card">
+            <a class="cert-media cert-document" href="assets/certifications/documents/itil-v3-service-operation.webp" data-cert-preview="assets/certifications/documents/itil-v3-service-operation.webp" data-preview-title="ITIL Intermediate · Service Operation certificate" data-certificate="assets/certifications/documents/itil-v3-service-operation.webp" aria-label="Enlarge certificate: ITIL Intermediate · Service Operation">
+              <img src="assets/certifications/documents/itil-v3-service-operation.webp" width="1144" height="1609" loading="lazy" decoding="async" alt="ITIL Intermediate · Service Operation certificate">
+            </a>
+            <div class="cert-body">
+              <h4>ITIL Intermediate · Service Operation</h4>
+              <p class="cert-meta">AXELOS / APMG International · <time datetime="2014-10-14">14 October 2014</time></p>
+              <p>Covers incident, problem, event, and request management for live IT services.</p>
+              <div class="cert-actions">
+                <a class="cert-action" href="assets/certifications/documents/itil-v3-service-operation.webp" data-cert-preview="assets/certifications/documents/itil-v3-service-operation.webp" data-preview-title="ITIL Intermediate · Service Operation certificate" data-certificate="assets/certifications/documents/itil-v3-service-operation.webp">View certificate</a>
+                <a class="cert-action primary" href="assets/certifications/documents/itil-v3-service-operation.webp" download>Download certificate</a>
+              </div>
+            </div>
+          </li>
+          </ul></section><details class="credential-catalog"><summary>View all other credentials and academic qualifications</summary><div class="cert-group-picker" id="cert-group-picker" role="group" aria-label="Credential groups" hidden>
+        <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-oracle-foundations">Oracle Foundations<small>4 credentials</small></button>
+        <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-iit-bombay-postgraduate">IIT Bombay<small>1 credential</small></button>
+        <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-course-certificates">Courses<small>5 credentials</small></button>
+        <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-itil-v3">ITIL v3<small>3 credentials</small></button>
+        <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-exin-information-security">EXIN Security<small>1 credential</small></button>
+        <button class="cert-group-button" type="button" aria-pressed="false" aria-controls="cert-group-academic">Academic Credentials<small>2 qualifications</small></button>
+      </div>
       <section class="cert-group" id="cert-group-oracle-foundations" aria-labelledby="cert-title-oracle-foundations">
         <h3 id="cert-title-oracle-foundations">Oracle Foundations</h3>
         <ul class="card-grid cert-grid">
           <li class="cert-card">
             <a class="cert-media cert-badge" href="assets/certifications/previews/oracle-fusion-ai-agent-studio-badge.webp" data-cert-preview="assets/certifications/previews/oracle-fusion-ai-agent-studio-badge.webp" data-preview-title="Oracle Fusion AI Agent Studio Foundations Associate badge" data-certificate="assets/certifications/documents/oracle-fusion-ai-agent-studio.pdf" aria-label="Enlarge badge: Oracle Fusion AI Agent Studio Foundations Associate">
-              <img src="assets/certifications/previews/oracle-fusion-ai-agent-studio-badge.webp" width="552" height="276" loading="lazy" decoding="async" alt="">
+              <img src="assets/certifications/previews/oracle-fusion-ai-agent-studio-badge.webp" width="552" height="276" loading="lazy" decoding="async" alt="Oracle Fusion AI Agent Studio Foundations Associate badge">
             </a>
             <div class="cert-body">
               <h4>Oracle Fusion AI Agent Studio Foundations Associate</h4>
               <p class="cert-meta">Oracle University · <time datetime="2025-07-30">30 July 2025</time></p>
               <p>Introduces agent design and workflow automation within Oracle Fusion Applications.</p>
-              <p><strong>Profile relevance:</strong> Extends my enterprise application experience into AI-enabled business workflows.</p>
               <a class="cert-source" href="https://learn.oracle.com/ols/course/oracle-ai-agent-studio-for-fusion-applications/163512/160251">Credential or course details</a>
               <div class="cert-actions">
                 <a class="cert-action" href="assets/certifications/documents/oracle-fusion-ai-agent-studio.pdf" data-cert-preview="assets/certifications/previews/oracle-fusion-ai-agent-studio-certificate.webp" data-preview-title="Oracle Fusion AI Agent Studio Foundations Associate certificate" data-certificate="assets/certifications/documents/oracle-fusion-ai-agent-studio.pdf">View certificate</a>
@@ -855,13 +910,12 @@
           </li>
           <li class="cert-card">
             <a class="cert-media cert-badge" href="assets/certifications/previews/oci-ai-foundations-badge.webp" data-cert-preview="assets/certifications/previews/oci-ai-foundations-badge.webp" data-preview-title="Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate badge" data-certificate="assets/certifications/documents/oci-ai-foundations.pdf" aria-label="Enlarge badge: Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate">
-              <img src="assets/certifications/previews/oci-ai-foundations-badge.webp" width="552" height="276" loading="lazy" decoding="async" alt="">
+              <img src="assets/certifications/previews/oci-ai-foundations-badge.webp" width="552" height="276" loading="lazy" decoding="async" alt="Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate badge">
             </a>
             <div class="cert-body">
               <h4>Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate</h4>
               <p class="cert-meta">Oracle University · <time datetime="2025-07-22">22 July 2025</time></p>
               <p>Covers fundamental AI, machine learning, deep learning and generative AI concepts and their use on OCI.</p>
-              <p><strong>Profile relevance:</strong> Supports technical conversations across infrastructure, AI and product teams.</p>
               <a class="cert-source" href="https://learn.oracle.com/ols/course/oracle-cloud-infrastructure-ai-foundations/118071/133832">Credential or course details</a>
               <div class="cert-actions">
                 <a class="cert-action" href="assets/certifications/documents/oci-ai-foundations.pdf" data-cert-preview="assets/certifications/previews/oci-ai-foundations-certificate.webp" data-preview-title="Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate certificate" data-certificate="assets/certifications/documents/oci-ai-foundations.pdf">View certificate</a>
@@ -871,13 +925,12 @@
           </li>
           <li class="cert-card">
             <a class="cert-media cert-badge" href="assets/certifications/previews/oci-foundations-badge.webp" data-cert-preview="assets/certifications/previews/oci-foundations-badge.webp" data-preview-title="Oracle Cloud Infrastructure 2025 Certified Foundations Associate badge" data-certificate="assets/certifications/documents/oci-foundations.pdf" aria-label="Enlarge badge: Oracle Cloud Infrastructure 2025 Certified Foundations Associate">
-              <img src="assets/certifications/previews/oci-foundations-badge.webp" width="552" height="276" loading="lazy" decoding="async" alt="">
+              <img src="assets/certifications/previews/oci-foundations-badge.webp" width="552" height="276" loading="lazy" decoding="async" alt="Oracle Cloud Infrastructure 2025 Certified Foundations Associate badge">
             </a>
             <div class="cert-body">
               <h4>Oracle Cloud Infrastructure 2025 Certified Foundations Associate</h4>
               <p class="cert-meta">Oracle University · <time datetime="2025-08-27">27 August 2025</time></p>
               <p>Covers OCI architecture, identity and access, networking, compute and storage.</p>
-              <p><strong>Profile relevance:</strong> Recognizes the cloud fundamentals I use in platform operations and release readiness.</p>
               <a class="cert-source" href="https://learn.oracle.com/ols/learning-path/become-an-oci-foundations-associate/146553/163541">Credential or course details</a>
               <div class="cert-actions">
                 <a class="cert-action" href="assets/certifications/documents/oci-foundations.pdf" data-cert-preview="assets/certifications/previews/oci-foundations-certificate.webp" data-preview-title="Oracle Cloud Infrastructure 2025 Certified Foundations Associate certificate" data-certificate="assets/certifications/documents/oci-foundations.pdf">View certificate</a>
@@ -887,13 +940,12 @@
           </li>
           <li class="cert-card">
             <a class="cert-media cert-badge" href="assets/certifications/previews/oracle-data-platform-foundations-badge.webp" data-cert-preview="assets/certifications/previews/oracle-data-platform-foundations-badge.webp" data-preview-title="Oracle Data Platform 2025 Certified Foundations Associate badge" data-certificate="assets/certifications/documents/oracle-data-platform-foundations.pdf" aria-label="Enlarge badge: Oracle Data Platform 2025 Certified Foundations Associate">
-              <img src="assets/certifications/previews/oracle-data-platform-foundations-badge.webp" width="552" height="276" loading="lazy" decoding="async" alt="">
+              <img src="assets/certifications/previews/oracle-data-platform-foundations-badge.webp" width="552" height="276" loading="lazy" decoding="async" alt="Oracle Data Platform 2025 Certified Foundations Associate badge">
             </a>
             <div class="cert-body">
               <h4>Oracle Data Platform 2025 Certified Foundations Associate</h4>
               <p class="cert-meta">Oracle University · <time datetime="2025-09-11">11 September 2025</time></p>
               <p>Covers Oracle data management, Autonomous Database, and cloud data architectures.</p>
-              <p><strong>Profile relevance:</strong> Adds database and data platform context to my enterprise release and infrastructure work.</p>
               <a class="cert-source" href="https://www.coursera.org/learn/oracle-cloud-infrastructure-data-foundations-asssociate">Credential or course details</a>
               <div class="cert-actions">
                 <a class="cert-action" href="assets/certifications/documents/oracle-data-platform-foundations.pdf" data-cert-preview="assets/certifications/previews/oracle-data-platform-foundations-certificate.webp" data-preview-title="Oracle Data Platform 2025 Certified Foundations Associate certificate" data-certificate="assets/certifications/documents/oracle-data-platform-foundations.pdf">View certificate</a>
@@ -907,30 +959,13 @@
         <h3 id="cert-title-iit-bombay-postgraduate">IIT Bombay Postgraduate</h3>
         <ul class="card-grid cert-grid">
           <li class="cert-card">
-            <a class="cert-media cert-document" href="assets/certifications/previews/iitb-statistical-foundations-certificate.webp" data-cert-preview="assets/certifications/previews/iitb-statistical-foundations-certificate.webp" data-preview-title="Statistical Foundations of Machine Learning certificate" data-certificate="assets/certifications/documents/iitb-statistical-foundations.pdf" aria-label="Enlarge certificate: Statistical Foundations of Machine Learning">
-              <img src="assets/certifications/previews/iitb-statistical-foundations-certificate.webp" width="1450" height="1025" loading="lazy" decoding="async" alt="">
-            </a>
-            <div class="cert-body">
-              <h4>Statistical Foundations of Machine Learning</h4>
-              <p class="cert-meta">IIT Bombay · C-MInDS · <time datetime="2026-05-30">January–May 2026 · 6 credits</time></p>
-              <p>Covers probability, estimation, hypothesis testing and regression as part of postgraduate coursework.</p>
-              <p><strong>Profile relevance:</strong> Strengthens how I interpret model performance, uncertainty and experimental results.</p>
-              <a class="cert-source" href="https://www.eo.iitb.ac.in/degree/epgd/ai-ds/IITB_ePGD_AI-DS_6DEC.pdf#page=7">Credential or course details</a>
-              <div class="cert-actions">
-                <a class="cert-action" href="assets/certifications/documents/iitb-statistical-foundations.pdf" data-cert-preview="assets/certifications/previews/iitb-statistical-foundations-certificate.webp" data-preview-title="Statistical Foundations of Machine Learning certificate" data-certificate="assets/certifications/documents/iitb-statistical-foundations.pdf">View certificate</a>
-                <a class="cert-action primary" href="assets/certifications/documents/iitb-statistical-foundations.pdf" download>Download PDF</a>
-              </div>
-            </div>
-          </li>
-          <li class="cert-card">
             <a class="cert-media cert-document" href="assets/certifications/previews/iitb-programming-for-ml-certificate.webp" data-cert-preview="assets/certifications/previews/iitb-programming-for-ml-certificate.webp" data-preview-title="Programming for Machine Learning and Data Science certificate" data-certificate="assets/certifications/documents/iitb-programming-for-ml.pdf" aria-label="Enlarge certificate: Programming for Machine Learning and Data Science">
-              <img src="assets/certifications/previews/iitb-programming-for-ml-certificate.webp" width="1450" height="1025" loading="lazy" decoding="async" alt="">
+              <img src="assets/certifications/previews/iitb-programming-for-ml-certificate.webp" width="1450" height="1025" loading="lazy" decoding="async" alt="Programming for Machine Learning and Data Science certificate">
             </a>
             <div class="cert-body">
               <h4>Programming for Machine Learning and Data Science</h4>
               <p class="cert-meta">IIT Bombay · C-MInDS · <time datetime="2026-05-30">January–May 2026 · 6 credits</time></p>
               <p>Covers Python, data exploration, preprocessing, feature engineering and model evaluation.</p>
-              <p><strong>Profile relevance:</strong> Connects my programming background to reproducible ML experiments and notebooks.</p>
               <a class="cert-source" href="https://www.eo.iitb.ac.in/degree/epgd/ai-ds/IITB_ePGD_AI-DS_6DEC.pdf#page=7">Credential or course details</a>
               <div class="cert-actions">
                 <a class="cert-action" href="assets/certifications/documents/iitb-programming-for-ml.pdf" data-cert-preview="assets/certifications/previews/iitb-programming-for-ml-certificate.webp" data-preview-title="Programming for Machine Learning and Data Science certificate" data-certificate="assets/certifications/documents/iitb-programming-for-ml.pdf">View certificate</a>
@@ -945,13 +980,12 @@
         <ul class="card-grid cert-grid">
           <li class="cert-card">
             <a class="cert-media cert-document" href="assets/certifications/documents/nptel-statistics.webp" data-cert-preview="assets/certifications/documents/nptel-statistics.webp" data-preview-title="Foundational Maths for ML: Statistics certificate" data-certificate="assets/certifications/documents/nptel-statistics.webp" aria-label="Enlarge certificate: Foundational Maths for ML: Statistics">
-              <img src="assets/certifications/documents/nptel-statistics.webp" width="1280" height="905" loading="lazy" decoding="async" alt="">
+              <img src="assets/certifications/documents/nptel-statistics.webp" width="1280" height="905" loading="lazy" decoding="async" alt="Foundational Maths for ML: Statistics certificate">
             </a>
             <div class="cert-body">
               <h4>Foundational Maths for ML: Statistics</h4>
               <p class="cert-meta">NPTEL+ · <time datetime="2026-06-07">6–7 June 2026</time></p>
               <p>A workshop on probability, parameter estimation and statistical ideas used in machine learning.</p>
-              <p><strong>Profile relevance:</strong> Supports more careful interpretation of data, estimates and uncertainty in model results.</p>
               <a class="cert-source" href="https://archive-elearn.nptel.ac.in/shop/c-minds-iit-bombay/foundational-maths-for-ml-statistics/">Credential or course details</a>
               <div class="cert-actions">
                 <a class="cert-action" href="assets/certifications/documents/nptel-statistics.webp" data-cert-preview="assets/certifications/documents/nptel-statistics.webp" data-preview-title="Foundational Maths for ML: Statistics certificate" data-certificate="assets/certifications/documents/nptel-statistics.webp">View certificate</a>
@@ -961,13 +995,12 @@
           </li>
           <li class="cert-card">
             <a class="cert-media cert-document" href="assets/certifications/documents/nptel-optimization.webp" data-cert-preview="assets/certifications/documents/nptel-optimization.webp" data-preview-title="Foundational Maths for ML: Optimization certificate" data-certificate="assets/certifications/documents/nptel-optimization.webp" aria-label="Enlarge certificate: Foundational Maths for ML: Optimization">
-              <img src="assets/certifications/documents/nptel-optimization.webp" width="1280" height="905" loading="lazy" decoding="async" alt="">
+              <img src="assets/certifications/documents/nptel-optimization.webp" width="1280" height="905" loading="lazy" decoding="async" alt="Foundational Maths for ML: Optimization certificate">
             </a>
             <div class="cert-body">
               <h4>Foundational Maths for ML: Optimization</h4>
               <p class="cert-meta">NPTEL+ · <time datetime="2026-04-12">11–12 April 2026</time></p>
               <p>A workshop on convex optimization and duality, with applications to regression and support vector machines.</p>
-              <p><strong>Profile relevance:</strong> Adds mathematical context to the model tuning and kernel comparisons in my classification work.</p>
               <a class="cert-source" href="https://archive-elearn.nptel.ac.in/shop/completed-courses/short-term-programs-completed/foundational-maths-for-ml-optimization/">Credential or course details</a>
               <div class="cert-actions">
                 <a class="cert-action" href="assets/certifications/documents/nptel-optimization.webp" data-cert-preview="assets/certifications/documents/nptel-optimization.webp" data-preview-title="Foundational Maths for ML: Optimization certificate" data-certificate="assets/certifications/documents/nptel-optimization.webp">View certificate</a>
@@ -977,13 +1010,12 @@
           </li>
           <li class="cert-card">
             <a class="cert-media cert-document" href="assets/certifications/documents/iitm-ai-ml-python.webp" data-cert-preview="assets/certifications/documents/iitm-ai-ml-python.webp" data-preview-title="AI/ML using Python certificate" data-certificate="assets/certifications/documents/iitm-ai-ml-python.webp" aria-label="Enlarge certificate: AI/ML using Python">
-              <img src="assets/certifications/documents/iitm-ai-ml-python.webp" width="1280" height="903" loading="lazy" decoding="async" alt="">
+              <img src="assets/certifications/documents/iitm-ai-ml-python.webp" width="1280" height="903" loading="lazy" decoding="async" alt="AI/ML using Python certificate">
             </a>
             <div class="cert-body">
               <h4>AI/ML using Python</h4>
               <p class="cert-meta">IITM Pravartak · SWAYAM Plus · <time datetime="2026-03-01">March 2026</time></p>
               <p>Introduces Python for data science, data visualization and applied AI and ML workflows.</p>
-              <p><strong>Profile relevance:</strong> Supports hands-on Python experimentation alongside my platform and automation work.</p>
               <a class="cert-source" href="https://swayamplus.education.gov.in/courses/ai-ml-using-python">Credential or course details</a>
               <div class="cert-actions">
                 <a class="cert-action" href="assets/certifications/documents/iitm-ai-ml-python.webp" data-cert-preview="assets/certifications/documents/iitm-ai-ml-python.webp" data-preview-title="AI/ML using Python certificate" data-certificate="assets/certifications/documents/iitm-ai-ml-python.webp">View certificate</a>
@@ -993,13 +1025,12 @@
           </li>
           <li class="cert-card">
             <a class="cert-media cert-document" href="assets/certifications/previews/deeplearning-ai-genai-everyone-certificate.webp" data-cert-preview="assets/certifications/previews/deeplearning-ai-genai-everyone-certificate.webp" data-preview-title="Generative AI for Everyone certificate" data-certificate="assets/certifications/documents/deeplearning-ai-genai-everyone.pdf" aria-label="Enlarge certificate: Generative AI for Everyone">
-              <img src="assets/certifications/previews/deeplearning-ai-genai-everyone-certificate.webp" width="902" height="698" loading="lazy" decoding="async" alt="">
+              <img src="assets/certifications/previews/deeplearning-ai-genai-everyone-certificate.webp" width="902" height="698" loading="lazy" decoding="async" alt="Generative AI for Everyone certificate">
             </a>
             <div class="cert-body">
               <h4>Generative AI for Everyone</h4>
               <p class="cert-meta">DeepLearning.AI · Coursera · <time datetime="2026-01-14">14 January 2026</time></p>
               <p>Introduces generative AI use cases, limitations and its impact on work and society.</p>
-              <p><strong>Profile relevance:</strong> Helps me explain AI opportunities and practical limitations to stakeholders.</p>
               <a class="cert-source" href="https://www.deeplearning.ai/courses/generative-ai-for-everyone">Credential or course details</a>
               <div class="cert-actions">
                 <a class="cert-action" href="assets/certifications/documents/deeplearning-ai-genai-everyone.pdf" data-cert-preview="assets/certifications/previews/deeplearning-ai-genai-everyone-certificate.webp" data-preview-title="Generative AI for Everyone certificate" data-certificate="assets/certifications/documents/deeplearning-ai-genai-everyone.pdf">View certificate</a>
@@ -1010,13 +1041,12 @@
           </li>
           <li class="cert-card">
             <a class="cert-media cert-document" href="assets/certifications/previews/umd-ai-career-empowerment-certificate.webp" data-cert-preview="assets/certifications/previews/umd-ai-career-empowerment-certificate.webp" data-preview-title="AI and Career Empowerment certificate" data-certificate="assets/certifications/documents/umd-ai-career-empowerment.pdf" aria-label="Enlarge certificate: AI and Career Empowerment">
-              <img src="assets/certifications/previews/umd-ai-career-empowerment-certificate.webp" width="1063" height="817" loading="lazy" decoding="async" alt="">
+              <img src="assets/certifications/previews/umd-ai-career-empowerment-certificate.webp" width="1063" height="817" loading="lazy" decoding="async" alt="AI and Career Empowerment certificate">
             </a>
             <div class="cert-body">
               <h4>AI and Career Empowerment</h4>
               <p class="cert-meta">University of Maryland · Robert H. Smith School of Business · <time datetime="2025-09-17">17 September 2025</time></p>
               <p>A non-credit course that explores how AI is changing business functions and career opportunities.</p>
-              <p><strong>Profile relevance:</strong> Adds a business and workforce perspective to my technical AI and engineering background.</p>
               <a class="cert-source" href="https://www.rhsmith.umd.edu/programs/executive-education/learning-opportunities-individuals/free-online-certificate-artificial-intelligence-and-career-empowerment">Credential or course details</a>
               <div class="cert-actions">
                 <a class="cert-action" href="assets/certifications/documents/umd-ai-career-empowerment.pdf" data-cert-preview="assets/certifications/previews/umd-ai-career-empowerment-certificate.webp" data-preview-title="AI and Career Empowerment certificate" data-certificate="assets/certifications/documents/umd-ai-career-empowerment.pdf">View certificate</a>
@@ -1030,44 +1060,13 @@
         <h3 id="cert-title-itil-v3">ITIL v3 (2011 edition)</h3>
         <ul class="card-grid cert-grid">
           <li class="cert-card">
-            <a class="cert-media cert-document" href="assets/certifications/documents/itil-v3-service-transition.webp" data-cert-preview="assets/certifications/documents/itil-v3-service-transition.webp" data-preview-title="ITIL Intermediate · Service Transition certificate" data-certificate="assets/certifications/documents/itil-v3-service-transition.webp" aria-label="Enlarge certificate: ITIL Intermediate · Service Transition">
-              <img src="assets/certifications/documents/itil-v3-service-transition.webp" width="1155" height="1604" loading="lazy" decoding="async" alt="">
-            </a>
-            <div class="cert-body">
-              <h4>ITIL Intermediate · Service Transition</h4>
-              <p class="cert-meta">AXELOS / APMG International · <time datetime="2015-01-09">9 January 2015</time></p>
-              <p>Covers change management, release and deployment management, and validation of new or changed services.</p>
-              <p><strong>Profile relevance:</strong> Supports my work on release readiness, rollout coordination, and production handovers.</p>
-              <div class="cert-actions">
-                <a class="cert-action" href="assets/certifications/documents/itil-v3-service-transition.webp" data-cert-preview="assets/certifications/documents/itil-v3-service-transition.webp" data-preview-title="ITIL Intermediate · Service Transition certificate" data-certificate="assets/certifications/documents/itil-v3-service-transition.webp">View certificate</a>
-                <a class="cert-action primary" href="assets/certifications/documents/itil-v3-service-transition.webp" download>Download certificate</a>
-              </div>
-            </div>
-          </li>
-          <li class="cert-card">
-            <a class="cert-media cert-document" href="assets/certifications/documents/itil-v3-service-operation.webp" data-cert-preview="assets/certifications/documents/itil-v3-service-operation.webp" data-preview-title="ITIL Intermediate · Service Operation certificate" data-certificate="assets/certifications/documents/itil-v3-service-operation.webp" aria-label="Enlarge certificate: ITIL Intermediate · Service Operation">
-              <img src="assets/certifications/documents/itil-v3-service-operation.webp" width="1144" height="1609" loading="lazy" decoding="async" alt="">
-            </a>
-            <div class="cert-body">
-              <h4>ITIL Intermediate · Service Operation</h4>
-              <p class="cert-meta">AXELOS / APMG International · <time datetime="2014-10-14">14 October 2014</time></p>
-              <p>Covers incident, problem, event, and request management for live IT services.</p>
-              <p><strong>Profile relevance:</strong> Supports my work on incident response, production support, and service reliability.</p>
-              <div class="cert-actions">
-                <a class="cert-action" href="assets/certifications/documents/itil-v3-service-operation.webp" data-cert-preview="assets/certifications/documents/itil-v3-service-operation.webp" data-preview-title="ITIL Intermediate · Service Operation certificate" data-certificate="assets/certifications/documents/itil-v3-service-operation.webp">View certificate</a>
-                <a class="cert-action primary" href="assets/certifications/documents/itil-v3-service-operation.webp" download>Download certificate</a>
-              </div>
-            </div>
-          </li>
-          <li class="cert-card">
             <a class="cert-media cert-document" href="assets/certifications/documents/itil-v3-service-design.webp" data-cert-preview="assets/certifications/documents/itil-v3-service-design.webp" data-preview-title="ITIL Intermediate · Service Design certificate" data-certificate="assets/certifications/documents/itil-v3-service-design.webp" aria-label="Enlarge certificate: ITIL Intermediate · Service Design">
-              <img src="assets/certifications/documents/itil-v3-service-design.webp" width="1138" height="1594" loading="lazy" decoding="async" alt="">
+              <img src="assets/certifications/documents/itil-v3-service-design.webp" width="1138" height="1594" loading="lazy" decoding="async" alt="ITIL Intermediate · Service Design certificate">
             </a>
             <div class="cert-body">
               <h4>ITIL Intermediate · Service Design</h4>
               <p class="cert-meta">AXELOS / APMG International · <time datetime="2014-12-29">29 December 2014</time></p>
               <p>Covers how IT services are designed to meet availability, capacity, continuity, and service-level needs.</p>
-              <p><strong>Profile relevance:</strong> Supports reliability planning for services before they enter production.</p>
               <div class="cert-actions">
                 <a class="cert-action" href="assets/certifications/documents/itil-v3-service-design.webp" data-cert-preview="assets/certifications/documents/itil-v3-service-design.webp" data-preview-title="ITIL Intermediate · Service Design certificate" data-certificate="assets/certifications/documents/itil-v3-service-design.webp">View certificate</a>
                 <a class="cert-action primary" href="assets/certifications/documents/itil-v3-service-design.webp" download>Download certificate</a>
@@ -1076,13 +1075,12 @@
           </li>
           <li class="cert-card">
             <a class="cert-media cert-document" href="assets/certifications/documents/itil-v3-service-strategy.webp" data-cert-preview="assets/certifications/documents/itil-v3-service-strategy.webp" data-preview-title="ITIL Intermediate · Service Strategy certificate" data-certificate="assets/certifications/documents/itil-v3-service-strategy.webp" aria-label="Enlarge certificate: ITIL Intermediate · Service Strategy">
-              <img src="assets/certifications/documents/itil-v3-service-strategy.webp" width="1139" height="1595" loading="lazy" decoding="async" alt="">
+              <img src="assets/certifications/documents/itil-v3-service-strategy.webp" width="1139" height="1595" loading="lazy" decoding="async" alt="ITIL Intermediate · Service Strategy certificate">
             </a>
             <div class="cert-body">
               <h4>ITIL Intermediate · Service Strategy</h4>
               <p class="cert-meta">AXELOS / APMG International · <time datetime="2014-12-12">12 December 2014</time></p>
               <p>Covers how IT services are defined and aligned with business needs.</p>
-              <p><strong>Profile relevance:</strong> Connects platform and service decisions with operational priorities.</p>
               <div class="cert-actions">
                 <a class="cert-action" href="assets/certifications/documents/itil-v3-service-strategy.webp" data-cert-preview="assets/certifications/documents/itil-v3-service-strategy.webp" data-preview-title="ITIL Intermediate · Service Strategy certificate" data-certificate="assets/certifications/documents/itil-v3-service-strategy.webp">View certificate</a>
                 <a class="cert-action primary" href="assets/certifications/documents/itil-v3-service-strategy.webp" download>Download certificate</a>
@@ -1091,13 +1089,12 @@
           </li>
           <li class="cert-card">
             <a class="cert-media cert-document" href="assets/certifications/documents/itil-v3-foundation.webp" data-cert-preview="assets/certifications/documents/itil-v3-foundation.webp" data-preview-title="ITIL Foundation certificate" data-certificate="assets/certifications/documents/itil-v3-foundation.webp" aria-label="Enlarge certificate: ITIL Foundation">
-              <img src="assets/certifications/documents/itil-v3-foundation.webp" width="1144" height="1617" loading="lazy" decoding="async" alt="">
+              <img src="assets/certifications/documents/itil-v3-foundation.webp" width="1144" height="1617" loading="lazy" decoding="async" alt="ITIL Foundation certificate">
             </a>
             <div class="cert-body">
               <h4>ITIL Foundation</h4>
               <p class="cert-meta">AXELOS / APMG International · <time datetime="2014-08-01">1 August 2014</time></p>
               <p>Introduces the ITIL service lifecycle, core service management processes, and terminology.</p>
-              <p><strong>Profile relevance:</strong> Provides a shared vocabulary for working with release, operations, and support teams.</p>
               <div class="cert-actions">
                 <a class="cert-action" href="assets/certifications/documents/itil-v3-foundation.webp" data-cert-preview="assets/certifications/documents/itil-v3-foundation.webp" data-preview-title="ITIL Foundation certificate" data-certificate="assets/certifications/documents/itil-v3-foundation.webp">View certificate</a>
                 <a class="cert-action primary" href="assets/certifications/documents/itil-v3-foundation.webp" download>Download certificate</a>
@@ -1111,13 +1108,12 @@
         <ul class="card-grid cert-grid">
           <li class="cert-card">
             <a class="cert-media cert-document" href="assets/certifications/documents/exin-information-security-foundation.webp" data-cert-preview="assets/certifications/documents/exin-information-security-foundation.webp" data-preview-title="Information Security Foundation certificate" data-certificate="assets/certifications/documents/exin-information-security-foundation.webp" aria-label="Enlarge certificate: Information Security Foundation">
-              <img src="assets/certifications/documents/exin-information-security-foundation.webp" width="1100" height="1630" loading="lazy" decoding="async" alt="">
+              <img src="assets/certifications/documents/exin-information-security-foundation.webp" width="1100" height="1630" loading="lazy" decoding="async" alt="Information Security Foundation certificate">
             </a>
             <div class="cert-body">
               <h4>Information Security Foundation</h4>
               <p class="cert-meta">EXIN · ISO/IEC 27002 · <time datetime="2014-08-20">20 August 2014</time></p>
               <p>Covers fundamental information security practices and controls based on ISO/IEC 27002.</p>
-              <p><strong>Profile relevance:</strong> Supports my work on risk and security in enterprise healthcare operations.</p>
               <div class="cert-actions">
                 <a class="cert-action" href="assets/certifications/documents/exin-information-security-foundation.webp" data-cert-preview="assets/certifications/documents/exin-information-security-foundation.webp" data-preview-title="Information Security Foundation certificate" data-certificate="assets/certifications/documents/exin-information-security-foundation.webp">View certificate</a>
                 <a class="cert-action primary" href="assets/certifications/documents/exin-information-security-foundation.webp" download>Download certificate</a>
@@ -1134,14 +1130,6 @@
               <h4>B.E. (Hons.) in Electronics &amp; Communication Engineering</h4>
               <p class="cert-meta">MCKV Institute of Engineering · Vidyasagar University</p>
               <p>First Class · 1999–2003</p>
-              <div class="cert-actions">
-                <a class="cert-action" href="assets/certifications/documents/be-hons-degree-certificate.pdf" target="_blank" rel="noopener">View degree certificate</a>
-                <a class="cert-action primary" href="assets/certifications/documents/be-hons-degree-certificate.pdf" download>Download PDF</a>
-              </div>
-              <details class="academic-records">
-                <summary>Additional academic records</summary>
-                <a class="cert-action" href="assets/certifications/documents/be-hons-semester-marksheets.pdf" download>Download semester marksheets (PDF)</a>
-              </details>
             </div>
           </li>
           <li class="cert-card">
@@ -1156,7 +1144,7 @@
           </li>
         </ul>
       </section>
-      <dialog id="cert-preview" aria-labelledby="cert-preview-title">
+      </details><dialog id="cert-preview" aria-labelledby="cert-preview-title">
         <div class="cert-preview-inner">
           <div class="cert-preview-top">
             <h3 id="cert-preview-title">Credential preview</h3>
@@ -1169,6 +1157,8 @@
         </div>
       </dialog>
     </div>
+
+
 
     <div class="view subpage" id="contact" tabindex="-1" aria-labelledby="contact-title">
       <h2 id="contact-title">Contact</h2>
@@ -1206,7 +1196,7 @@
             </a>
           </li>
           <li>
-            <a class="contact-channel" href="Anirban_Bhaduri_CV.pdf?v=341b206e9b" download="Anirban_Bhaduri_CV.pdf">
+            <a class="contact-channel" href="Anirban_Bhaduri_CV.pdf?v=13853f46ec" download="Anirban_Bhaduri_CV.pdf">
               <span><strong>Download CV</strong><small>PDF · 2 pages</small></span>
               <span class="contact-arrow" aria-hidden="true">↓</span>
             </a>
@@ -1215,115 +1205,6 @@
       </div>
     </div>
 
-    <div class="view" id="home" tabindex="-1">
-      <section class="home-intro" aria-labelledby="home-intro-title">
-        <h2 id="home-intro-title">Production releases at enterprise scale</h2>
-        <div class="home-rollout">
-          <strong>12×</strong>
-          <div>
-            <span>Concurrent rollout capacity</span>
-            <small>From 1 to 12 rollouts per engineer</small>
-            <a class="home-case-link home-arrow-link" href="projects/mass-deployment/index.html"><span class="home-link-chevron" aria-hidden="true"></span>Read the case study</a>
-          </div>
-        </div>
-        <div class="home-intro-copy">
-          <p class="home-lead">I lead enterprise healthcare software releases across Oracle Cloud Infrastructure (OCI) and on-premises environments. My work focuses on parallel rollouts, production readiness, and reliability through automated checks and clearer reporting.</p>
-          <div class="home-actions">
-            <a class="portfolio-button portfolio-button-primary" href="#projects">View Projects</a>
-            <a class="portfolio-button" href="Anirban_Bhaduri_CV.pdf?v=341b206e9b" download="Anirban_Bhaduri_CV.pdf">Download CV <span>PDF</span></a>
-          </div>
-        </div>
-        <ul class="home-impact" aria-label="Additional career impact">
-          <li>
-            <strong>60+</strong><div><span>Live client environments</span><small>Supported by the Soarian Financials program</small></div>
-          </li>
-          <li>
-            <strong>750+</strong> <div><span>Client and development issues I handled</span><small>Jun 2025 – May 2026 · About 34% of the team’s total support issues</small></div>
-          </li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="home-work-title">
-        <h2 id="home-work-title">Selected work</h2>
-        <article class="home-paper" aria-labelledby="home-paper-title">
-          <div>
-            <h3 id="home-paper-title">Deployment Intelligence v1.0</h3>
-            <p>A published architecture for assessing release readiness before cutover.</p>
-          </div>
-          <a class="home-arrow-link home-paper-action" href="#white-papers"><span class="home-link-chevron" aria-hidden="true"></span>View white paper</a>
-        </article>
-        <ul class="card-grid home-projects" aria-label="Machine learning projects">
-          <li class="card">
-            <h3>Diabetes Progression Modelling</h3>
-            <p>Compared nine regression configurations on 442 records using nested cross-validation. The selected linear Lasso retained nine of ten predictors.</p>
-            <a href="projects/diabetes-progression-modelling/index.html">Explore the diabetes project</a>
-          </li>
-          <li class="card">
-            <h3>Rice Variety Classification</h3>
-            <p>Removing a highly correlated feature changed the logistic regression coefficients while mean validation accuracy held at 93.11% to two decimal places.</p>
-            <a href="projects/rice-variety-classification/index.html">Explore the rice project</a>
-          </li>
-        </ul>
-        <p class="home-projects-link"><a class="home-arrow-link" href="#projects"><span class="home-link-chevron" aria-hidden="true"></span>View all projects</a></p>
-      </section>
-
-      <section aria-labelledby="home-experience-title">
-        <h2 id="home-experience-title">Career overview</h2>
-        <ol class="home-timeline">
-          <li>
-            <div class="row">
-              <h3>Oracle <span class="role">· Senior System Engineer (Technical Lead)</span></h3>
-              <span class="date">Oct 2023 – Present</span>
-            </div>
-            <ul class="details">
-              <li>Lead Soarian Financials releases through general availability and coordinate OCI rollout readiness and post-release stabilization.</li>
-              <li>Scaled rollout capacity with parallel jobs, standardized playbooks, and automated smoke tests.</li>
-              <li>Built the live rollout dashboard and reporting portal that replaced manual checks and sped up failure reporting and triage.</li>
-            </ul>
-          </li>
-          <li>
-            <div class="row">
-              <h3>Cerner Corporation <span class="role">· Lead System Engineer (Team Lead)</span></h3>
-              <span class="date">Feb 2015 – Sep 2023</span>
-            </div>
-            <p>Set Soarian Financials release priorities, led production cutovers, and automated recurring tasks.</p>
-          </li>
-          <li>
-            <div class="row">
-              <h3>Siemens <span class="role">· Associate Consultant</span></h3>
-              <span class="date">Aug 2011 – Jan 2015</span>
-            </div>
-            <p>Supported Soarian healthcare infrastructure, release validation, and post-release operations.</p>
-          </li>
-        </ol>
-        <p class="home-experience-link"><a class="home-arrow-link" href="#experience"><span class="home-link-chevron" aria-hidden="true"></span>View full experience</a></p>
-      </section>
-
-      <section aria-labelledby="home-education-title">
-        <h2 id="home-education-title">Education</h2>
-        <div class="home-education">
-          <div>
-            <h3>IIT Bombay</h3>
-            <p>Executive Post-Graduate Diploma in Artificial Intelligence and Data Science · In progress</p>
-          </div>
-          <a href="#certifications">View certifications</a>
-        </div>
-        <div class="home-education">
-          <div>
-            <h3>MCKV Institute of Engineering · Vidyasagar University</h3>
-            <p>B.E. (Hons.) in Electronics &amp; Communication Engineering · First Class · 1999 – 2003</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="home-case-study" aria-labelledby="home-case-title">
-        <div>
-          <h2 id="home-case-title">Mass Deployment</h2>
-          <p>Parallel healthcare rollouts with client-level failure isolation.</p>
-        </div>
-        <a class="home-arrow-link" href="projects/mass-deployment/index.html"><span class="home-link-chevron" aria-hidden="true"></span>Read the case study</a>
-      </section>
-    </div>
   </main>
   <footer class="site-footer">
     <div class="wrap"><p class="portfolio-credit">© Anirban Bhaduri</p></div>
