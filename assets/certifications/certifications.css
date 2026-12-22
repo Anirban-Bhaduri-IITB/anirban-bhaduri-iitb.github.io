@@ -136,3 +136,18 @@
 @media (prefers-reduced-motion:reduce) {
   .cert-group.revealing .cert-card, #cert-preview[open] { animation:none; }
 }
+
+
+#cert-group-academic .academic-institute {
+  display:flex; align-items:center; gap:.65rem;
+}
+#cert-group-academic .academic-institute img {
+  display:block; width:2.6rem; height:auto; flex:none;
+}
+#cert-group-academic .academic-records {
+  margin-top:.2rem; border-top:1px solid var(--line); padding-top:.45rem;
+}
+#cert-group-academic .academic-records summary {
+  min-height:2.75rem; padding:.6rem 0; color:var(--teal); font-weight:650; cursor:pointer;
+}
+#cert-group-academic .academic-records .cert-action { margin:.15rem 0 .3rem; }
