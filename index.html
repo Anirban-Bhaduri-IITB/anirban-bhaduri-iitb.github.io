@@ -276,7 +276,6 @@
       border-radius:50%; background:var(--teal); content:"";
     }
     #home .home-timeline :is(p, .details) { margin:.35rem 0 0; }
-    #home .home-experience-link { margin:1.1rem 0 0 1.45rem; }
     #home .home-experience-link a { font-weight:650; }
     #home .home-case-study {
       display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center;
@@ -293,7 +292,7 @@
       background:#f8fbfa;
     }
     #home .home-paper p { margin:.32rem 0 0; }
-    #home .home-projects-link { margin:.75rem 0 0; }
+    #home :is(.home-projects-link, .home-experience-link) { margin:.75rem 0 0; }
     #home .home-paper a, #home .home-projects-link a { font-weight:650; }
     #home .home-projects { grid-template-columns:repeat(2,minmax(0,1fr)); margin:.75rem 0 0; }
     #home .home-projects .card {
