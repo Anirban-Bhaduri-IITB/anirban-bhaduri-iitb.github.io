@@ -88,12 +88,12 @@
       <h2 id="results-title">Evaluation results</h2>
       <p>The team chose Random Forest based on macro-F1 before testing it on 721 separate frames containing 46,144 grid cells.</p>
       <ul class="metrics" aria-label="Random Forest and always-background results">
-        <li><strong>0.530 vs 0.083</strong> Macro-F1</li>
+        <li><strong>0.530 vs 0.083</strong> Macro-F1 (equal weight for every class)</li>
         <li><strong>62.66% vs 0.00%</strong> Team-cell recall (correct team)</li>
         <li><strong>81.99% vs 83.45%</strong> Overall cell accuracy</li>
       </ul>
       <p>Accuracy favors the always-background baseline because background accounts for 38,509 of 46,144 cells, even though the baseline misses every team cell.</p>
-      <p>Macro-F1 weights each of the 11 classes equally. Team-cell recall is the share of actual team cells assigned the correct team: 4,784 of 7,635 for Random Forest. If any team prediction counts as detecting a team cell, recall is 80.89% for Random Forest and 0.00% for the baseline.</p>
+      <p>Team-cell recall is the share of actual team cells assigned the correct team: 4,784 of 7,635 for Random Forest. If any team prediction counts as detecting a team cell, recall is 80.89% for Random Forest and 0.00% for the baseline.</p>
       <details class="recall-details">
         <summary>View recall by class</summary>
         <table>

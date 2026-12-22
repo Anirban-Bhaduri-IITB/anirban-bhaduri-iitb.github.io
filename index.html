@@ -467,7 +467,7 @@
       <a href="#white-papers">White Papers</a>
       <a href="#certifications">Certifications</a>
       <a href="#contact">Contact</a>
-      <a href="#download-cv">Download CV</a>
+      <a href="Anirban_Bhaduri_CV.pdf?v=13853f46ec" download="Anirban_Bhaduri_CV.pdf">Download CV</a>
     </div>
   </nav>
 
@@ -505,6 +505,7 @@
         </div>
         <div class="home-actions">
           <a class="portfolio-button" href="#projects">View Projects</a>
+          <a class="portfolio-button" href="Anirban_Bhaduri_CV.pdf?v=13853f46ec" download="Anirban_Bhaduri_CV.pdf">Download CV <span>PDF</span></a>
         </div>
       </section>
 
@@ -520,12 +521,12 @@
         <ul class="card-grid home-projects" aria-label="Machine learning projects">
           <li class="card">
             <h3>Offline Wikipedia RAG</h3>
-            <p>In a 500-question test, the system found text from the expected article for 90.2% of questions. On 175 questions that asked it to name a subject from a description, 93 answers (53.1%) included an expected name. Median response time on the test Mac was 1.61 seconds.</p>
+            <p>The expected article reached the model for 90.2% of all 500 questions. On the 175 questions that asked it to name a subject, it retrieved the expected article for 148 (84.6%) and produced an answer containing an expected name for 93 (53.1%). Of the 82 answers that missed the name match, 55 had the expected article in the prompt. Median response time on the benchmark Mac was 1.61 seconds.</p>
             <a href="projects/offline-wikipedia-rag/index.html">Explore the RAG project</a>
           </li>
           <li class="card">
             <h3>IPL Jersey Identification</h3>
-            <p>I led the team and built the submitted code. The Random Forest scored <strong>0.530 macro-F1</strong> across 721 test frames, compared with 0.083 for always predicting background.</p>
+            <p>I led the team and built the submitted code. The Random Forest scored <strong>0.530 macro-F1</strong> (equal weight for every class) on 721 test frames. Always predicting background scored 0.083.</p>
             <a href="projects/ipl-jersey-identification/index.html">Explore the IPL project</a>
           </li>
         </ul>
@@ -555,7 +556,6 @@
       <div class="experience-intro">
         <div>
           <p>More than two decades in infrastructure and software delivery, with a focus on Soarian Financials release leadership, production reliability, and Oracle Cloud Infrastructure.</p>
-          <a class="portfolio-button" href="Anirban_Bhaduri_CV.pdf?v=13853f46ec" download="Anirban_Bhaduri_CV.pdf">Download CV <span>PDF</span></a>
         </div>
       </div>
 
@@ -767,7 +767,7 @@
         </li>
         <li class="card project-linked-card">
           <h3><a class="project-detail-link" href="projects/offline-wikipedia-rag/index.html">Offline Wikipedia RAG</a></h3>
-          <p>Coordinated team planning and built an offline Wikipedia Q&amp;A system with resumable indexing and passage citations. In a 500-question test, the system found text from the expected article for 90.2% of questions. On 175 questions that asked it to name a subject from a description, 93 answers (53.1%) included an expected name.</p>
+          <p>Coordinated team planning and built an offline Wikipedia Q&amp;A system with resumable indexing and passage citations. The expected article reached the model for 90.2% of all 500 questions. On the 175 questions that asked it to name a subject, it retrieved the expected article for 148 (84.6%) and produced an answer containing an expected name for 93 (53.1%). Of the 82 answers that missed the name match, 55 had the expected article in the prompt.</p>
           <div class="project-actions">
             <a class="portfolio-button portfolio-button-primary" href="projects/offline-wikipedia-rag/index.html">View project<span class="link-context"> — Offline Wikipedia RAG</span></a>
             <a class="project-repo" href="https://github.com/Anirban-Bhaduri-IITB/IITB-DL_Offline_RAG">GitHub<span class="link-context"> repository for Offline Wikipedia RAG</span></a>
@@ -783,7 +783,7 @@
         </li>
         <li class="card project-linked-card">
           <h3><a class="project-detail-link" href="projects/ipl-jersey-identification/index.html">IPL Jersey Identification</a></h3>
-          <p>Led the IIT Bombay team and built the code used for the main submission. The Random Forest scored <strong>0.530 macro-F1</strong> across 721 test frames, compared with 0.083 for always predicting background.</p>
+          <p>Led the IIT Bombay team and built the code used for the main submission. The Random Forest scored <strong>0.530 macro-F1</strong> (equal weight for every class) on 721 test frames. Always predicting background scored 0.083.</p>
           <div class="project-actions">
             <a class="portfolio-button portfolio-button-primary" href="projects/ipl-jersey-identification/index.html">View project<span class="link-context"> — IPL Jersey Identification</span></a>
             <a class="project-repo" href="https://github.com/Anirban-Bhaduri-IITB/Image_classification_Project">GitHub<span class="link-context"> repository for IPL Jersey Identification</span></a>
@@ -1257,21 +1257,10 @@
               <span class="contact-arrow" aria-hidden="true">↗</span>
             </a>
           </li>
-          <li>
-            <a class="contact-channel" href="Anirban_Bhaduri_CV.pdf?v=13853f46ec" download="Anirban_Bhaduri_CV.pdf">
-              <span><strong>Download CV</strong><small>PDF · 2 pages</small></span>
-              <span class="contact-arrow" aria-hidden="true">↓</span>
-            </a>
-          </li>
         </ul>
       </div>
     </div>
 
-    <div class="view subpage" id="download-cv" tabindex="-1" aria-labelledby="download-cv-title">
-      <h2 id="download-cv-title">Download CV</h2>
-      <p>PDF · 2 pages</p>
-      <a class="portfolio-button portfolio-button-primary" href="Anirban_Bhaduri_CV.pdf?v=13853f46ec" download="Anirban_Bhaduri_CV.pdf">Download PDF</a>
-    </div>
   </main>
   <footer class="site-footer">
     <div class="wrap"><p class="portfolio-credit">© Anirban Bhaduri</p></div>
@@ -1279,7 +1268,7 @@
   <script>
     const navigation = document.querySelector(".site-nav");
     const banner = document.querySelector("body > header");
-    const links = Array.from(navigation.querySelectorAll("a"));
+    const links = Array.from(navigation.querySelectorAll('a[href^="#"]'));
     const homeTitle = document.title;
 
     function updateViewScrollMargin() {

@@ -85,13 +85,13 @@
       <ul class="metrics" aria-label="Results from the project">
         <li><strong>5.67 million</strong> indexed passages across eight shards</li>
         <li><strong>90.2%</strong> of the 500 test questions retrieved text from the expected article</li>
-        <li><strong>1.61 seconds</strong> median response time on the test Mac</li>
+        <li><strong>1.61 seconds</strong> median response time on the benchmark Mac</li>
       </ul>
       <h3>From article retrieval to naming the subject</h3>
-      <p>The expected article reached the model’s input for <strong>451 of 500 questions (90.2%)</strong>. On the same 175 questions used to score naming answers, the expected article reached the input for <strong>148 (84.6%)</strong> and the answer included an expected name for <strong>93 (53.1%)</strong>. The automated match can miss legitimate variants or accept an answer that mentions the expected term.</p>
-      <p>Of the 82 naming answers that missed the match, 27 lacked the expected article and 55 had it. The saved traces show several patterns. The expected <em>Nadja</em> article was missing in Q170. The correct album was in the input in Q200, and the model answered “album.” In Q186, “Mahoning Valley” missed the reference label “Mahoning Valley (geographic).”</p>
+      <p>The expected article reached the model’s input for <strong>451 of 500 questions (90.2%)</strong>. The naming score covers a smaller set of 175 questions. On that same set, the expected article reached the input for <strong>148 questions (84.6%)</strong>, and the generated answer included an expected name for <strong>93 (53.1%)</strong>.</p>
+      <p>Of the 82 naming answers that missed the match, 27 lacked the expected article and 55 had it. Getting the right article into the prompt did not guarantee that the model would name the subject or that its wording would match the reference. The saved traces show why. The expected <em>Nadja</em> article was missing in Q170. The correct album was in the input in Q200, and the model answered “album.” In Q186, “Mahoning Valley” missed the reference label “Mahoning Valley (geographic).” The automated check can also count an incorrect answer that happens to include an expected name.</p>
       <p><strong>Next step.</strong> Review the 82 unmatched answers against their saved prompts and reference labels to separate missing sources, answer errors, and valid name variants before changing the pipeline.</p>
-      <p class="context">The benchmark ran sequentially on a Mac with an 18-core CPU and a 32-core GPU, with application caches disabled. The run record does not specify which device handled inference. On 150 factual questions used during development, 104 answers (69.3%) included an expected term.</p>
+      <p class="context">The benchmark ran sequentially on a Mac with an 18-core CPU and a 32-core GPU, with application caches disabled. The run record does not identify the exact Mac model or specify which device handled inference. On 150 factual questions used during development, 104 answers (69.3%) included an expected term.</p>
       <p><a href="https://github.com/Anirban-Bhaduri-IITB/IITB-DL_Offline_RAG/blob/ef98c0cef31bd0b60c60904281eb09abbf624f9d/docs/hybrid_rag/rag_500_run/rag_500_results.json">Review the per-question results</a></p>
     </section>
 
