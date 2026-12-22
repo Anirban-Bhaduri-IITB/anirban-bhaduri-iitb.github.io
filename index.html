@@ -174,7 +174,6 @@
       border-top:3px solid #8bbdb5; background:#f7faf9;
       padding:clamp(1rem, 3vw, 1.45rem);
     }
-    #projects .card a { margin-top:auto; padding-top:.6rem; }
     .paper-feature {
       display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);
       overflow:hidden; border:1px solid var(--line); border-radius:1rem;
@@ -205,11 +204,18 @@
       .nav-links a { padding-inline:.6rem; }
       #projects .card-grid, .paper-feature { grid-template-columns:minmax(0,1fr); }
     }
-    #projects .project-linked-card { position:relative; }
+    #projects .project-linked-card { position:relative; isolation:isolate; }
     #projects .project-linked-card .project-detail-link { color:var(--navy); padding:0; text-underline-offset:.18em; }
     #projects .project-detail-link::after { position:absolute; inset:0; border-radius:.65rem; content:""; }
     #projects .project-detail-link:focus-visible::after { outline:2px solid var(--teal); outline-offset:3px; }
-    #projects .project-linked-card > a { position:relative; z-index:1; }
+    #projects .project-actions {
+      display:flex; flex-wrap:wrap; align-items:center; gap:.25rem 1.15rem; margin-top:auto; padding-top:.65rem;
+    }
+    #projects .project-actions a {
+      position:relative; display:inline-flex; align-items:center; margin:0; min-height:2.75rem;
+    }
+    #projects .project-actions a:focus-visible { outline-color:var(--navy); }
+    #projects .project-actions .project-repo { font-weight:550; }
     #home > section, #experience .experience-section { margin:clamp(1.65rem, 3.6vw, 2.5rem) 0 0; }
     .portfolio-button {
       display:inline-flex; align-items:center; justify-content:center; gap:.55rem;
@@ -256,7 +262,12 @@
     #home :is(.home-rollout,.home-impact) strong { color:var(--teal); font-size:clamp(1.5rem,4vw,2rem); line-height:1.1; }
     #home :is(.home-rollout,.home-impact) span { display:block; color:var(--navy); font-weight:650; line-height:1.32; }
     #home :is(.home-rollout,.home-impact) small { display:block; color:var(--muted); margin-top:.18rem; line-height:1.45; }
-    #home .home-case-link { display:inline-block; margin-top:.28rem; font-size:.88rem; font-weight:700; }
+    #home .home-arrow-link {
+      display:inline-flex; align-items:center; gap:.6rem; max-width:100%; min-height:2.75rem;
+      border-radius:.4rem; color:var(--teal); font-weight:650; text-decoration:none;
+    }
+    #home .home-arrow-link:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+    #home .home-case-link { margin-top:.28rem; font-size:.88rem; font-weight:700; }
     #home .home-timeline { margin:0 .3rem; border-left:1px solid var(--line); padding:0 0 0 1.15rem; list-style:none; }
     #home .home-timeline > li { position:relative; padding-bottom:1.05rem; }
     #home .home-timeline > li:last-child { padding-bottom:0; }
@@ -275,7 +286,7 @@
     }
     #home .home-case-study h2 { margin:0; padding:0; border:0; color:#fff; font-size:1.3rem; line-height:1.25; }
     #home .home-case-study p { margin:.3rem 0 0; max-width:55ch; font-size:.94rem; line-height:1.45; }
-    #home .home-case-study .paper-link { flex:none; font-size:.9rem; }
+    #home .home-case-study .home-arrow-link { color:#d3f5eb; font-size:.9rem; }
     #home .home-paper {
       display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:.35rem 1.2rem;
       margin-top:.75rem; padding:1rem 1.05rem; border:1px solid var(--line); border-radius:.65rem;
@@ -336,7 +347,49 @@
       display:grid; grid-template-columns:minmax(0, 1fr) minmax(14.5rem, .54fr);
       align-items:start; gap:clamp(1.05rem, 2.7vw, 1.8rem); margin-top:.95rem;
     }
-    #experience .experience-evidence > p:first-child { margin:0 0 .7rem; }
+    #experience .experience-role-heading + p { margin:.75rem 0 .4rem; }
+    #experience .role-highlights { margin:.45rem 0 .8rem; }
+    #experience .role-highlights li::marker { color:var(--teal); }
+    #experience .role-disclosure { border-top:1px solid var(--line); }
+    #experience .role-disclosure summary {
+      display:flex; align-items:center; gap:.6rem; width:fit-content; max-width:100%;
+      min-height:2.75rem; margin-top:.25rem; padding:.25rem .5rem .25rem 0;
+      border-radius:.4rem; list-style:none; color:var(--teal); font-weight:650; cursor:pointer;
+    }
+    #experience .role-disclosure summary::-webkit-details-marker { display:none; }
+    #experience .role-disclosure summary:focus-visible { outline:2px solid var(--teal); outline-offset:3px; }
+    #home .home-arrow-link .home-link-chevron,
+    #experience .role-toggle-icon {
+      display:grid; place-items:center; flex:none; width:1.9rem; height:1.9rem;
+      border:1px solid #83b8b1; border-radius:50%; background:#e4f3ef; color:var(--teal);
+    }
+    #home .home-arrow-link .home-link-chevron::before,
+    #experience .role-toggle-icon::before {
+      content:""; width:.51rem; height:.51rem;
+      border:solid currentColor; border-width:2px 2px 0 0;
+      transform:translateX(-.1rem) rotate(45deg);
+    }
+    #home .home-arrow-link:is(:hover, :focus-visible) .home-link-chevron,
+    #experience .role-disclosure[open] .role-toggle-icon,
+    #experience .role-disclosure summary:hover .role-toggle-icon,
+    #experience .role-disclosure summary:focus-visible .role-toggle-icon {
+      background:var(--teal); border-color:var(--teal); color:#fff;
+    }
+    #experience .role-disclosure[open] .role-toggle-icon::before {
+      transform:translateY(-.1rem) rotate(135deg);
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      #experience .role-toggle-icon::before { transition:transform .16s ease-out; }
+      #home .home-arrow-link .home-link-chevron,
+      #experience .role-toggle-icon { transition:background-color .16s, border-color .16s, color .16s; }
+    }
+    #experience .role-disclosure:not([open]) .open-label,
+    #experience .role-disclosure[open] .closed-label { display:none; }
+    #experience .role-disclosure .experience-role-layout { margin-top:.45rem; }
+    .link-context {
+      position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+      overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0;
+    }
     #experience .experience-evidence .details { margin-bottom:0; }
     #experience .experience-evidence .details li + li { margin-top:.5rem; }
     #experience .experience-footprint {
@@ -448,44 +501,52 @@
               </div>
               <span class="date">Oct 2023 – Present</span>
             </div>
-            <div class="experience-role-layout">
-              <div class="experience-evidence">
-                <p>I continued the Soarian Financials release program I led at Cerner. At Oracle, I lead cloud and on-premises releases and coordinate rollout readiness for mission-critical healthcare environments.</p>
-                <ul class="experience-metrics" aria-label="Operations scale">
-                  <li><strong>60+</strong><span>Live client environments</span><span>Supported by the Soarian Financials program</span></li>
-                  <li><strong>750+</strong> <span>Client and development issues I handled</span><span>Jun 2025 – May 2026 · About 34% of the team’s total support issues</span></li>
-                </ul>
-                <ul class="details">
-                  <li><strong>Release ownership.</strong> Lead releases through general availability. Verify rollout readiness and planned features, then stage and tag major-release components before the production cut.</li>
-                  <li><strong>Automation and rollout capacity.</strong> Increased concurrent rollout capacity from 1 to 12 per engineer using parallel release jobs, batch rollouts, standardized playbooks, and automated smoke tests.</li>
-                  <li><strong>Rollout visibility.</strong> Built a dashboard and reporting portal that became the standard across release teams. It replaced manual status checks and sped up failure reporting and triage.</li>
-                  <li><strong>Cloud operations.</strong> Oversee deployment readiness on OCI and contribute to cloud migrations. Coordinate pre-cutover checks and post-release stabilization with Development, QA, DevOps, Database, Platform, and Release Engineering.</li>
-                  <li><strong>Engineering enablement.</strong> Test automation in controlled environments, document release procedures, mentor engineers to lead production rollouts independently, and provide second-line support for major issues.</li>
-                </ul>
-                <p class="experience-footprint"><strong>OCI footprint.</strong> Compute, Block Volume, File Storage, Virtual Cloud Network, Load Balancer, and Monitoring.</p>
+            <p>I continued the Soarian Financials release program I led at Cerner. At Oracle, I lead cloud and on-premises releases and coordinate rollout readiness for mission-critical healthcare environments.</p>
+            <ul class="details role-highlights">
+              <li>Scaled concurrent rollouts from one to 12 per engineer.</li>
+              <li>Specified per-client failure handling so other updates could finish.</li>
+              <li>Built the reporting portal release teams adopted for status checks and failure triage.</li>
+            </ul>
+            <details class="role-disclosure">
+              <summary><span class="role-toggle-icon" aria-hidden="true"></span><span class="closed-label">View role details</span><span class="open-label">Hide role details</span><span class="link-context"> for Oracle</span></summary>
+              <div class="experience-role-layout">
+                <div class="experience-evidence">
+                  <ul class="experience-metrics" aria-label="Operations scale">
+                    <li><strong>60+</strong><span>Live client environments</span><span>Supported by the Soarian Financials program</span></li>
+                    <li><strong>750+</strong> <span>Client and development issues I handled</span><span>Jun 2025 – May 2026 · About 34% of the team’s total support issues</span></li>
+                  </ul>
+                  <ul class="details">
+                    <li><strong>Release ownership.</strong> Lead releases through general availability. Verify rollout readiness and planned features, then stage and tag major-release components before the production cut.</li>
+                    <li><strong>Automation and rollout capacity.</strong> Increased concurrent rollout capacity from 1 to 12 per engineer using parallel release jobs, batch rollouts, standardized playbooks, and automated smoke tests.</li>
+                    <li><strong>Rollout visibility.</strong> Built a dashboard and reporting portal that became the standard across release teams. It replaced manual status checks and sped up failure reporting and triage.</li>
+                    <li><strong>Cloud operations.</strong> Oversee deployment readiness on OCI and contribute to cloud migrations. Coordinate pre-cutover checks and post-release stabilization with Development, QA, DevOps, Database, Platform, and Release Engineering.</li>
+                    <li><strong>Engineering enablement.</strong> Test automation in controlled environments, document release procedures, mentor engineers to lead production rollouts independently, and provide second-line support for major issues.</li>
+                  </ul>
+                  <p class="experience-footprint"><strong>OCI footprint.</strong> Compute, Block Volume, File Storage, Virtual Cloud Network, Load Balancer, and Monitoring.</p>
+                </div>
+                <div class="experience-skills" role="group" aria-label="Oracle skills">
+                  <h5>Skills applied</h5>
+                  <dl>
+                    <div>
+                      <dt>Release engineering</dt>
+                      <dd><ul class="skill-tags"><li>GA releases</li><li>Release readiness</li><li>Parallel rollouts</li><li>Smoke-test automation</li></ul></dd>
+                    </div>
+                    <div>
+                      <dt>Cloud operations</dt>
+                      <dd><ul class="skill-tags"><li>Oracle Cloud Infrastructure</li><li>Cloud migration</li><li>Production stabilization</li><li>Incident response</li></ul></dd>
+                    </div>
+                    <div>
+                      <dt>Delivery tools</dt>
+                      <dd><ul class="skill-tags"><li>Jenkins</li><li>Groovy</li><li>PowerShell</li></ul></dd>
+                    </div>
+                    <div>
+                      <dt>Technical leadership</dt>
+                      <dd><ul class="skill-tags"><li>Cross-team delivery</li><li>Engineering mentoring</li><li>Operational playbooks</li></ul></dd>
+                    </div>
+                  </dl>
+                </div>
               </div>
-              <div class="experience-skills" role="group" aria-label="Oracle skills">
-                <h5>Skills applied</h5>
-                <dl>
-                  <div>
-                    <dt>Release engineering</dt>
-                    <dd><ul class="skill-tags"><li>GA releases</li><li>Release readiness</li><li>Parallel rollouts</li><li>Smoke-test automation</li></ul></dd>
-                  </div>
-                  <div>
-                    <dt>Cloud operations</dt>
-                    <dd><ul class="skill-tags"><li>Oracle Cloud Infrastructure</li><li>Cloud migration</li><li>Production stabilization</li><li>Incident response</li></ul></dd>
-                  </div>
-                  <div>
-                    <dt>Delivery tools</dt>
-                    <dd><ul class="skill-tags"><li>Jenkins</li><li>Groovy</li><li>PowerShell</li></ul></dd>
-                  </div>
-                  <div>
-                    <dt>Technical leadership</dt>
-                    <dd><ul class="skill-tags"><li>Cross-team delivery</li><li>Engineering mentoring</li><li>Operational playbooks</li></ul></dd>
-                  </div>
-                </dl>
-              </div>
-            </div>
+            </details>
           </li>
           <li class="experience-role">
             <div class="experience-role-heading">
@@ -495,34 +556,41 @@
               </div>
               <span class="date">Feb 2015 – Sep 2023</span>
             </div>
-            <div class="experience-role-layout">
-              <div class="experience-evidence">
-                <p>Led engineering delivery and production operations for Soarian Financials across cloud and on-premises environments, from release planning to production support.</p>
-                <ul class="details">
-                  <li><strong>Production cutovers.</strong> Led environment setup, server migrations, release validation, and production rollouts for healthcare systems operating under service-level agreements.</li>
-                  <li><strong>Reliability and client support.</strong> Managed high-availability client environments and coordinated incident response, post-release stabilization, and communications with clients and engineering teams.</li>
-                  <li><strong>Cross-functional delivery.</strong> Set release priorities and coordinated Agile planning across Development, QA, DevOps, Database, and Release Engineering.</li>
-                  <li><strong>Automation and team enablement.</strong> Automated recurring rollout tasks, standardized runbooks and handovers, and mentored engineers to lead production rollouts and support activities independently.</li>
-                </ul>
+            <p>Led engineering delivery and production operations for Soarian Financials across cloud and on-premises environments, from release planning to production support.</p>
+            <ul class="details role-highlights">
+              <li>Led Soarian Financials production cutovers and server migrations.</li>
+              <li>Standardized runbooks and mentored engineers to lead rollouts independently.</li>
+            </ul>
+            <details class="role-disclosure">
+              <summary><span class="role-toggle-icon" aria-hidden="true"></span><span class="closed-label">View role details</span><span class="open-label">Hide role details</span><span class="link-context"> for Cerner Corporation</span></summary>
+              <div class="experience-role-layout">
+                <div class="experience-evidence">
+                  <ul class="details">
+                    <li><strong>Production cutovers.</strong> Led environment setup, server migrations, release validation, and production rollouts for healthcare systems operating under service-level agreements.</li>
+                    <li><strong>Reliability and client support.</strong> Managed high-availability client environments and coordinated incident response, post-release stabilization, and communications with clients and engineering teams.</li>
+                    <li><strong>Cross-functional delivery.</strong> Set release priorities and coordinated Agile planning across Development, QA, DevOps, Database, and Release Engineering.</li>
+                    <li><strong>Automation and team enablement.</strong> Automated recurring rollout tasks, standardized runbooks and handovers, and mentored engineers to lead production rollouts and support activities independently.</li>
+                  </ul>
+                </div>
+                <div class="experience-skills" role="group" aria-label="Cerner Corporation skills">
+                  <h5>Skills applied</h5>
+                  <dl>
+                    <div>
+                      <dt>Delivery and infrastructure</dt>
+                      <dd><ul class="skill-tags"><li>Release planning</li><li>Environment setup</li><li>Server migration</li><li>Production cutovers</li></ul></dd>
+                    </div>
+                    <div>
+                      <dt>Production operations</dt>
+                      <dd><ul class="skill-tags"><li>High availability</li><li>SLA management</li><li>Incident coordination</li><li>Release validation</li></ul></dd>
+                    </div>
+                    <div>
+                      <dt>Team leadership</dt>
+                      <dd><ul class="skill-tags"><li>Agile planning</li><li>Client communication</li><li>Runbook standardization</li><li>Engineer mentoring</li></ul></dd>
+                    </div>
+                  </dl>
+                </div>
               </div>
-              <div class="experience-skills" role="group" aria-label="Cerner Corporation skills">
-                <h5>Skills applied</h5>
-                <dl>
-                  <div>
-                    <dt>Delivery and infrastructure</dt>
-                    <dd><ul class="skill-tags"><li>Release planning</li><li>Environment setup</li><li>Server migration</li><li>Production cutovers</li></ul></dd>
-                  </div>
-                  <div>
-                    <dt>Production operations</dt>
-                    <dd><ul class="skill-tags"><li>High availability</li><li>SLA management</li><li>Incident coordination</li><li>Release validation</li></ul></dd>
-                  </div>
-                  <div>
-                    <dt>Team leadership</dt>
-                    <dd><ul class="skill-tags"><li>Agile planning</li><li>Client communication</li><li>Runbook standardization</li><li>Engineer mentoring</li></ul></dd>
-                  </div>
-                </dl>
-              </div>
-            </div>
+            </details>
           </li>
           <li class="experience-role">
             <div class="experience-role-heading">
@@ -532,29 +600,36 @@
               </div>
               <span class="date">Aug 2011 – Jan 2015</span>
             </div>
-            <div class="experience-role-layout">
-              <div class="experience-evidence">
-                <p>Supported Soarian healthcare infrastructure and release operations, with responsibilities spanning system support, IT coordination, and client-facing rollout activities.</p>
-                <ul class="details">
-                  <li><strong>Infrastructure and security.</strong> Supported Soarian framework setup and system operations, coordinated infrastructure changes, and helped remediate security vulnerabilities.</li>
-                  <li><strong>Release validation and support.</strong> Contributed to release planning, deployment validation, and post-rollout support. Standardized operational documentation to support onboarding and handovers.</li>
-                  <li><strong>Project and client coordination.</strong> Supported project management office and IT coordination activities, including onsite communication with clients and engineering teams during critical production events.</li>
-                </ul>
+            <p>Supported Soarian healthcare infrastructure and release operations, with responsibilities spanning system support, IT coordination, and client-facing rollout activities.</p>
+            <ul class="details role-highlights">
+              <li>Supported Soarian infrastructure changes and helped remediate vulnerabilities.</li>
+              <li>Standardized release documentation for onboarding and handovers.</li>
+            </ul>
+            <details class="role-disclosure">
+              <summary><span class="role-toggle-icon" aria-hidden="true"></span><span class="closed-label">View role details</span><span class="open-label">Hide role details</span><span class="link-context"> for Siemens</span></summary>
+              <div class="experience-role-layout">
+                <div class="experience-evidence">
+                  <ul class="details">
+                    <li><strong>Infrastructure and security.</strong> Supported Soarian framework setup and system operations, coordinated infrastructure changes, and helped remediate security vulnerabilities.</li>
+                    <li><strong>Release validation and support.</strong> Contributed to release planning, deployment validation, and post-rollout support. Standardized operational documentation to support onboarding and handovers.</li>
+                    <li><strong>Project and client coordination.</strong> Supported project management office and IT coordination activities, including onsite communication with clients and engineering teams during critical production events.</li>
+                  </ul>
+                </div>
+                <div class="experience-skills" role="group" aria-label="Siemens skills">
+                  <h5>Skills applied</h5>
+                  <dl>
+                    <div>
+                      <dt>Healthcare infrastructure</dt>
+                      <dd><ul class="skill-tags"><li>Soarian framework</li><li>System operations</li><li>Infrastructure changes</li><li>Vulnerability remediation</li></ul></dd>
+                    </div>
+                    <div>
+                      <dt>Release and coordination</dt>
+                      <dd><ul class="skill-tags"><li>Release validation</li><li>Post-rollout support</li><li>PMO coordination</li><li>Client communication</li></ul></dd>
+                    </div>
+                  </dl>
+                </div>
               </div>
-              <div class="experience-skills" role="group" aria-label="Siemens skills">
-                <h5>Skills applied</h5>
-                <dl>
-                  <div>
-                    <dt>Healthcare infrastructure</dt>
-                    <dd><ul class="skill-tags"><li>Soarian framework</li><li>System operations</li><li>Infrastructure changes</li><li>Vulnerability remediation</li></ul></dd>
-                  </div>
-                  <div>
-                    <dt>Release and coordination</dt>
-                    <dd><ul class="skill-tags"><li>Release validation</li><li>Post-rollout support</li><li>PMO coordination</li><li>Client communication</li></ul></dd>
-                  </div>
-                </dl>
-              </div>
-            </div>
+            </details>
           </li>
         </ol>
       </section>
@@ -618,24 +693,36 @@
       <h2 id="projects-title">Projects</h2>
       <ul class="card-grid">
         <li class="card project-linked-card">
-          <h3><a class="project-detail-link" href="projects/offline-wikipedia-rag/index.html">Offline Wikipedia RAG <span aria-hidden="true">↗</span></a></h3>
+          <h3><a class="project-detail-link" href="projects/offline-wikipedia-rag/index.html">Offline Wikipedia RAG</a></h3>
           <p>Coordinated team planning and built an offline Wikipedia Q&amp;A system with resumable indexing and passage citations. The final pipeline combines pgvector and BM25 retrieval with Flan-T5-small generation.</p>
-          <a href="https://github.com/Anirban-Bhaduri-IITB/IITB-DL_Offline_RAG">View GitHub repository</a>
+          <div class="project-actions">
+            <a class="portfolio-button portfolio-button-primary" href="projects/offline-wikipedia-rag/index.html">View project<span class="link-context"> — Offline Wikipedia RAG</span></a>
+            <a class="project-repo" href="https://github.com/Anirban-Bhaduri-IITB/IITB-DL_Offline_RAG">GitHub<span class="link-context"> repository for Offline Wikipedia RAG</span></a>
+          </div>
         </li>
         <li class="card project-linked-card">
-          <h3><a class="project-detail-link" href="projects/diabetes-progression-modelling/index.html">Diabetes Progression Modelling <span aria-hidden="true">↗</span></a></h3>
+          <h3><a class="project-detail-link" href="projects/diabetes-progression-modelling/index.html">Diabetes Progression Modelling</a></h3>
           <p>Compared nine regression models on data from 442 patients. Selected a nine-predictor Lasso model for its balance of prediction error and interpretability, and assessed the selection with nested cross-validation.</p>
-          <a href="https://github.com/Anirban-Bhaduri-IITB/Diabetes-Progression-Modelling">View GitHub repository</a>
+          <div class="project-actions">
+            <a class="portfolio-button portfolio-button-primary" href="projects/diabetes-progression-modelling/index.html">View project<span class="link-context"> — Diabetes Progression Modelling</span></a>
+            <a class="project-repo" href="https://github.com/Anirban-Bhaduri-IITB/Diabetes-Progression-Modelling">GitHub<span class="link-context"> repository for Diabetes Progression Modelling</span></a>
+          </div>
         </li>
         <li class="card project-linked-card">
-          <h3><a class="project-detail-link" href="projects/ipl-jersey-identification/index.html">IPL Jersey Identification <span aria-hidden="true">↗</span></a></h3>
+          <h3><a class="project-detail-link" href="projects/ipl-jersey-identification/index.html">IPL Jersey Identification</a></h3>
           <p>An IIT Bombay team project that used color and texture features to classify IPL teams across an 8×8 grid on 3,605 annotated cricket frames. I packaged the team’s XGBoost inference pipeline and exported cell-level predictions to CSV.</p>
-          <a href="https://github.com/Anirban-Bhaduri-IITB/Image_classification_Project">View GitHub repository</a>
+          <div class="project-actions">
+            <a class="portfolio-button portfolio-button-primary" href="projects/ipl-jersey-identification/index.html">View project<span class="link-context"> — IPL Jersey Identification</span></a>
+            <a class="project-repo" href="https://github.com/Anirban-Bhaduri-IITB/Image_classification_Project">GitHub<span class="link-context"> repository for IPL Jersey Identification</span></a>
+          </div>
         </li>
         <li class="card project-linked-card">
-          <h3><a class="project-detail-link" href="projects/rice-variety-classification/index.html">Rice Variety Classification <span aria-hidden="true">↗</span></a></h3>
+          <h3><a class="project-detail-link" href="projects/rice-variety-classification/index.html">Rice Variety Classification</a></h3>
           <p>Showed that removing a correlated feature changed logistic regression coefficients while average validation accuracy held steady.</p>
-          <a href="https://github.com/Anirban-Bhaduri-IITB/Binary_Classification_-Rice_Varietis-">View GitHub repository</a>
+          <div class="project-actions">
+            <a class="portfolio-button portfolio-button-primary" href="projects/rice-variety-classification/index.html">View project<span class="link-context"> — Rice Variety Classification</span></a>
+            <a class="project-repo" href="https://github.com/Anirban-Bhaduri-IITB/Binary_Classification_-Rice_Varietis-">GitHub<span class="link-context"> repository for Rice Variety Classification</span></a>
+          </div>
         </li>
       </ul>
     </div>
@@ -1090,7 +1177,7 @@
           <div>
             <span>Concurrent rollout capacity</span>
             <small>From 1 to 12 rollouts per engineer</small>
-            <a class="home-case-link" href="projects/mass-deployment/index.html">Read the case study</a>
+            <a class="home-case-link home-arrow-link" href="projects/mass-deployment/index.html"><span class="home-link-chevron" aria-hidden="true"></span>Read the case study</a>
           </div>
         </div>
         <div class="home-intro-copy">
@@ -1131,7 +1218,7 @@
             <a href="projects/rice-variety-classification/index.html">Explore the rice project</a>
           </li>
         </ul>
-        <p class="home-projects-link"><a href="#projects">View all projects <span aria-hidden="true">→</span></a></p>
+        <p class="home-projects-link"><a class="home-arrow-link" href="#projects"><span class="home-link-chevron" aria-hidden="true"></span>View all projects</a></p>
       </section>
 
       <section aria-labelledby="home-experience-title">
@@ -1163,7 +1250,7 @@
             <p>Supported Soarian healthcare infrastructure, release validation, and post-release operations.</p>
           </li>
         </ol>
-        <p class="home-experience-link"><a href="#experience">View full experience</a></p>
+        <p class="home-experience-link"><a class="home-arrow-link" href="#experience"><span class="home-link-chevron" aria-hidden="true"></span>View full experience</a></p>
       </section>
 
       <section aria-labelledby="home-education-title">
@@ -1182,7 +1269,7 @@
           <h2 id="home-case-title">Mass Deployment</h2>
           <p>Parallel healthcare rollouts with client-level failure isolation.</p>
         </div>
-        <a class="paper-link" href="projects/mass-deployment/index.html">Read the case study <span aria-hidden="true">→</span></a>
+        <a class="home-arrow-link" href="projects/mass-deployment/index.html"><span class="home-link-chevron" aria-hidden="true"></span>Read the case study</a>
       </section>
     </div>
   </main>

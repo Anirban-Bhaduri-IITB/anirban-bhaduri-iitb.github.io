@@ -31,6 +31,53 @@
     p { margin:.55rem 0 0; }
     .overview { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem 2rem; }
     .architecture-copy { max-width:78ch; }
+    .isolation-diagram {
+      margin:1.2rem 0 0; padding:clamp(.9rem, 3vw, 1.65rem); border:1px solid var(--line);
+      border-radius:.75rem; background:#f7faf9; break-inside:avoid;
+      --connector:#62857f; --stem:1rem;
+    }
+    .isolation-diagram figcaption { margin:0 0 1rem; color:var(--navy); font-weight:700; font-size:1.1rem; }
+    .batch-origin, .client-node, .support-node {
+      position:relative; border:1px solid var(--line); border-radius:.5rem; padding:.55rem .8rem;
+      text-align:center; line-height:1.35;
+    }
+    .batch-origin { width:fit-content; max-width:100%; margin-inline:auto; background:var(--navy); color:#fff; }
+    .isolation-diagram strong, .isolation-diagram span { display:block; }
+    .isolation-diagram span { margin-top:.15rem; font-size:.88rem; }
+    .client-branches {
+      display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); position:relative;
+      list-style:none; margin:var(--stem) 0 0; padding:0;
+    }
+    .client-branches::before, .client-branches::after, .client-branch::before, .support-node::before {
+      position:absolute; content:"";
+    }
+    .client-branches::before { bottom:100%; left:50%; height:var(--stem); border-left:2px solid var(--connector); }
+    .client-branches::after { top:0; left:calc(100% / 6); right:calc(100% / 6 - 2px); border-top:2px solid var(--connector); }
+    .client-branch { position:relative; padding:var(--stem) .42rem 0; }
+    .client-branch::before { left:50%; top:0; height:var(--stem); border-left:2px solid var(--connector); }
+    .client-node { background:#fff; color:var(--navy); }
+    .client-node span { color:var(--teal); font-weight:650; }
+    .client-failed .client-node { background:#fff8ed; border-color:#bb9267; }
+    .client-failed .client-node span { color:#824410; }
+    .support-node {
+      margin:var(--stem) auto 0; width:fit-content; max-width:100%;
+      border-style:dashed; border-color:#a48360; color:var(--ink); background:#fff;
+    }
+    .support-node::before { bottom:calc(100% + 1px); left:50%; height:var(--stem); border-left:2px dashed #936e46; }
+    @media (max-width:36rem) {
+      .isolation-diagram { --rail:1rem; --stem:.8rem; }
+      .batch-origin { margin:0; }
+      .client-branches { display:block; margin:0; }
+      .client-branches::before, .client-branches::after { display:none; }
+      .client-branch { padding:var(--stem) 0 0 calc(var(--rail) + 1rem); }
+      .client-branch::before { left:var(--rail); height:100%; }
+      .client-branch:last-child::before { height:calc(50% + var(--stem) / 2); }
+      .client-node::before {
+        position:absolute; content:""; top:50%; right:calc(100% + 1px); width:1rem; border-top:2px solid var(--connector);
+      }
+      .client-node { text-align:left; }
+      .support-node { margin-left:.85rem; }
+    }
     .workflow { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; padding:0; margin:.8rem 0 0; list-style:none; }
     .workflow li { padding:1rem; border:1px solid var(--line); border-top:3px solid #8bbdb5; border-radius:.65rem; background:#f8fbfa; }
     .impact { padding:clamp(.9rem, 3vw, 1.55rem); border:1px solid var(--line); border-radius:.75rem; background:var(--panel); }
@@ -96,6 +143,22 @@
     <section aria-labelledby="architecture-title">
       <h2 id="architecture-title">Architecture decision</h2>
       <p class="architecture-copy">I specified that engineers could group client updates by deployment type when they shared the same source build and installation media. That let one engineer start a batch, but the engineer still needed to know exactly which client required attention. I specified a separate status and outcome for each client so that a failure at one site would leave the other updates running.</p>
+      <figure class="isolation-diagram" aria-labelledby="isolation-title">
+        <figcaption id="isolation-title">Failure isolation in a parallel batch</figcaption>
+        <div class="batch-origin"><strong>One release engineer</strong><span>Starts three compatible updates in parallel</span></div>
+        <ul class="client-branches" aria-label="Example client outcomes in the same batch">
+          <li class="client-branch">
+            <div class="client-node"><strong>Client A</strong><span>Update completed</span></div>
+          </li>
+          <li class="client-branch client-failed">
+            <div class="client-node"><strong>Client B</strong><span>Update failed</span></div>
+            <div class="support-node"><strong>First-line support</strong><span>Investigates Client B while A and C continue</span></div>
+          </li>
+          <li class="client-branch">
+            <div class="client-node"><strong>Client C</strong><span>Update completed</span></div>
+          </li>
+        </ul>
+      </figure>
     </section>
 
     <section aria-labelledby="workflow-title">

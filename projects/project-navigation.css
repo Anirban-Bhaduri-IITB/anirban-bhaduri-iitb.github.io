@@ -1,0 +1,22 @@
+/* Navigation above the project title and at the end of the page. */
+.hero .project-nav { gap:.5rem .65rem; }
+.project-nav-button {
+  display:inline-flex; align-items:center; justify-content:center; gap:.48rem;
+  min-height:2.75rem; max-width:100%; padding:.45rem .85rem;
+  border:1px solid currentColor; border-radius:.55rem;
+  font-size:.9375rem; font-weight:650; line-height:1.25; text-decoration:none;
+}
+.project-nav-button svg {
+  width:1rem; height:1rem; flex:none; fill:none; stroke:currentColor;
+  stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;
+}
+.hero .project-back { color:#e4f7f1; border-color:#8bb9b3; }
+.hero .project-back:hover { background:#244b55; border-color:#ddf6ed; }
+.hero .project-repository { color:var(--navy); background:#c6eee1; border-color:#c6eee1; }
+.hero .project-repository:hover { background:#e2f8ee; border-color:#e2f8ee; }
+.hero .project-nav-button:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+footer .project-back { background:#f2f8f6; color:var(--teal); border-color:#87b5ad; }
+footer .project-back:hover { background:#e2f1ec; border-color:var(--teal); }
+@media (max-width:28rem) {
+  .hero .project-nav { align-items:stretch; flex-direction:column; }
+}
